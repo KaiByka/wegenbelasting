@@ -18,11 +18,33 @@ const kontaktEmailB64 = 'aW5mb0Bldi13ZWdlbmJlbGFzdGluZy5ubA=='; // info@ev-wegen
     <h2 class="mt-8 text-2xl font-extrabold">1. Wie zijn wij?</h2>
     <p class="mt-2 text-slate-700">
       ev-wegenbelasting.nl is een onafhankelijke informatieve website over de motorrijtuigenbelasting (MRB) in
-      Nederland.Wij zijn geen onderdeel van de Belastingdienst of de RDW. Voor vragen over deze privacyverklaring kun
-      je contact opnemen via het e-mailadres dat hieronder in gecodeerde vorm staat (Base64), om spam te vermijden:
+      Nederland. Wij zijn geen onderdeel van de Belastingdienst of de RDW. Voor vragen over deze privacyverklaring kun
+      je contact opnemen via onderstaand e-mailadres:
     </p>
-    <p class="mt-2 font-mono text-sm bg-slate-100 rounded-lg px-3 py-2 inline-block select-all">{kontaktEmailB64}</p>
-    <p class="mt-1 text-sm text-slate-500">(Base64-decoderen geeft het contactadres; wij publiceren bewust geen woonadres, conform de AVG-richtlijnen voor webpublicaties.)</p>
+    <p class="mt-2">
+      <a id="contact-mail" href="#" class="inline-block rounded-lg bg-orange-100 px-4 py-2 font-bold text-nl-orange-dark touch-target">e-mailadres laden…</a>
+    </p>
+    <noscript>
+      <p class="mt-2 font-mono text-sm bg-slate-100 rounded-lg px-3 py-2 inline-block select-all">{kontaktEmailB64}</p>
+      <p class="mt-1 text-sm text-slate-500">(Base64-decoderen geeft het contactadres.)</p>
+    </noscript>
+    <p class="mt-1 text-sm text-slate-500">
+      (In de broncode staat het adres Base64-gecodeerd tegen spam-bots; na laden zie je een gewoon klikbaar mailto-adres.
+      Wij publiceren bewust geen woonadres, conform de AVG-richtlijnen voor webpublicaties.)
+    </p>
+    <script is:inline define:vars={{ kontaktEmailB64 }}>
+      (function () {
+        var a = document.getElementById('contact-mail');
+        if (!a) return;
+        try {
+          var email = atob(kontaktEmailB64);
+          a.textContent = email;
+          a.href = 'mailto:' + email;
+        } catch (e) {
+          a.textContent = 'info (at) ev-wegenbelasting.nl';
+        }
+      })();
+    </script>
 
     <h2 class="mt-8 text-2xl font-extrabold">2. Welke gegevens verwerken wij?</h2>
     <ul class="mt-2 list-disc pl-5 space-y-1 text-slate-700">
