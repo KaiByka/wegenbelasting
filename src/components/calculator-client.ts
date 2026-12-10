@@ -7,6 +7,9 @@ import {
   calcRange,
   getProvince,
   formatEUR,
+  getBarHeights,
+  barColorClass,
+  formatDeltaVs2026,
   isOldtimer,
   isKampeerwagen,
   type FuelType,
@@ -50,7 +53,7 @@ export function initCalculator(): void {
     massa: preset?.massaRijklaar ?? 1800,
     province: 'zuid-holland',
     mode: 'constant2027' as InflatieMode,
-    unit: 'kwartaal' as 'kwartaal' | 'maand' | 'jaar',
+    unit: 'jaar' as 'kwartaal' | 'maand' | 'jaar',
     modelSlug: preset?.modelSlug ?? null as string | null,
   };
 
@@ -184,7 +187,7 @@ export function initCalculator(): void {
           ? 'unit-btn touch-target flex-1 rounded-full bg-slate-900 text-white px-3 py-2 text-xs font-bold'
           : 'unit-btn touch-target flex-1 rounded-full border-2 border-slate-300 px-3 py-2 text-xs font-bold';
       });
-      renderCards();
+      render(); // puni re-render: graf (visine + delta oznake) prati aktivnu jedinicu
     });
   });
 
@@ -247,28 +250,38 @@ export function initCalculator(): void {
       setText('warning-2030', `In 2030 betaal je ${formatEUR(y2030.jaar)}/jaar (2% inflatie-scenario: ${state.mode === 'inflatie2' ? 'aan' : 'uit'}).`);
     }
 
-    // timeline
+    // timeline — prati aktivnu jedinicu (per jaar/kwartaal/maand), fiksna visina kontejnera
+    const unitLabel = state.unit === 'kwartaal' ? 'kwartaal' : state.unit === 'maand' ? 'maand' : 'jaar';
+    const unitValue = (y: (typeof range.years)[number]) =>
+      state.unit === 'kwartaal' ? y.kwartaal : state.unit === 'maand' ? y.maand : y.jaar;
+    const values = range.years.map(unitValue);
+    const heights = getBarHeights(values);
+    const base = unitValue(y2026);
+    setText('timeline-title', `Tijdlijn 2026 → 2030 (per ${unitLabel})`);
     const tl = $('timeline');
     tl.textContent = '';
-    const maxJaar = Math.max(...range.years.map((y) => y.jaar), 1);
-    for (const y of range.years) {
+    range.years.forEach((y, i) => {
       const col = document.createElement('div');
       col.className = 'flex-1 flex flex-col items-center justify-end h-full';
       const val = document.createElement('span');
-      val.className = 'text-[10px] md:text-xs font-bold mb-1';
-      val.textContent = formatEUR(y.jaar);
+      val.className = 'text-[10px] md:text-xs font-bold';
+      val.textContent = formatEUR(values[i]);
+      const delta = document.createElement('span');
+      const d = values[i] - base;
+      delta.className = 'text-[9px] md:text-[10px] font-semibold mb-1 ' + (y.year === 2026 ? 'text-slate-400' : 'text-rose-600');
+      delta.textContent = formatDeltaVs2026(d);
       const bar = document.createElement('div');
-      const hPct = Math.max(4, Math.round((y.jaar / maxJaar) * 100));
-      bar.className = 'chart-bar w-full rounded-t-md ' + (y.year === 2030 ? 'bg-amber-500' : y.evKortingPct > 0 ? 'bg-emerald-500' : 'bg-slate-700');
-      bar.style.height = `${hPct}%`;
+      bar.className = `chart-bar w-full rounded-t-md ${barColorClass(y.evKortingPct)}`;
+      bar.style.height = `${heights[i]}%`;
       const lbl = document.createElement('span');
       lbl.className = 'text-[10px] md:text-xs text-slate-500 mt-1';
       lbl.textContent = String(y.year);
       col.appendChild(val);
+      col.appendChild(delta);
       col.appendChild(bar);
       col.appendChild(lbl);
       tl.appendChild(col);
-    }
+    });
     setText('cumulative', `Totaal 2026–2030: ${formatEUR(range.kumulatief)} (${state.mode === 'inflatie2' ? '+2%/jaar vanaf 2028' : 'constante 2027-euro’s'}). 2026: ${formatEUR(y2026.jaar)}/jaar.`);
 
     // desktop tablica

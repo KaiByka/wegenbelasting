@@ -101,6 +101,12 @@ check('MAT 1200 kg BENZINE Utrecht 2026 === 148 €/kwartaal', kw(1200, 'BENZINE
   check('MAT jaar = 4×kwartaal, maand = floor(kwartaal/3)', (() => { const r = M.calcYear({ massaRijklaar: 1200, fuel: 'BENZINE', provinceSlug: 'utrecht', year: 2026 }); return r.jaar === r.kwartaal * 4 && r.maand === Math.floor(r.kwartaal / 3); })());
   check('MAT diesel toeslag > 0, EV toeslag = 0', M.brandstoftoeslag({ fuel: 'DIESEL', massaRijklaar: 1800, year: 2026, deeltjesMgKm: 10 }) > 0 && M.brandstoftoeslag({ fuel: 'EV', massaRijklaar: 1800, year: 2026 }) === 0);
   check('MAT diesel fijnstof +19% bij >5 mg/km', (() => { const a = M.brandstoftoeslag({ fuel: 'DIESEL', massaRijklaar: 1800, year: 2026, deeltjesMgKm: 2 }); const b = M.brandstoftoeslag({ fuel: 'DIESEL', massaRijklaar: 1800, year: 2026, deeltjesMgKm: 10 }); return Math.abs(b / a - 1.19) < 0.001; })());
+  // getBarHeights
+  check('MAT getBarHeights: sve nule -> sve 0', JSON.stringify(M.getBarHeights([0, 0, 0, 0, 0])) === '[0,0,0,0,0]');
+  check('MAT getBarHeights: ravna tarifa (bez skoka) -> klasično od nule (max=100)', (() => { const h = M.getBarHeights([100, 105, 108, 110, 112]); return h[4] === 100 && h[0] >= 89 && h[0] < 100; })());
+  check('MAT getBarHeights: EV skok >15% -> floor 0.88*min, min visina >=18, max 100', (() => { const h = M.getBarHeights([300, 300, 300, 320, 430]); return h[4] === 100 && h[0] >= 18 && h[0] < 100 && h[3] > h[0] && h[3] < 100 && h.every((x) => x >= 18); })());
+  check('MAT barColorClass: 30% emerald, 25% amber, 0% rose', M.barColorClass(30) === 'bg-emerald-500' && M.barColorClass(25) === 'bg-amber-500' && M.barColorClass(0) === 'bg-rose-600');
+  check('MAT formatDeltaVs2026: 0 -> Basis, +32 -> "+€ 32"', M.formatDeltaVs2026(0) === 'Basis' && M.formatDeltaVs2026(32).includes('+') && M.formatDeltaVs2026(32).includes('32'));
 }
 
 // ---------------------------------------------------------------------------

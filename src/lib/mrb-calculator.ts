@@ -229,3 +229,35 @@ export function formatEUR(n: number): string {
     maximumFractionDigits: 0,
   }).format(n);
 }
+
+/**
+ * Visine stupaca (u %) za vremensku crtu 2026–2030.
+ * Ako je raspon veći od 15% (stvarni EV skok zbog ukidanja popusta), skaliraj od
+ * donje granice floor = min*0.88 kako bi razlike bile vidljive; inače klasično od nule.
+ * Najniži stupac nikad nije niži od 18%.
+ */
+export function getBarHeights(values: number[]): number[] {
+  if (!values.length) return [];
+  const minVal = Math.min(...values);
+  const maxVal = Math.max(...values);
+  if (maxVal <= 0) return values.map(() => 0);
+  if (minVal > 0 && (maxVal - minVal) / minVal > 0.15) {
+    const floor = minVal * 0.88;
+    return values.map((v) => Math.max(18, Math.round(((v - floor) / (maxVal - floor)) * 100)));
+  }
+  return values.map((v) => Math.round((v / maxVal) * 100));
+}
+
+/** Semantička boja stupca prema EV-kortingu: 30% -> zeleno, 25% -> jantar, 0% -> crveno. */
+export function barColorClass(evKortingPct: number): string {
+  if (evKortingPct >= 30) return 'bg-emerald-500';
+  if (evKortingPct >= 25) return 'bg-amber-500';
+  return 'bg-rose-600';
+}
+
+/** Razlika u odnosu na 2026: "Basis" za 2026, inače "+€ 32" / "−€ 12". */
+export function formatDeltaVs2026(diff: number): string {
+  if (diff === 0) return 'Basis';
+  const sign = diff > 0 ? '+' : '−';
+  return `${sign}${formatEUR(Math.abs(diff))}`;
+}
