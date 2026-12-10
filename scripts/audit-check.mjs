@@ -215,6 +215,14 @@ check('DIST: privacy NIJE u sitemapu', ![...sitemapUrls].some((u) => u.includes(
 {
   const idx = readFileSync(join(DIST, 'index.html'), 'utf8');
   check('CONSENT: zadani denied za sve 4 stanja prije bannera', ["ad_storage: 'denied'", "ad_user_data: 'denied'", "ad_personalization: 'denied'", "analytics_storage: 'denied'"].every((s) => idx.includes(s)));
+  check('GTM: GTM-KGSBK8CG učitan i consent default JE prije gtm.js u <head>', (() => {
+    const iConsent = idx.indexOf("gtag('consent', 'default'");
+    const iGtm = idx.indexOf('googletagmanager.com/gtm.js?id=GTM-KGSBK8CG');
+    const iHead = idx.indexOf('</head>');
+    return iConsent > -1 && iGtm > iConsent && iGtm < iHead;
+  })());
+  check('GTM: noscript iframe u <body>', idx.includes('googletagmanager.com/ns.html?id=GTM-KGSBK8CG'));
+  check('CONSENT: banner šalje gtag consent update', idx.includes("gtag('consent', 'update'"));
 }
 {
   const rdwClient = readFileSync(join(ROOT, 'src/lib/rdw-client.ts'), 'utf8');

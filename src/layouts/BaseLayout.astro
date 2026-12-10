@@ -68,7 +68,7 @@ const indicatiefCount = tariffs.provincies.filter((p) => p.status === 'indicatie
     <link rel="alternate" hreflang="nl" href={canonicalUrl} />
     <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
 
-    <!-- Google Consent Mode v2: zadana stanja MORAJU biti 'denied' PRIJE bilo kakve Google/AdSense skripte u <head> -->
+    <!-- Google Consent Mode v2: zadana stanja MORAJU biti 'denied' PRIJE bilo kakve Google/GTM skripte u <head> -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
@@ -80,6 +80,11 @@ const indicatiefCount = tariffs.provincies.filter((p) => p.status === 'indicatie
         wait_for_update: 500
       });
     </script>
+    <!-- Google Tag Manager (nakon consent default-a; tagovi se pale tek nakon 'granted') -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KGSBK8CG"></script>
+    <script is:inline>
+      gtag('js', new Date());
+    </script>
 
     {
       jsonLd.map((schema) => (
@@ -88,6 +93,15 @@ const indicatiefCount = tariffs.provincies.filter((p) => p.status === 'indicatie
     }
   </head>
   <body class="min-h-screen flex flex-col">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-KGSBK8CG"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+      ></iframe>
+    </noscript>
     <header class="border-b border-slate-200 bg-white sticky top-0 z-30">
       <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-4">
         <a href="/" class="flex items-center gap-2 font-extrabold text-lg tracking-tight">
@@ -169,15 +183,12 @@ const indicatiefCount = tariffs.provincies.filter((p) => p.status === 'indicatie
         if (!done) banner.classList.remove('hidden');
         function setConsent(granted) {
           var v = granted ? 'granted' : 'denied';
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({
-            event: 'consent_update',
-            consent: {
-              ad_storage: v,
-              ad_user_data: v,
-              ad_personalization: v,
-              analytics_storage: v
-            }
+          // standardni Consent Mode v2 update — GTM/GA4/AdSense ovo čitaju
+          gtag('consent', 'update', {
+            ad_storage: v,
+            ad_user_data: v,
+            ad_personalization: v,
+            analytics_storage: v
           });
           try { localStorage.setItem('evwb-consent', v); } catch (e) {}
           banner.classList.add('hidden');
