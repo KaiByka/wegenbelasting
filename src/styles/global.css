@@ -66,7 +66,7 @@ a {
   min-width: 44px;
 }
 
-/* Sticky bottom bar na mobitelu */
+/* Sticky bottom bar na mobitelu — rezerva prostora da ne prekriva sadržaj (footer) */
 @media (max-width: 767px) {
   .mobile-sticky-bar {
     position: fixed;
@@ -75,8 +75,17 @@ a {
     right: 0;
     z-index: 40;
   }
-  body {
+  /* visina bara (~64px) + safe area, da fiksirani bar ne "lebdi" preko sadržaja;
+     klasu has-sticky-bar postavlja kalkulator (samo stranice s barom) */
+  body.has-sticky-bar {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+  body.has-sticky-bar.sticky-bar-hidden {
     padding-bottom: env(safe-area-inset-bottom);
+  }
+  /* cookie banner iznad sticky bara na mobilnom */
+  body.has-sticky-bar #cookie-banner {
+    bottom: calc(76px + env(safe-area-inset-bottom));
   }
 }
 

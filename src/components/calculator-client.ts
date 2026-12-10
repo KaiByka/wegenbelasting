@@ -332,11 +332,13 @@ export function initCalculator(): void {
   // --- sticky bar: sakrij kad su rezultati vidljivi ---
   const bar = $('sticky-bar');
   const results = $('results-section');
+  document.body.classList.add('has-sticky-bar');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           bar.classList.toggle('is-hidden', e.isIntersecting);
+          document.body.classList.toggle('sticky-bar-hidden', e.isIntersecting);
         }
       },
       { threshold: 0.15 }
