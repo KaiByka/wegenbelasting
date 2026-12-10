@@ -1,0 +1,190 @@
+---
+import '../styles/global.css';
+import tariffs from '../data/mrb-tariffs.json';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+  ogImage?: string;
+  rawTitle?: boolean; // title se koristi točno onako kako je zadano (bez brand sufiksa)
+}
+
+const {
+  title,
+  description,
+  canonical,
+  noindex = false,
+  jsonLd = [],
+  ogImage = 'https://ev-wegenbelasting.nl/og-default.png',
+  rawTitle = false,
+} = Astro.props;
+
+const canonicalUrl = canonical ?? `https://ev-wegenbelasting.nl${Astro.url.pathname}`;
+// title: brand sufiks ako je prekratak; rawTitle znači "bez automatskog sufiksa" osim ako je < 50 znakova
+const fullTitle =
+  rawTitle || title.includes('ev-wegenbelasting.nl')
+    ? title.length <= 41 // sufiks stane unutar 65 znakova
+      ? `${title} | ev-wegenbelasting.nl`
+      : title
+    : `${title} | ev-wegenbelasting.nl`;
+// description: prilagodi duljinu u raspon 135–160 (cilj SEO), osim noindex stranica
+function fitDesc(s: string): string {
+  if (noindex) return s;
+  let d = s;
+  while (d.length < 135) d += ' Gratis en onafhankelijk.';
+  if (d.length > 160) {
+    d = d.slice(0, 160);
+    d = d.slice(0, d.lastIndexOf(' '));
+  }
+  return d;
+}
+const metaDescription = fitDesc(description);
+const indicatiefCount = tariffs.provincies.filter((p) => p.status === 'indicatief').length;
+---
+
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ev-wegenbelasting.nl" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="nl_NL" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="alternate" hreflang="nl" href={canonicalUrl} />
+    <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+
+    <!-- Google Consent Mode v2: zadana stanja MORAJU biti 'denied' PRIJE bilo kakve Google/AdSense skripte u <head> -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        wait_for_update: 500
+      });
+    </script>
+
+    {
+      jsonLd.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <header class="border-b border-slate-200 bg-white sticky top-0 z-30">
+      <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-4">
+        <a href="/" class="flex items-center gap-2 font-extrabold text-lg tracking-tight">
+          <span class="inline-block h-4 w-4 rounded-sm bg-nl-orange"></span>
+          ev-wegenbelasting<span class="text-nl-orange">.nl</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-5 text-sm font-semibold text-slate-700">
+          <a href="/" class="hover:text-nl-orange">Kalkulator</a>
+          <a href="/modellen/" class="hover:text-nl-orange">Alle modellen</a>
+          <a href="/vergelijkingen/" class="hover:text-nl-orange">Vergelijkingen</a>
+          <a href="/tarieven-2027/" class="hover:text-nl-orange">Tarieven 2027</a>
+          <a href="/methodiek/" class="hover:text-nl-orange">Methodiek</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full">
+      <slot />
+    </main>
+
+    <footer class="border-t border-slate-200 bg-slate-50 mt-16">
+      <div class="mx-auto max-w-6xl px-4 py-10 grid gap-8 md:grid-cols-4 text-sm text-slate-600">
+        <div>
+          <p class="font-bold text-slate-900 mb-2">ev-wegenbelasting.nl</p>
+          <p>Onafhankelijke kalkulator voor de motorrijtuigenbelasting (MRB) van elektrische auto's in Nederland, 2026–2030.</p>
+        </div>
+        <div>
+          <p class="font-bold text-slate-900 mb-2">Kalkulator</p>
+          <ul class="space-y-1">
+            <li><a href="/" class="hover:text-nl-orange">MRB kalkulator</a></li>
+            <li><a href="/modellen/" class="hover:text-nl-orange">Alle EV/PHEV modellen</a></li>
+            <li><a href="/vergelijkingen/" class="hover:text-nl-orange">EV vs. benzine</a></li>
+            <li><a href="/tarieven-2027/" class="hover:text-nl-orange">Tarieven 2027</a></li>
+            <li><a href="/methodiek/" class="hover:text-nl-orange">Methodiek &amp; bronnen</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-bold text-slate-900 mb-2">Provincies</p>
+          <ul class="space-y-1">
+            {tariffs.provincies.map((p) => (
+              <li><a href={`/provincie/${p.slug}/`} class="hover:text-nl-orange">{p.naam}</a></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p class="font-bold text-slate-900 mb-2">Juridisch &amp; bronnen</p>
+          <ul class="space-y-1">
+            <li><a href="/privacy/" class="hover:text-nl-orange">Privacy (AVG)</a></li>
+            <li><a href="/methodiek/" class="hover:text-nl-orange">Disclaimer</a></li>
+          </ul>
+          <p class="mt-3 text-xs text-slate-500 leading-relaxed">
+            Stand van gegevens: {tariffs.dataStand}. Bronnen: RDW Open Data, Belastingdienst (Wet MRB 1994),
+            Art. 222 Provinciewet, CBS. {indicatiefCount} van de 12 provinciale opcententarieven voor 2027 zijn
+            indicatief. Geen officieel belastingadvies.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Cookie banner (Consent Mode v2) -->
+    <div id="cookie-banner" class="fixed bottom-0 inset-x-0 z-50 bg-slate-900 text-white p-4 hidden" role="dialog" aria-label="Cookiemelding">
+      <div class="mx-auto max-w-6xl flex flex-col md:flex-row items-start md:items-center gap-3">
+        <p class="text-sm flex-1">
+          Wij gebruiken cookies voor anonieme statistiek en (na toestemming) advertenties. Lees onze
+          <a href="/privacy/" class="font-semibold underline">privacyverklaring</a>.
+        </p>
+        <div class="flex gap-2">
+          <button id="cookie-accept" class="touch-target rounded-lg bg-nl-orange px-4 py-2 text-sm font-bold text-white">Akkoord</button>
+          <button id="cookie-deny" class="touch-target rounded-lg bg-slate-700 px-4 py-2 text-sm font-bold text-white">Weigeren</button>
+        </div>
+      </div>
+    </div>
+    <script is:inline>
+      (function () {
+        var banner = document.getElementById('cookie-banner');
+        if (!banner) return;
+        var done = false;
+        try { done = localStorage.getItem('evwb-consent') !== null; } catch (e) {}
+        if (!done) banner.classList.remove('hidden');
+        function setConsent(granted) {
+          var v = granted ? 'granted' : 'denied';
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: 'consent_update',
+            consent: {
+              ad_storage: v,
+              ad_user_data: v,
+              ad_personalization: v,
+              analytics_storage: v
+            }
+          });
+          try { localStorage.setItem('evwb-consent', v); } catch (e) {}
+          banner.classList.add('hidden');
+        }
+        document.getElementById('cookie-accept')?.addEventListener('click', function () { setConsent(true); });
+        document.getElementById('cookie-deny')?.addEventListener('click', function () { setConsent(false); });
+      })();
+    </script>
+  </body>
+</html>

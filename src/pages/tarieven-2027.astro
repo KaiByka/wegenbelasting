@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import tariffs from '../data/mrb-tariffs.json';
+import { calcYear, formatEUR, rijksdeel2026, opcentenGrondslag, bracketKg } from '../lib/mrb-calculator';
+import { breadcrumbJsonLd, faqJsonLd } from '../lib/seo';
+
+const provinces = tariffs.provincies;
+
+// sve težinske klase od 600 do 3500 kg
+const masses = [];
+for (let m = 600; m <= 3500; m += 100) masses.push(m);
+
+const faqItems = [
+  {
+    q: 'Wat zijn de MRB-tarieven per provincie in 2027?',
+    a: 'De opcenten in 2027 lopen van 82,1 in Noord-Holland tot 106,3 in Zuid-Holland. Hieronder vind je per provincie het volledige tarief per gewichtsklasse voor een EV (incl. 30% korting).',
+  },
+  {
+    q: 'Hoe wordt het tarief berekend?',
+    a: 'Per gewichtsklasse van 100 kg (op basis van massa rijklaar): rijksdeel (Wet MRB 1994) + provinciaal deel = opcenten-grondslag × opcententarief/100. Voor EV in 2027 geldt factor 0,70; het kwartaalbedrag wordt naar beneden afgerond.',
+  },
+];
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', url: 'https://ev-wegenbelasting.nl/' },
+    { name: 'Tarieven 2027', url: 'https://ev-wegenbelasting.nl/tarieven-2027/' },
+  ]),
+  faqJsonLd(faqItems),
+];
+---
+
+<BaseLayout
+  title="MRB-tarieven 2027 — alle klassen × 12 provincies"
+  description="Volledige MRB-tabel 2027: rijksdeel + opcenten per gewichtsklasse 600–3.500 kg voor alle 12 provincies, EV met 30% korting en zonder. 6 van 12 opcenten 2027 indicatief."
+  canonical="https://ev-wegenbelasting.nl/tarieven-2027/"
+  rawTitle={true}
+  jsonLd={jsonLd}
+>
+  <section class="mx-auto max-w-6xl px-4 pt-8">
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">MRB-tarieven 2027 — complete tabel</h1>
+    <div class="mt-3 rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm leading-relaxed max-w-3xl" data-geo-summary>
+      <p>
+        <strong>Feiten (stand 2026/2027):</strong> de opcenten 2027 lopen van <strong>82,1 (Noord-Holland)</strong> tot{' '}
+        <strong>106,3 (Zuid-Holland)</strong>; 6 van de 12 zijn indicatief. Een EV betaalt in 2027 factor{' '}
+        <strong>0,70</strong> (30% korting) over rijksdeel + provinciaal; in 2029 factor 0,75, in <strong>2030 factor
+        1,00</strong>. PHEV: factor 1,00 vanaf 2026. Alle bedragen per kwartaal, naar beneden afgerond.
+      </p>
+    </div>
+    <p class="mt-3 text-slate-600 max-w-3xl">
+      Per gewichtsklasse van 100 kg (massa rijklaar, minimumklasse 600 kg). Het <strong>rijksdeel</strong> is landelijk
+      (Wet MRB 1994); het <strong>provinciale deel</strong> = opcenten-grondslag × opcententarief ÷ 100
+      (Art. 222 Provinciewet, aparte grassroots). EV-tarieven in 2027 zijn inclusief <strong>30% korting</strong> (factor 0,70).
+      Bedragen per kwartaal, afgerond naar beneden zoals de Belastingdienst rekent.
+    </p>
+
+    <h2 class="mt-10 text-2xl font-extrabold tracking-tight">Opcenten per provincie — 2026 vs. 2027</h2>
+    <div class="mt-4 overflow-x-auto">
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr class="text-left text-xs uppercase text-slate-500 border-b-2 border-slate-200">
+            <th class="py-2 pr-4">Provincie</th>
+            <th class="py-2 pr-4">Opcenten 2026</th>
+            <th class="py-2 pr-4">Opcenten 2027</th>
+            <th class="py-2">Status 2027</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            provinces.map((p) => (
+              <tr class="border-b border-slate-100">
+                <td class="py-2 pr-4 font-semibold">
+                  <a href={`/provincie/${p.slug}/`} class="text-nl-orange hover:text-nl-orange-dark">{p.naam}</a>
+                </td>
+                <td class="py-2 pr-4">{p.opcenten2026}</td>
+                <td class="py-2 pr-4 font-semibold">{p.opcenten2027}</td>
+                <td class="py-2">
+                  {p.status === 'indicatief' ? (
+                    <span class="pill bg-amber-100 text-amber-800">indicatief</span>
+                  ) : (
+                    <span class="pill bg-emerald-100 text-emerald-800">bevestigd</span>
+                  )}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="mt-12 text-2xl font-extrabold tracking-tight">Tarief per gewichtsklasse × provincie (EV 2027, €/kwartaal)</h2>
+    <div class="mt-4 overflow-x-auto">
+      <table class="w-full text-xs md:text-sm border-collapse">
+        <thead>
+          <tr class="text-left text-xs uppercase text-slate-500 border-b-2 border-slate-200">
+            <th class="py-2 pr-3">Klasse</th>
+            {provinces.map((p) => <th class="py-2 pr-3">{p.naam}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            masses.map((m) => (
+              <tr class="border-b border-slate-100">
+                <td class="py-1.5 pr-3 font-semibold whitespace-nowrap">{bracketKg(m)} kg</td>
+                {provinces.map((p) => {
+                  const r = calcYear({ massaRijklaar: m, fuel: 'EV', provinceSlug: p.slug, year: 2027 });
+                  return <td class="py-1.5 pr-3 whitespace-nowrap">{formatEUR(r.kwartaal)}</td>;
+                })}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="mt-12 text-2xl font-extrabold tracking-tight">Rijksdeel en opcenten-grondslag (2026-niveau, €/kwartaal)</h2>
+    <div class="mt-4 overflow-x-auto">
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr class="text-left text-xs uppercase text-slate-500 border-b-2 border-slate-200">
+            <th class="py-2 pr-4">Klasse</th>
+            <th class="py-2 pr-4">Rijksdeel 2026</th>
+            <th class="py-2 pr-4">Opcenten-grondslag</th>
+            <th class="py-2">Rijksdeel 2027 (×1,026)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            masses.map((m) => {
+              const b = bracketKg(m);
+              return (
+                <tr class="border-b border-slate-100">
+                  <td class="py-1.5 pr-4 font-semibold">{b} kg</td>
+                  <td class="py-1.5 pr-4">{rijksdeel2026(b).toFixed(2)}</td>
+                  <td class="py-1.5 pr-4">{opcentenGrondslag(b).toFixed(2)}</td>
+                  <td class="py-1.5">{(rijksdeel2026(b) * 1.026).toFixed(2)}</td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <p class="mt-8 text-sm text-slate-500">
+      Bronnen: Wet MRB 1994, Art. 222 Provinciewet, provinciale besluiten opcenten 2026/2027. Zie{' '}
+      <a href="/methodiek/" class="text-nl-orange font-semibold">methodiek</a> voor de formule en disclaimer.
+    </p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,90 @@
+{
+ "dataStand": "2026/2027",
+ "bron": "Wet MRB 1994 + Art. 222 Provinciewet; opcenten per 1-1-2026 / 1-1-2027 (provinciale besluiten)",
+ "provincies": [
+  {
+   "slug": "noord-holland",
+   "naam": "Noord-Holland",
+   "opcenten2026": 82.1,
+   "opcenten2027": 82.1,
+   "status": "confirmed"
+  },
+  {
+   "slug": "overijssel",
+   "naam": "Overijssel",
+   "opcenten2026": 82.2,
+   "opcenten2027": 84.3,
+   "status": "indicatief"
+  },
+  {
+   "slug": "zeeland",
+   "naam": "Zeeland",
+   "opcenten2026": 84.4,
+   "opcenten2027": 84.4,
+   "status": "confirmed"
+  },
+  {
+   "slug": "flevoland",
+   "naam": "Flevoland",
+   "opcenten2026": 84.7,
+   "opcenten2027": 86.9,
+   "status": "indicatief"
+  },
+  {
+   "slug": "utrecht",
+   "naam": "Utrecht",
+   "opcenten2026": 86.4,
+   "opcenten2027": 88.6,
+   "status": "indicatief"
+  },
+  {
+   "slug": "noord-brabant",
+   "naam": "Noord-Brabant",
+   "opcenten2026": 87.0,
+   "opcenten2027": 89.3,
+   "status": "indicatief"
+  },
+  {
+   "slug": "limburg",
+   "naam": "Limburg",
+   "opcenten2026": 88.5,
+   "opcenten2027": 90.8,
+   "status": "indicatief"
+  },
+  {
+   "slug": "drenthe",
+   "naam": "Drenthe",
+   "opcenten2026": 92.0,
+   "opcenten2027": 92.0,
+   "status": "confirmed"
+  },
+  {
+   "slug": "friesland",
+   "naam": "Friesland",
+   "opcenten2026": 92.1,
+   "opcenten2027": 94.5,
+   "status": "indicatief"
+  },
+  {
+   "slug": "groningen",
+   "naam": "Groningen",
+   "opcenten2026": 95.7,
+   "opcenten2027": 95.7,
+   "status": "confirmed"
+  },
+  {
+   "slug": "gelderland",
+   "naam": "Gelderland",
+   "opcenten2026": 98.3,
+   "opcenten2027": 101.5,
+   "status": "confirmed"
+  },
+  {
+   "slug": "zuid-holland",
+   "naam": "Zuid-Holland",
+   "opcenten2026": 104.4,
+   "opcenten2027": 106.3,
+   "status": "confirmed"
+  }
+ ]
+}

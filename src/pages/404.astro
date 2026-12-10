@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Pagina niet gevonden (404) | ev-wegenbelasting.nl"
+  description="Deze pagina bestaat niet. Ga terug naar de MRB-kalkulator voor elektrische auto's."
+  canonical="https://ev-wegenbelasting.nl/404.html"
+  noindex={true}
+>
+  <section class="mx-auto max-w-2xl px-4 pt-16 text-center">
+    <p class="text-6xl font-extrabold text-nl-orange">404</p>
+    <h1 class="mt-4 text-2xl font-extrabold">Pagina niet gevonden</h1>
+    <p class="mt-2 text-slate-600">
+      Deze pagina bestaat niet (meer). Bereken hier direct de wegenbelasting van je elektrische auto:
+    </p>
+    <p class="mt-6">
+      <a href="/" class="touch-target inline-block rounded-lg bg-nl-orange px-6 py-3 font-bold text-white">Naar de MRB-kalkulator →</a>
+    </p>
+    <p class="mt-4 text-sm">
+      <a href="/modellen/" class="text-nl-orange font-semibold">Alle modellen</a> ·{' '}
+      <a href="/vergelijkingen/" class="text-nl-orange font-semibold">Alle vergelijkingen</a> ·{' '}
+      <a href="/tarieven-2027/" class="text-nl-orange font-semibold">Tarieven 2027</a>
+    </p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,26 @@
+User-agent: *
+Allow: /
+
+# AI-crawlers expliciet toestaan
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Mistralai-User
+Allow: /
+
+Sitemap: https://ev-wegenbelasting.nl/sitemap-index.xml

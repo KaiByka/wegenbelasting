@@ -1,0 +1,306 @@
+---
+import models from '../data/ev-models.json';
+import tariffs from '../data/mrb-tariffs.json';
+import { calcRange, getProvince, formatEUR, type FuelType, type InflatieMode } from '../lib/mrb-calculator';
+
+interface Props {
+  preset?: {
+    fuel?: FuelType;
+    massaRijklaar?: number;
+    merk?: string;
+    model?: string;
+    modelSlug?: string;
+  };
+}
+
+const { preset } = Astro.props;
+const provinces = tariffs.provincies;
+const modelOptions = models.map((m) => ({
+  slug: m.slug,
+  label: `${m.merk} ${m.model}`,
+  fuel: m.fuel,
+  massa: m.massaRijklaar.avg,
+}));
+
+// --- SSR početno stanje (isti brojevi koje klijent kasnije renderira — bez CLS-a) ---
+const initFuel: FuelType = preset?.fuel ?? 'EV';
+const initMassa = preset?.massaRijklaar ?? 1800;
+const initProvince = 'zuid-holland';
+const initMode: InflatieMode = 'constant2027';
+const range = calcRange({ massaRijklaar: initMassa, fuel: initFuel, provinceSlug: initProvince, mode: initMode });
+const prov = getProvince(initProvince);
+const y2026 = range.years.find((y) => y.year === 2026)!;
+const y2027 = range.years.find((y) => y.year === 2027)!;
+const y2030 = range.years.find((y) => y.year === 2030)!;
+const maxJaar = Math.max(...range.years.map((y) => y.jaar), 1);
+
+const FUEL_LABEL: Record<FuelType, string> = {
+  EV: 'Elektrisch (EV)',
+  PHEV: 'Plug-in hybride (PHEV)',
+  BENZINE: 'Benzine',
+  DIESEL: 'Diesel',
+};
+let badgeText = 'Geen korting van toepassing';
+let badgeClass = 'pill bg-slate-300 text-slate-800';
+let warningText = `In 2030 betaal je ${formatEUR(y2030.jaar)}/jaar.`;
+if (initFuel === 'EV') {
+  const zonder = calcRange({ massaRijklaar: initMassa, fuel: 'BENZINE', provinceSlug: initProvince, mode: initMode }).years.find((y) => y.year === 2027)!;
+  badgeText = `Je bespaart ${formatEUR(zonder.jaar - y2027.jaar)}/jaar in 2027 dankzij de 30% EV-korting`;
+  badgeClass = 'pill bg-emerald-400 text-emerald-950';
+  warningText = `Let op: in 2030 is de korting 0% — dan betaal je ${formatEUR(y2030.jaar)}/jaar (${formatEUR(y2030.jaar - y2027.jaar)} meer dan in 2027).`;
+} else if (initFuel === 'PHEV') {
+  badgeText = 'PHEV: korting afgeschaft vanaf 1-1-2026 (factor 1,00)';
+  badgeClass = 'pill bg-amber-300 text-amber-950';
+}
+---
+
+<div
+  id="mrb-calculator"
+  class="rounded-2xl border border-slate-200 bg-white p-4 md:p-6 shadow-sm"
+  data-preset={JSON.stringify(preset ?? null)}
+>
+  <!-- Tabovi -->
+  <div class="flex gap-2 mb-4" role="tablist">
+    <button
+      id="tab-kenteken"
+      role="tab"
+      aria-selected="false"
+      class="touch-target flex-1 rounded-full px-4 py-2 text-sm font-bold border-2 border-slate-300 bg-white text-slate-800"
+      >1) Op kenteken</button
+    >
+    <button
+      id="tab-model"
+      role="tab"
+      aria-selected="true"
+      class="touch-target flex-1 rounded-full px-4 py-2 text-sm font-bold border-2 border-slate-900 bg-slate-900 text-white"
+      >2) Op merk &amp; model / gewicht</button
+    >
+  </div>
+
+  <!-- Panel 1: kenteken -->
+  <div id="panel-kenteken" role="tabpanel" class="hidden">
+    <label for="kenteken-input" class="block text-sm font-semibold mb-1">Kenteken (RDW live check)</label>
+    <div class="flex flex-col sm:flex-row gap-2">
+      <input
+        id="kenteken-input"
+        class="kenteken-input flex-1 px-4 py-3 text-lg"
+        type="text"
+        inputmode="text"
+        autocomplete="off"
+        maxlength="10"
+        placeholder="G-123-AB"
+        aria-describedby="kenteken-status"
+      />
+      <button
+        id="kenteken-lookup"
+        class="touch-target rounded-lg bg-nl-orange px-6 py-3 text-sm font-bold text-white hover:bg-nl-orange-dark"
+        >Zoek</button
+      >
+    </div>
+    <p id="kenteken-status" class="mt-2 text-sm text-slate-600" aria-live="polite"></p>
+    <div id="kenteken-info" class="mt-2 text-sm font-semibold text-slate-900"></div>
+  </div>
+
+  <!-- Panel 2: merk & model / gewicht -->
+  <div id="panel-model" role="tabpanel">
+    <label for="model-search" class="block text-sm font-semibold mb-1">Merk &amp; model</label>
+    <input
+      id="model-search"
+      list="model-options"
+      class="w-full rounded-lg border-2 border-slate-300 px-4 py-3 text-sm touch-target"
+      type="text"
+      placeholder="Bijv. Tesla Model Y, VW ID.4, Kia EV6…"
+      autocomplete="off"
+      value={preset?.modelSlug ? modelOptions.find((m) => m.slug === preset.modelSlug)?.label ?? '' : ''}
+    />
+    <datalist id="model-options">
+      {modelOptions.map((m) => <option value={m.label} data-slug={m.slug}></option>)}
+    </datalist>
+    <p id="model-selected" class="mt-1 text-xs text-slate-500">
+      {preset?.modelSlug ? `Geselecteerd: ${modelOptions.find((m) => m.slug === preset.modelSlug)?.label ?? ''}` : ''}
+    </p>
+
+    <div class="mt-4">
+      <label for="fuel-select" class="block text-sm font-semibold mb-1">Brandstof</label>
+      <select id="fuel-select" class="w-full rounded-lg border-2 border-slate-300 px-4 py-3 text-sm touch-target bg-white">
+        <option value="EV" selected={initFuel === 'EV'}>Elektrisch (EV)</option>
+        <option value="PHEV" selected={initFuel === 'PHEV'}>Plug-in hybride (PHEV)</option>
+        <option value="BENZINE" selected={initFuel === 'BENZINE'}>Benzine</option>
+        <option value="DIESEL" selected={initFuel === 'DIESEL'}>Diesel</option>
+      </select>
+    </div>
+
+    <div class="mt-4">
+      <label for="mass-slider" class="block text-sm font-semibold mb-1">
+        Massa rijklaar: <output id="mass-value" for="mass-slider" class="font-bold">{initMassa} kg</output>
+      </label>
+      <input
+        id="mass-slider"
+        type="range"
+        min="800"
+        max="3200"
+        step="10"
+        value={String(initMassa)}
+        class="w-full touch-target accent-nl-orange"
+      />
+      <div class="flex justify-between text-xs text-slate-500">
+        <span>800 kg</span><span>3.200 kg</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Provincija + tariefniveau -->
+  <div class="grid gap-4 mt-4 md:grid-cols-2" id="province-row">
+    <div>
+      <label for="province-select-2" class="block text-sm font-semibold mb-1">Provincie</label>
+      <select id="province-select-2" class="w-full rounded-lg border-2 border-slate-300 px-4 py-3 text-sm touch-target bg-white">
+        {
+          provinces.map((p) => (
+            <option value={p.slug} selected={p.slug === initProvince}>
+              {p.naam} ({p.opcenten2027})
+            </option>
+          ))
+        }
+      </select>
+    </div>
+    <div>
+      <span class="block text-sm font-semibold mb-1">Tariefniveau</span>
+      <div class="flex gap-2" role="radiogroup" aria-label="Inflatiescenario">
+        <button id="mode-constant" class="touch-target flex-1 rounded-full border-2 border-slate-900 bg-slate-900 text-white px-3 py-2 text-xs font-bold">
+          Constante 2027-euro's
+        </button>
+        <button id="mode-inflatie" class="touch-target flex-1 rounded-full border-2 border-slate-300 bg-white text-slate-800 px-3 py-2 text-xs font-bold">
+          +2% inflatie 2028–2030
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rezultati (SSR s pravim brojkama; JS ažurira pri interakciji) -->
+  <section id="results-section" class="mt-6" aria-live="polite">
+    <div id="result-hero" class="rounded-xl bg-slate-900 text-white p-4 md:p-6">
+      <p class="text-xs font-semibold uppercase tracking-wide text-slate-300">MRB 2027 — <span id="hero-province">{prov.naam}</span></p>
+      <p class="text-4xl md:text-5xl font-extrabold mt-1"><span id="hero-kwartaal">{formatEUR(y2027.kwartaal)}</span> <span class="text-lg font-semibold text-slate-300">/kwartaal</span></p>
+      <p class="mt-1 text-sm text-slate-300">
+        <span id="hero-maand">{formatEUR(y2027.maand)}</span>/maand · <span id="hero-jaar">{formatEUR(y2027.jaar)}</span>/jaar
+      </p>
+      <div class="mt-3 flex flex-wrap gap-2">
+        <span id="badge-saving" class={badgeClass}>{badgeText}</span>
+        <span id="badge-fuel" class="pill bg-slate-700 text-white">{FUEL_LABEL[initFuel]} · {initMassa} kg</span>
+      </div>
+      <p id="warning-2030" class="mt-3 text-sm font-semibold text-amber-300">{warningText}</p>
+    </div>
+
+    <!-- Vremenska crta / Tijdlijn 2026-2030 -->
+    <h3 class="mt-6 text-sm font-bold uppercase tracking-wide text-slate-500">Tijdlijn 2026 → 2030 (per jaar)</h3>
+    <div id="timeline" class="mt-2 flex items-end gap-2 md:gap-4 h-44 rounded-xl border border-slate-200 p-3 bg-slate-50">
+      {
+        range.years.map((y) => (
+          <div class="flex-1 flex flex-col items-center justify-end h-full">
+            <span class="text-[10px] md:text-xs font-bold mb-1">{formatEUR(y.jaar)}</span>
+            <div
+              class={'chart-bar w-full rounded-t-md ' + (y.year === 2030 ? 'bg-amber-500' : y.evKortingPct > 0 ? 'bg-emerald-500' : 'bg-slate-700')}
+              style={`height: ${Math.max(4, Math.round((y.jaar / maxJaar) * 100))}%`}
+            />
+            <span class="text-[10px] md:text-xs text-slate-500 mt-1">{y.year}</span>
+          </div>
+        ))
+      }
+    </div>
+    <p id="cumulative" class="mt-2 text-sm text-slate-600">
+      Totaal 2026–2030: {formatEUR(range.kumulatief)} (constante 2027-euro's). 2026: {formatEUR(y2026.jaar)}/jaar.
+    </p>
+
+    <!-- Desktop tablica -->
+    <div class="hidden md:block mt-6 overflow-x-auto">
+      <table class="w-full text-sm border-collapse" id="table-years">
+        <thead>
+          <tr class="text-left text-xs uppercase text-slate-500 border-b-2 border-slate-200">
+            <th class="py-2 pr-3">Jaar</th>
+            <th class="py-2 pr-3">Klasse</th>
+            <th class="py-2 pr-3">Rijksdeel</th>
+            <th class="py-2 pr-3">Provinciaal</th>
+            <th class="py-2 pr-3">EV-factor</th>
+            <th class="py-2 pr-3">Kwartaal</th>
+            <th class="py-2 pr-3">Maand</th>
+            <th class="py-2">Jaar</th>
+          </tr>
+        </thead>
+        <tbody id="table-years-body">
+          {
+            range.years.map((y) => (
+              <tr class="border-b border-slate-100">
+                <td class="py-2 pr-3 whitespace-nowrap">{y.year}</td>
+                <td class="py-2 pr-3 whitespace-nowrap">{y.bracketKg} kg</td>
+                <td class="py-2 pr-3 whitespace-nowrap">{formatEUR(Math.round(y.rijksdeel * 100) / 100)}</td>
+                <td class="py-2 pr-3 whitespace-nowrap">{formatEUR(Math.round(y.provinciaal * 100) / 100)}</td>
+                <td class="py-2 pr-3 whitespace-nowrap">
+                  {y.evFactor.toFixed(2)}
+                  {y.evKortingPct > 0 ? ` (−${y.evKortingPct}%)` : ''}
+                </td>
+                <td class="py-2 pr-3 whitespace-nowrap">{formatEUR(y.kwartaal)}</td>
+                <td class="py-2 pr-3 whitespace-nowrap">{formatEUR(y.maand)}</td>
+                <td class="py-2 whitespace-nowrap">{formatEUR(y.jaar)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Mobiel: kartice + preklopnik jedinica -->
+    <div class="md:hidden mt-6">
+      <div class="flex gap-2 mb-3" role="radiogroup" aria-label="Eenheid">
+        <button data-unit="kwartaal" class="unit-btn touch-target flex-1 rounded-full bg-slate-900 text-white px-3 py-2 text-xs font-bold">Per kwartaal</button>
+        <button data-unit="maand" class="unit-btn touch-target flex-1 rounded-full border-2 border-slate-300 px-3 py-2 text-xs font-bold">Per maand</button>
+        <button data-unit="jaar" class="unit-btn touch-target flex-1 rounded-full border-2 border-slate-300 px-3 py-2 text-xs font-bold">Per jaar</button>
+      </div>
+      <div id="cards-years" class="space-y-2">
+        {
+          range.years.map((y) => (
+            <div class="rounded-xl border border-slate-200 bg-white p-3 flex items-center justify-between">
+              <div>
+                <p class="font-extrabold">{y.year}</p>
+                <p class="text-xs text-slate-500">
+                  {y.evKortingPct > 0 ? `EV-korting ${y.evKortingPct}% · ` : ''}klasse {y.bracketKg} kg
+                </p>
+              </div>
+              <p class="font-extrabold text-lg">{formatEUR(y.kwartaal)}/kw</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Diskretan slot za toekomstige autoverzekering -->
+    <div class="ad-slot mt-6 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-center text-sm text-slate-500">
+      Binnenkort: vergelijk hier ook je autoverzekering voor je EV.
+    </div>
+  </section>
+
+  <!-- Ad slot (CLS-zaštita) -->
+  <div class="ad-slot mt-6 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-xs text-slate-400" aria-hidden="true">
+    Advertentie
+  </div>
+</div>
+
+<!-- Sticky bottom bar (mobitel) -->
+<div id="sticky-bar" class="mobile-sticky-bar md:hidden bg-slate-900 text-white px-4 py-3 shadow-lg">
+  <div class="flex items-center justify-between gap-3">
+    <div class="text-sm">
+      <span class="font-extrabold" id="sticky-2027">{formatEUR(y2027.kwartaal)}/kw</span> <span class="text-slate-300">2027</span>
+      <span class="mx-1 text-slate-500">vs</span>
+      <span class="font-extrabold text-amber-300" id="sticky-2030">{formatEUR(y2030.kwartaal)}/kw</span> <span class="text-slate-300">2030</span>
+    </div>
+    <a href="#results-section" id="sticky-cta" class="touch-target rounded-lg bg-nl-orange px-4 py-2 text-xs font-bold text-white whitespace-nowrap">
+      Bekijk 2026–2030 ↓
+    </a>
+  </div>
+</div>
+
+<script type="application/json" id="calc-models-data" set:html={JSON.stringify(modelOptions)}></script>
+<script type="application/json" id="calc-preset-data" set:html={JSON.stringify(preset ?? null)}></script>
+<script>
+  import { initCalculator } from './calculator-client';
+  initCalculator();
+</script>

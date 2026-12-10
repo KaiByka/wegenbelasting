@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import comparisons from '../data/comparisons.json';
+import { calcYear, formatEUR } from '../lib/mrb-calculator';
+import { breadcrumbJsonLd } from '../lib/seo';
+
+const rows = comparisons.map((c) => {
+  const ev = calcYear({ massaRijklaar: c.ev.massaRijklaar, fuel: 'EV', provinceSlug: 'zuid-holland', year: 2027 });
+  const cv = calcYear({
+    massaRijklaar: c.conventioneel.massaRijklaar,
+    fuel: c.conventioneel.brandstof === 'DIESEL' ? 'DIESEL' : 'BENZINE',
+    provinceSlug: 'zuid-holland',
+    year: 2027,
+  });
+  return { c, ev, cv, diff: cv.jaar - ev.jaar };
+});
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', url: 'https://ev-wegenbelasting.nl/' },
+    { name: 'Alle vergelijkingen', url: 'https://ev-wegenbelasting.nl/vergelijkingen/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Alle EV vs. benzine vergelijkingen | ev-wegenbelasting.nl"
+  description={`Alle ${comparisons.length} vergelijkingen van elektrische auto's met hun benzine-equivalent: MRB-verschil 2027 (Zuid-Holland), brandstofverbruik en break-even kilometers.`}
+  canonical="https://ev-wegenbelasting.nl/vergelijkingen/"
+  jsonLd={jsonLd}
+>
+  <section class="mx-auto max-w-6xl px-4 pt-8">
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Alle {comparisons.length} EV vs. benzine vergelijkingen</h1>
+    <p class="mt-3 text-slate-600 max-w-3xl" data-geo-summary>
+      <strong>Feiten:</strong> per vergelijking de MRB in 2027 (Zuid-Holland) voor beide auto's op basis van massa
+      rijklaar (kg) uit RDW Open Data, plus het break-even aantal kilometers per jaar (benzine ca. €2,00/L, stroom
+      ca. €0,28/kWh). EV-korting: 30% t/m 2028, 25% in 2029, 0% in 2030.
+    </p>
+
+    <div class="mt-6 overflow-x-auto">
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr class="text-left text-xs uppercase text-slate-500 border-b-2 border-slate-200">
+            <th class="py-2 pr-4">Vergelijking</th>
+            <th class="py-2 pr-4">EV 2027 /jaar</th>
+            <th class="py-2 pr-4">Benzine 2027 /jaar</th>
+            <th class="py-2">MRB-voordeel /jaar</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map(({ c, ev, cv, diff }) => (
+              <tr class="border-b border-slate-100">
+                <td class="py-2 pr-4 font-semibold">
+                  <a href={`/vergelijk/${c.slug}/`} class="text-nl-orange hover:text-nl-orange-dark">
+                    {c.ev.merk} {c.ev.model} vs. {c.conventioneel.merk} {c.conventioneel.model}
+                  </a>
+                </td>
+                <td class="py-2 pr-4">{formatEUR(ev.jaar)}</td>
+                <td class="py-2 pr-4">{formatEUR(cv.jaar)}</td>
+                <td class="py-2 font-semibold text-emerald-700">{formatEUR(diff)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>

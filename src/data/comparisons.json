@@ -1,0 +1,852 @@
+[
+ {
+  "slug": "tesla-model-y-vs-volkswagen-tiguan",
+  "ev": {
+   "slug": "tesla/model-y",
+   "merk": "Tesla",
+   "model": "Model Y",
+   "massaRijklaar": 2014,
+   "verbruikKwhPer100km": 14.9
+  },
+  "conventioneel": {
+   "merk": "Volkswagen",
+   "model": "Tiguan",
+   "massaRijklaar": 1631,
+   "verbruikLPer100km": 7.3,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "volkswagen-id-3-vs-volkswagen-golf",
+  "ev": {
+   "slug": "volkswagen/id-3",
+   "merk": "Volkswagen",
+   "model": "ID.3",
+   "massaRijklaar": 1819,
+   "verbruikKwhPer100km": 15.6
+  },
+  "conventioneel": {
+   "merk": "Volkswagen",
+   "model": "Golf",
+   "massaRijklaar": 1347,
+   "verbruikLPer100km": 6.1,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "volkswagen-id-4-vs-volkswagen-tiguan",
+  "ev": {
+   "slug": "volkswagen/id-4",
+   "merk": "Volkswagen",
+   "model": "ID.4",
+   "massaRijklaar": 2132,
+   "verbruikKwhPer100km": 16.7
+  },
+  "conventioneel": {
+   "merk": "Volkswagen",
+   "model": "Tiguan",
+   "massaRijklaar": 1631,
+   "verbruikLPer100km": 7.3,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "volkswagen-id-5-vs-volkswagen-passat",
+  "ev": {
+   "slug": "volkswagen/id-5",
+   "merk": "Volkswagen",
+   "model": "ID.5",
+   "massaRijklaar": 2136,
+   "verbruikKwhPer100km": 17.0
+  },
+  "conventioneel": {
+   "merk": "Volkswagen",
+   "model": "Passat",
+   "massaRijklaar": 1574,
+   "verbruikLPer100km": 6.4,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "volkswagen-id-7-vs-volkswagen-passat",
+  "ev": {
+   "slug": "volkswagen/id-7",
+   "merk": "Volkswagen",
+   "model": "ID.7",
+   "massaRijklaar": 2188,
+   "verbruikKwhPer100km": 14.5
+  },
+  "conventioneel": {
+   "merk": "Volkswagen",
+   "model": "Passat",
+   "massaRijklaar": 1574,
+   "verbruikLPer100km": 6.4,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "volkswagen-id-buzz-vs-volkswagen-touran",
+  "ev": {
+   "slug": "volkswagen/id-buzz",
+   "merk": "Volkswagen",
+   "model": "ID. Buzz",
+   "massaRijklaar": 2485,
+   "verbruikKwhPer100km": 21.1
+  },
+  "conventioneel": {
+   "merk": "Volkswagen",
+   "model": "Touran",
+   "massaRijklaar": 1538,
+   "verbruikLPer100km": 6.6,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "kia-ev6-vs-kia-sportage",
+  "ev": {
+   "slug": "kia/ev6",
+   "merk": "Kia",
+   "model": "EV6",
+   "massaRijklaar": 1988,
+   "verbruikKwhPer100km": 16.8
+  },
+  "conventioneel": {
+   "merk": "Kia",
+   "model": "Sportage",
+   "massaRijklaar": 1582,
+   "verbruikLPer100km": 7.5,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "kia-ev9-vs-kia-sorento",
+  "ev": {
+   "slug": "kia/ev9",
+   "merk": "Kia",
+   "model": "EV9",
+   "massaRijklaar": 2601,
+   "verbruikKwhPer100km": 21.1
+  },
+  "conventioneel": {
+   "merk": "Kia",
+   "model": "Sorento",
+   "massaRijklaar": 1959,
+   "verbruikLPer100km": 10.1,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "hyundai-ioniq5-vs-hyundai-tucson",
+  "ev": {
+   "slug": "hyundai/ioniq5",
+   "merk": "Hyundai",
+   "model": "Ioniq 5",
+   "massaRijklaar": 2010,
+   "verbruikKwhPer100km": 16.4
+  },
+  "conventioneel": {
+   "merk": "Hyundai",
+   "model": "Tucson",
+   "massaRijklaar": 1646,
+   "verbruikLPer100km": 7.8,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "hyundai-ioniq6-vs-hyundai-sonata",
+  "ev": {
+   "slug": "hyundai/ioniq6",
+   "merk": "Hyundai",
+   "model": "Ioniq 6",
+   "massaRijklaar": 1992,
+   "verbruikKwhPer100km": 15.5
+  },
+  "conventioneel": {
+   "merk": "Hyundai",
+   "model": "Sonata",
+   "massaRijklaar": 1557,
+   "verbruikLPer100km": 9.0,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "volvo-ex30-vs-volvo-xc40",
+  "ev": {
+   "slug": "volvo/ex30",
+   "merk": "Volvo",
+   "model": "EX30",
+   "massaRijklaar": 1854,
+   "verbruikKwhPer100km": 17.1
+  },
+  "conventioneel": {
+   "merk": "Volvo",
+   "model": "XC40",
+   "massaRijklaar": 1835,
+   "verbruikLPer100km": 6.7,
+   "brandstof": "PHEV"
+  }
+ },
+ {
+  "slug": "volvo-ex90-vs-volvo-xc90",
+  "ev": {
+   "slug": "volvo/ex90",
+   "merk": "Volvo",
+   "model": "EX90",
+   "massaRijklaar": 2749,
+   "verbruikKwhPer100km": 18.9
+  },
+  "conventioneel": {
+   "merk": "Volvo",
+   "model": "XC90",
+   "massaRijklaar": 2214,
+   "verbruikLPer100km": 12.2,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "skoda-enyaq-vs-skoda-octavia",
+  "ev": {
+   "slug": "skoda/enyaq",
+   "merk": "Škoda",
+   "model": "Enyaq",
+   "massaRijklaar": 2077,
+   "verbruikKwhPer100km": 15.7
+  },
+  "conventioneel": {
+   "merk": "Škoda",
+   "model": "Octavia",
+   "massaRijklaar": 1344,
+   "verbruikLPer100km": 5.7,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "skoda-elroq-vs-skoda-karoq",
+  "ev": {
+   "slug": "skoda/elroq",
+   "merk": "Škoda",
+   "model": "Elroq",
+   "massaRijklaar": 2051,
+   "verbruikKwhPer100km": 15.7
+  },
+  "conventioneel": {
+   "merk": "Škoda",
+   "model": "Karoq",
+   "massaRijklaar": 1394,
+   "verbruikLPer100km": 5.4,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "bmw-ix1-vs-bmw-x1",
+  "ev": {
+   "slug": "bmw/ix1",
+   "merk": "BMW",
+   "model": "IX1",
+   "massaRijklaar": 1984,
+   "verbruikKwhPer100km": 16.5
+  },
+  "conventioneel": {
+   "merk": "BMW",
+   "model": "X1",
+   "massaRijklaar": 1626,
+   "verbruikLPer100km": 6.6,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "bmw-ix3-vs-bmw-x3",
+  "ev": {
+   "slug": "bmw/ix3",
+   "merk": "BMW",
+   "model": "IX3",
+   "massaRijklaar": 2268,
+   "verbruikKwhPer100km": 15.7
+  },
+  "conventioneel": {
+   "merk": "BMW",
+   "model": "X3",
+   "massaRijklaar": 1803,
+   "verbruikLPer100km": 7.1,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "polestar-2-vs-volvo-s60",
+  "ev": {
+   "slug": "polestar/2",
+   "merk": "Polestar",
+   "model": "2",
+   "massaRijklaar": 2105,
+   "verbruikKwhPer100km": 17.0
+  },
+  "conventioneel": {
+   "merk": "Volvo",
+   "model": "S60",
+   "massaRijklaar": 1605,
+   "verbruikLPer100km": 8.2,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "polestar-3-vs-volvo-xc60",
+  "ev": {
+   "slug": "polestar/3",
+   "merk": "Polestar",
+   "model": "3",
+   "massaRijklaar": 2631,
+   "verbruikKwhPer100km": 19.4
+  },
+  "conventioneel": {
+   "merk": "Volvo",
+   "model": "XC60",
+   "massaRijklaar": 1967,
+   "verbruikLPer100km": 7.7,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "polestar-4-vs-volvo-s60",
+  "ev": {
+   "slug": "polestar/4",
+   "merk": "Polestar",
+   "model": "4",
+   "massaRijklaar": 2336,
+   "verbruikKwhPer100km": 18.9
+  },
+  "conventioneel": {
+   "merk": "Volvo",
+   "model": "S60",
+   "massaRijklaar": 1605,
+   "verbruikLPer100km": 8.2,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "mg-4-vs-mg-zs",
+  "ev": {
+   "slug": "mg/4",
+   "merk": "MG",
+   "model": "4",
+   "massaRijklaar": 1743,
+   "verbruikKwhPer100km": 16.4
+  },
+  "conventioneel": {
+   "merk": "MG",
+   "model": "ZS",
+   "massaRijklaar": 1466,
+   "verbruikLPer100km": 9.5,
+   "brandstof": "PHEV"
+  }
+ },
+ {
+  "slug": "renault-5-vs-renault-clio",
+  "ev": {
+   "slug": "renault/5",
+   "merk": "Renault",
+   "model": "5",
+   "massaRijklaar": 1500,
+   "verbruikKwhPer100km": 15.1
+  },
+  "conventioneel": {
+   "merk": "Renault",
+   "model": "Clio",
+   "massaRijklaar": 1167,
+   "verbruikLPer100km": 6.3,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "cupra-born-vs-volkswagen-golf",
+  "ev": {
+   "slug": "cupra/born",
+   "merk": "Cupra",
+   "model": "Born",
+   "massaRijklaar": 1811,
+   "verbruikKwhPer100km": 15.8
+  },
+  "conventioneel": {
+   "merk": "Volkswagen",
+   "model": "Golf",
+   "massaRijklaar": 1347,
+   "verbruikLPer100km": 6.1,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "audi-q4-vs-audi-q3",
+  "ev": {
+   "slug": "audi/q4",
+   "merk": "Audi",
+   "model": "Q4",
+   "massaRijklaar": 2170,
+   "verbruikKwhPer100km": 17.2
+  },
+  "conventioneel": {
+   "merk": "Audi",
+   "model": "Q3",
+   "massaRijklaar": 1657,
+   "verbruikLPer100km": 7.3,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "mercedes-benz-eqa-vs-mercedes-benz-gla",
+  "ev": {
+   "slug": "mercedes-benz/eqa",
+   "merk": "Mercedes-Benz",
+   "model": "Eqa",
+   "massaRijklaar": 2046,
+   "verbruikKwhPer100km": 16.9
+  },
+  "conventioneel": {
+   "merk": "Mercedes-Benz",
+   "model": "Gla",
+   "massaRijklaar": 1569,
+   "verbruikLPer100km": 5.8,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "mercedes-benz-eqb-vs-mercedes-benz-glb",
+  "ev": {
+   "slug": "mercedes-benz/eqb",
+   "merk": "Mercedes-Benz",
+   "model": "Eqb",
+   "massaRijklaar": 2136,
+   "verbruikKwhPer100km": 17.4
+  },
+  "conventioneel": {
+   "merk": "Mercedes-Benz",
+   "model": "Glb",
+   "massaRijklaar": 1600,
+   "verbruikLPer100km": 5.8,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "mercedes-benz-eqc-vs-mercedes-benz-glc",
+  "ev": {
+   "slug": "mercedes-benz/eqc",
+   "merk": "Mercedes-Benz",
+   "model": "Eqc",
+   "massaRijklaar": 2495,
+   "verbruikKwhPer100km": 22.9
+  },
+  "conventioneel": {
+   "merk": "Mercedes-Benz",
+   "model": "Glc",
+   "massaRijklaar": 2077,
+   "verbruikLPer100km": 7.3,
+   "brandstof": "PHEV"
+  }
+ },
+ {
+  "slug": "ford-explorer-vs-ford-kuga",
+  "ev": {
+   "slug": "ford/explorer",
+   "merk": "Ford",
+   "model": "Explorer",
+   "massaRijklaar": 2172,
+   "verbruikKwhPer100km": 15.0
+  },
+  "conventioneel": {
+   "merk": "Ford",
+   "model": "Kuga",
+   "massaRijklaar": 1771,
+   "verbruikLPer100km": 6.8,
+   "brandstof": "PHEV"
+  }
+ },
+ {
+  "slug": "ford-mustang-mach-e-vs-ford-kuga",
+  "ev": {
+   "slug": "ford/mustang-mach-e",
+   "merk": "Ford",
+   "model": "Mustang Mach-e",
+   "massaRijklaar": 2134,
+   "verbruikKwhPer100km": 17.1
+  },
+  "conventioneel": {
+   "merk": "Ford",
+   "model": "Kuga",
+   "massaRijklaar": 1771,
+   "verbruikLPer100km": 6.8,
+   "brandstof": "PHEV"
+  }
+ },
+ {
+  "slug": "nissan-leaf-vs-nissan-qashqai",
+  "ev": {
+   "slug": "nissan/leaf",
+   "merk": "Nissan",
+   "model": "Leaf",
+   "massaRijklaar": 1642,
+   "verbruikKwhPer100km": 15.0
+  },
+  "conventioneel": {
+   "merk": "Nissan",
+   "model": "Qashqai",
+   "massaRijklaar": 1397,
+   "verbruikLPer100km": 7.2,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "nissan-ariya-vs-nissan-qashqai",
+  "ev": {
+   "slug": "nissan/ariya",
+   "merk": "Nissan",
+   "model": "Ariya",
+   "massaRijklaar": 2099,
+   "verbruikKwhPer100km": 19.1
+  },
+  "conventioneel": {
+   "merk": "Nissan",
+   "model": "Qashqai",
+   "massaRijklaar": 1397,
+   "verbruikLPer100km": 7.2,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "toyota-bz4x-vs-toyota-rav4",
+  "ev": {
+   "slug": "toyota/bz4x",
+   "merk": "Toyota",
+   "model": "BZ4X",
+   "massaRijklaar": 1992,
+   "verbruikKwhPer100km": 14.9
+  },
+  "conventioneel": {
+   "merk": "Toyota",
+   "model": "Rav 4",
+   "massaRijklaar": 1658,
+   "verbruikLPer100km": 8.7,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "mazda-mx-30-vs-mazda-cx-30",
+  "ev": {
+   "slug": "mazda/mx-30",
+   "merk": "Mazda",
+   "model": "MX-30",
+   "massaRijklaar": 1740,
+   "verbruikKwhPer100km": 17.3
+  },
+  "conventioneel": {
+   "merk": "Mazda",
+   "model": "CX-30",
+   "massaRijklaar": 1479,
+   "verbruikLPer100km": 5.3,
+   "brandstof": "PHEV"
+  }
+ },
+ {
+  "slug": "volvo-c40-vs-volvo-xc40",
+  "ev": {
+   "slug": "volvo/c40",
+   "merk": "Volvo",
+   "model": "C40",
+   "massaRijklaar": 2094,
+   "verbruikKwhPer100km": 16.5
+  },
+  "conventioneel": {
+   "merk": "Volvo",
+   "model": "XC40",
+   "massaRijklaar": 1835,
+   "verbruikLPer100km": 6.7,
+   "brandstof": "PHEV"
+  }
+ },
+ {
+  "slug": "volvo-ex40-vs-volvo-xc40",
+  "ev": {
+   "slug": "volvo/ex40",
+   "merk": "Volvo",
+   "model": "EX40",
+   "massaRijklaar": 2075,
+   "verbruikKwhPer100km": 17.1
+  },
+  "conventioneel": {
+   "merk": "Volvo",
+   "model": "XC40",
+   "massaRijklaar": 1835,
+   "verbruikLPer100km": 6.7,
+   "brandstof": "PHEV"
+  }
+ },
+ {
+  "slug": "kia-ev3-vs-kia-sportage",
+  "ev": {
+   "slug": "kia/ev3",
+   "merk": "Kia",
+   "model": "EV3",
+   "massaRijklaar": 1857,
+   "verbruikKwhPer100km": 15.2
+  },
+  "conventioneel": {
+   "merk": "Kia",
+   "model": "Sportage",
+   "massaRijklaar": 1582,
+   "verbruikLPer100km": 7.5,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "porsche-taycan-vs-porsche-panamera",
+  "ev": {
+   "slug": "porsche/taycan",
+   "merk": "Porsche",
+   "model": "Taycan",
+   "massaRijklaar": 2203,
+   "verbruikKwhPer100km": 27.9
+  },
+  "conventioneel": {
+   "merk": "Porsche",
+   "model": "Panamera",
+   "massaRijklaar": 2169,
+   "verbruikLPer100km": 3.1,
+   "brandstof": "PHEV"
+  }
+ },
+ {
+  "slug": "renault-zoe-vs-renault-clio",
+  "ev": {
+   "slug": "renault/zoe",
+   "merk": "Renault",
+   "model": "Zoe",
+   "massaRijklaar": 1573,
+   "verbruikKwhPer100km": 14.7
+  },
+  "conventioneel": {
+   "merk": "Renault",
+   "model": "Clio",
+   "massaRijklaar": 1167,
+   "verbruikLPer100km": 6.3,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "citroen-e-c4-vs-citroen-c4",
+  "ev": {
+   "slug": "citroen/e-c4",
+   "merk": "Citroën",
+   "model": "E-C4",
+   "massaRijklaar": 1635,
+   "verbruikKwhPer100km": 15.2
+  },
+  "conventioneel": {
+   "merk": "Citroën",
+   "model": "C4",
+   "massaRijklaar": 1312,
+   "verbruikLPer100km": 6.4,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "volvo-ec40-vs-volvo-xc40",
+  "ev": {
+   "slug": "volvo/ec40",
+   "merk": "Volvo",
+   "model": "EC40",
+   "massaRijklaar": 2102,
+   "verbruikKwhPer100km": 17.2
+  },
+  "conventioneel": {
+   "merk": "Volvo",
+   "model": "XC40",
+   "massaRijklaar": 1835,
+   "verbruikLPer100km": 6.7,
+   "brandstof": "PHEV"
+  }
+ },
+ {
+  "slug": "audi-q6-vs-audi-q5",
+  "ev": {
+   "slug": "audi/q6",
+   "merk": "Audi",
+   "model": "Q6",
+   "massaRijklaar": 2272,
+   "verbruikKwhPer100km": 17.3
+  },
+  "conventioneel": {
+   "merk": "Audi",
+   "model": "Q5",
+   "massaRijklaar": 1974,
+   "verbruikLPer100km": 8.4,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "kia-ev2-vs-kia-stonic",
+  "ev": {
+   "slug": "kia/ev2",
+   "merk": "Kia",
+   "model": "EV2",
+   "massaRijklaar": 1638,
+   "verbruikKwhPer100km": 15.3
+  },
+  "conventioneel": {
+   "merk": "Kia",
+   "model": "Stonic",
+   "massaRijklaar": 1217,
+   "verbruikLPer100km": 5.2,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "kia-ev5-vs-kia-sportage",
+  "ev": {
+   "slug": "kia/ev5",
+   "merk": "Kia",
+   "model": "EV5",
+   "massaRijklaar": 2093,
+   "verbruikKwhPer100km": 17.7
+  },
+  "conventioneel": {
+   "merk": "Kia",
+   "model": "Sportage",
+   "massaRijklaar": 1582,
+   "verbruikLPer100km": 7.5,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "kia-ev4-vs-kia-niro",
+  "ev": {
+   "slug": "kia/ev4",
+   "merk": "Kia",
+   "model": "EV4",
+   "massaRijklaar": 1893,
+   "verbruikKwhPer100km": 15.5
+  },
+  "conventioneel": {
+   "merk": "Kia",
+   "model": "Niro",
+   "massaRijklaar": 1604,
+   "verbruikLPer100km": 3.8,
+   "brandstof": "PHEV"
+  }
+ },
+ {
+  "slug": "mini-cooper-se-vs-mini-cooper",
+  "ev": {
+   "slug": "mini/cooper-se",
+   "merk": "MINI",
+   "model": "Cooper SE",
+   "massaRijklaar": 1495,
+   "verbruikKwhPer100km": 14.9
+  },
+  "conventioneel": {
+   "merk": "MINI",
+   "model": "Cooper",
+   "massaRijklaar": 1257,
+   "verbruikLPer100km": 5.7,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "jeep-avenger-vs-jeep-compass",
+  "ev": {
+   "slug": "jeep/avenger",
+   "merk": "Jeep",
+   "model": "Avenger",
+   "massaRijklaar": 1514,
+   "verbruikKwhPer100km": 15.7
+  },
+  "conventioneel": {
+   "merk": "Jeep",
+   "model": "Compass",
+   "massaRijklaar": 1762,
+   "verbruikLPer100km": 7.5,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "citroen-e-c3-vs-citroen-c3",
+  "ev": {
+   "slug": "citroen/e-c3",
+   "merk": "Citroën",
+   "model": "E-C3",
+   "massaRijklaar": 1490,
+   "verbruikKwhPer100km": 16.9
+  },
+  "conventioneel": {
+   "merk": "Citroën",
+   "model": "C3",
+   "massaRijklaar": 1098,
+   "verbruikLPer100km": 5.8,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "citroen-e-c4-x-vs-citroen-c4-x",
+  "ev": {
+   "slug": "citroen/e-c4-x",
+   "merk": "Citroën",
+   "model": "E-C4 X",
+   "massaRijklaar": 1658,
+   "verbruikKwhPer100km": 14.5
+  },
+  "conventioneel": {
+   "merk": "Citroën",
+   "model": "C4 X",
+   "massaRijklaar": 1397,
+   "verbruikLPer100km": 4.9,
+   "brandstof": "PHEV"
+  }
+ },
+ {
+  "slug": "jaguar-i-pace-vs-jaguar-f-pace",
+  "ev": {
+   "slug": "jaguar/i-pace",
+   "merk": "Jaguar",
+   "model": "I-pace",
+   "massaRijklaar": 2244,
+   "verbruikKwhPer100km": 24.6
+  },
+  "conventioneel": {
+   "merk": "Jaguar",
+   "model": "F-pace",
+   "massaRijklaar": 2020,
+   "verbruikLPer100km": 7.7,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "xpeng-g6-vs-volvo-s60",
+  "ev": {
+   "slug": "xpeng/g6",
+   "merk": "Xpeng",
+   "model": "G6",
+   "massaRijklaar": 2182,
+   "verbruikKwhPer100km": 17.6
+  },
+  "conventioneel": {
+   "merk": "Volvo",
+   "model": "S60",
+   "massaRijklaar": 1605,
+   "verbruikLPer100km": 8.2,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "mg-zs-ev-vs-mg-zs",
+  "ev": {
+   "slug": "mg/zs-ev",
+   "merk": "MG",
+   "model": "ZS EV",
+   "massaRijklaar": 1641,
+   "verbruikKwhPer100km": 17.3
+  },
+  "conventioneel": {
+   "merk": "MG",
+   "model": "ZS",
+   "massaRijklaar": 1466,
+   "verbruikLPer100km": 9.5,
+   "brandstof": "PHEV"
+  }
+ }
+]

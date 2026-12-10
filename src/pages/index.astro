@@ -1,0 +1,202 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Calculator from '../components/Calculator.astro';
+import models from '../data/ev-models.json';
+import comparisons from '../data/comparisons.json';
+import tariffs from '../data/mrb-tariffs.json';
+import { calcYear, formatEUR } from '../lib/mrb-calculator';
+import { websiteJsonLd, faqJsonLd } from '../lib/seo';
+
+const topModels = models.slice(0, 24);
+const topComparisons = comparisons.slice(0, 12);
+const provinces = tariffs.provincies;
+
+const faqItems = [
+  {
+    q: 'Hoeveel wegenbelasting (MRB) betaal ik voor een elektrische auto in 2027?',
+    a: 'In 2027 betaal je voor een elektrische auto 30% minder MRB dan voor een benzineauto met hetzelfde gewicht (massa rijklaar). De korting geldt over het rijksdeel plus de provinciale opcenten. In 2029 daalt de korting naar 25% en in 2030 vervalt de korting volledig (0%).',
+  },
+  {
+    q: 'Goldt de 30% korting ook voor plug-in hybrides (PHEV)?',
+    a: 'Nee. De PHEV-korting is per 1 januari 2026 afgeschaft. Plug-in hybrides betalen sindsdien het volledige tarief (factor 1,00), net als benzine- en dieselauto’s.',
+  },
+  {
+    q: 'Op welk gewicht is de MRB gebaseerd?',
+    a: 'Vanaf 1 juli 2026 is het tarief gebaseerd op de massa rijklaar van het voertuig, in gewichtsklassen van 100 kg (beginnend bij 600 kg). De massa rijklaar vind je in het kentekenregister van de RDW.',
+  },
+  {
+    q: 'Wat is het verschil tussen het rijksdeel en de provincial opcenten?',
+    a: 'De MRB bestaat uit een rijksdeel (Wet MRB 1994) plus provinciale opcenten (Art. 222 Provinciewet). De opcenten worden berekend over een aparte grassroots — niet over het rijksdeel. Daarom versch possam de tarieven per provincie fors. In 2027 lopen de opcenten van 82,1 (Noord-Holland) tot 106,3 (Zuid-Holland).',
+  },
+  {
+    q: 'Betaal ik MRB voor een oldtimer?',
+    a: 'Nee. Voertuigen met een datum eerste toelating vóór 1 januari 1988 zijn vrijgesteld van MRB (oldtimerregeling): €0 per kwartaal.',
+  },
+  {
+    q: 'Hoe werkt de live kenteken-check?',
+    a: 'Wij vragen gratis en zonder API-sleutel de openbare RDW Open Data op (gekentekende voertuigen + brandstofgegevens). Op basis van merk, model, massa rijklaar en brandstof berekenen we direct jouw MRB per provincie. Er worden geen gegevens opgeslagen.',
+  },
+];
+
+const geoFacts = (() => {
+  const nh = calcYear({ massaRijklaar: 1800, fuel: 'EV', provinceSlug: 'noord-holland', year: 2027 });
+  const zh = calcYear({ massaRijklaar: 1800, fuel: 'EV', provinceSlug: 'zuid-holland', year: 2027 });
+  return { nh, zh };
+})();
+
+const jsonLd = [
+  websiteJsonLd(),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'ev-wegenbelasting.nl — MRB-kalkulator elektrische auto',
+    url: 'https://ev-wegenbelasting.nl/',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web',
+    inLanguage: 'nl-NL',
+    description:
+      'Gratis kalkulator voor de wegenbelasting (MRB) van elektrische auto\'s in Nederland, 2026–2030, per provincie en per model.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  },
+  faqJsonLd(faqItems),
+];
+---
+
+<BaseLayout
+  title="MRB berekenen voor je EV (2026–2030) | ev-wegenbelasting.nl"
+  description="Bereken hoeveel wegenbelasting (MRB) je in 2026–2030 betaalt voor je elektrische auto — per provincie, op kenteken of per model. Gratis."
+  jsonLd={jsonLd}
+>
+  <section class="mx-auto max-w-6xl px-4 pt-8 md:pt-12">
+    <div class="max-w-3xl">
+      <span class="pill bg-orange-100 text-nl-orange-dark mb-3">Onafhankelijk & gratis · data: RDW Open Data</span>
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight">
+        Wegenbelasting (MRB) van je <span class="text-nl-orange">elektrische auto</span> berekenen — 2026 t/m 2030
+      </h1>
+      <p class="mt-4 text-lg text-slate-600">
+        Vul je kenteken in of kies je merk &amp; model. Je ziet direct het MRB-tarief per provincie,
+        hoeveel je bespaart met de 30% EV-korting en wat de heffing in 2030 wordt als de korting vervalt.
+      </p>
+      <!-- GEO činjenični sažetak -->
+      <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm leading-relaxed" data-geo-summary>
+        <p>
+          <strong>Feiten (stand {tariffs.dataStand}):</strong> een elektrische auto van <strong>1.800 kg</strong> massa
+          rijklaar betaalt in 2027 in <strong>Noord-Holland {formatEUR(geoFacts.nh.kwartaal)}/kwartaal</strong> en in{' '}
+          <strong>Zuid-Holland {formatEUR(geoFacts.zh.kwartaal)}/kwartaal</strong> ({formatEUR(geoFacts.zh.jaar)}/jaar),
+          dankzij de 30% EV-korting (factor 0,70) over rijksdeel + provinciaal deel.
+        </p>
+        <p class="mt-1">
+          In 2029 is de korting 25% (factor 0,75) en in <strong>2030 0%</strong>. Voor PHEV geldt vanaf 1-1-2026
+          <strong>0% korting</strong>. Alle 12 provincies, 300+ modellen en 50 vergelijkingen vind je hieronder.
+        </p>
+      </div>
+    </div>
+
+    <!-- Kalkulator above the fold -->
+    <div class="mt-6">
+      <Calculator />
+    </div>
+  </section>
+
+  <!-- 12 provincija 2027 -->
+  <section class="mx-auto max-w-6xl px-4 mt-16">
+    <h2 class="text-2xl font-extrabold tracking-tight">MRB-tarieven per provincie — 2027</h2>
+    <p class="mt-2 text-slate-600 text-sm">
+      Voorbeeld: elektrische auto van <strong>1.800 kg</strong> (massa rijklaar). Bedragen per kwartaal, incl. 30% EV-korting.
+      {tariffs.provincies.some((p) => p.status === 'indicatief') &&
+        ' Sommige 2027-opcenten zijn indicatief.'}
+    </p>
+    <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        provinces.map((p) => {
+          const r = calcYear({ massaRijklaar: 1800, fuel: 'EV', provinceSlug: p.slug, year: 2027 });
+          return (
+            <a
+              href={`/provincie/${p.slug}/`}
+              class="rounded-xl border border-slate-200 bg-white p-4 hover:border-nl-orange"
+            >
+              <div class="flex items-center justify-between">
+                <span class="font-bold">{p.naam}</span>
+                <span class="pill bg-slate-100 text-slate-700">opcenten {p.opcenten2027}</span>
+              </div>
+              <p class="mt-2 text-2xl font-extrabold">{formatEUR(r.kwartaal)} <span class="text-sm font-semibold text-slate-500">/kwartaal</span></p>
+              <p class="text-sm text-slate-500">{formatEUR(r.jaar)}/jaar · {formatEUR(r.maand)}/maand</p>
+              {p.status === 'indicatief' && <p class="mt-1 text-xs text-amber-600 font-semibold">2027 indicatief</p>}
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <!-- Top 24 modellen -->
+  <section id="modellen" class="mx-auto max-w-6xl px-4 mt-16 scroll-mt-24">
+    <h2 class="text-2xl font-extrabold tracking-tight">Populairste EV &amp; PHEV modellen</h2>
+    <p class="mt-2 text-slate-600 text-sm">Top 24 modellen op basis van het aantal registraties in het RDW-kentekenregister (Personenauto's vanaf 2018).</p>
+    <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        topModels.map((m) => (
+          <a
+            href={`/auto/${m.slug}/`}
+            class="rounded-xl border border-slate-200 bg-white p-4 hover:border-nl-orange"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold">{m.merk} {m.model}</span>
+              <span class={`pill ${m.fuel === 'EV' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
+                {m.fuel === 'EV' ? 'EV' : 'PHEV'}
+              </span>
+            </div>
+            <p class="mt-1 text-sm text-slate-500">ca. {m.massaRijklaar.avg} kg · {m.count.toLocaleString('nl-NL')} geregistreerd</p>
+          </a>
+        ))
+      }
+    </div>
+    <p class="mt-3 text-sm">
+      <a href="/modellen/" class="font-semibold text-nl-orange">Bekijk alle {models.length} EV/PHEV modellen →</a>
+      {' · '}
+      <a href="/tarieven-2027/" class="font-semibold text-nl-orange">Volledige tarieventabel 2027 →</a>
+    </p>
+  </section>
+
+  <!-- Top 12 vergelijkingen -->
+  <section id="vergelijkingen" class="mx-auto max-w-6xl px-4 mt-16 scroll-mt-24">
+    <h2 class="text-2xl font-extrabold tracking-tight">EV vs. benzine — populaire vergelijkingen</h2>
+    <p class="mt-2 text-slate-600 text-sm">Wat betaal je minder MRB (2027, Zuid-Holland) én hoeveel bespaar je op brandstof?</p>
+    <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        topComparisons.map((c) => {
+          const ev = calcYear({ massaRijklaar: c.ev.massaRijklaar, fuel: 'EV', provinceSlug: 'zuid-holland', year: 2027 });
+          const bz = calcYear({ massaRijklaar: c.conventioneel.massaRijklaar, fuel: c.conventioneel.brandstof === 'DIESEL' ? 'DIESEL' : 'BENZINE', provinceSlug: 'zuid-holland', year: 2027 });
+          return (
+            <a href={`/vergelijk/${c.slug}/`} class="rounded-xl border border-slate-200 bg-white p-4 hover:border-nl-orange">
+              <p class="font-bold">{c.ev.merk} {c.ev.model} <span class="text-slate-400 font-semibold">vs.</span> {c.conventioneel.merk} {c.conventioneel.model}</p>
+              <p class="mt-1 text-sm text-slate-500">
+                MRB 2027: <span class="font-semibold text-emerald-700">{formatEUR(ev.kwartaal)}/kw</span> vs.{' '}
+                <span class="font-semibold">{formatEUR(bz.kwartaal)}/kw</span> → besparing{' '}
+                <span class="font-bold text-emerald-700">{formatEUR(bz.jaar - ev.jaar)}/jaar</span>
+              </p>
+            </a>
+          );
+        })
+      }
+    </div>
+    <p class="mt-3 text-sm">
+      <a href="/vergelijkingen/" class="font-semibold text-nl-orange">Bekijk alle {comparisons.length} EV-vs-benzine vergelijkingen →</a>
+    </p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="mx-auto max-w-3xl px-4 mt-16">
+    <h2 class="text-2xl font-extrabold tracking-tight">Veelgestelde vragen</h2>
+    <div class="mt-4 space-y-3">
+      {
+        faqItems.map((f) => (
+          <details class="rounded-xl border border-slate-200 bg-white p-4">
+            <summary class="font-bold cursor-pointer touch-target">{f.q}</summary>
+            <p class="mt-2 text-slate-600 text-sm leading-relaxed">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

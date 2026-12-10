@@ -1,0 +1,25 @@
+{
+  "name": "ev-wegenbelasting",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wegenbelasting (MRB) kalkulator za električna vozila u Nizozemskoj — ev-wegenbelasting.nl",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "fetch-data": "python3 scripts/fetch-rdw-models.py",
+    "fetch-data:sample": "python3 scripts/fetch-rdw-models.py --sample",
+    "test:mrb": "node scripts/test-mrb.mjs",
+    "audit": "node scripts/audit-check.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.4.1",
+    "astro": "^5.7.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.3"
+  }
+}

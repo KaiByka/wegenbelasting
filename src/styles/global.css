@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --color-nl-orange: #e17000;
+  --color-nl-orange-dark: #b35600;
+  --color-plate-yellow: #f7c948;
+  --color-ink: #0f172a;
+}
+
+html {
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-slate-900 antialiased;
+  overflow-x: hidden;
+}
+
+/* Bez hover-zoom na karticama i bez underline op hover — per spec */
+a {
+  text-decoration: none;
+}
+
+/* Žuti NL kenteken input */
+.kenteken-input {
+  background-color: var(--color-plate-yellow);
+  border: 2px solid #1e293b;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #0f172a;
+  min-height: 44px;
+}
+.kenteken-input::placeholder {
+  color: #475569;
+  letter-spacing: 0.15em;
+}
+.kenteken-input:focus {
+  outline: 3px solid #0f172a;
+  outline-offset: 2px;
+}
+
+/* Pill oznake */
+.pill {
+  @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold;
+}
+
+/* Ad slot s CLS zaštitom */
+.ad-slot {
+  min-height: 250px;
+}
+@media (min-width: 768px) {
+  .ad-slot {
+    min-height: 90px;
+  }
+}
+
+/* Touch targeti ≥ 44px */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Sticky bottom bar na mobitelu */
+@media (max-width: 767px) {
+  .mobile-sticky-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+  }
+  body {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Skriveno kad su rezultati u viewportu (klasa se postavlja iz JS-a) */
+.mobile-sticky-bar.is-hidden {
+  transform: translateY(110%);
+  transition: transform 0.25s ease;
+}
+
+/* Čisti CSS stupčasti graf */
+.chart-bar {
+  transition: height 0.4s ease;
+}

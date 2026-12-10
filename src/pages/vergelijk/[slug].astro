@@ -1,0 +1,221 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import comparisons from '../../data/comparisons.json';
+import { calcRange, formatEUR } from '../../lib/mrb-calculator';
+import { breadcrumbJsonLd, faqJsonLd } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return comparisons.map((c) => ({
+    params: { slug: c.slug },
+    props: { comp: c },
+  }));
+}
+
+const { comp } = Astro.props;
+const ev = comp.ev;
+const cv = comp.conventioneel;
+
+const evRange = calcRange({ massaRijklaar: ev.massaRijklaar, fuel: 'EV', provinceSlug: 'zuid-holland' });
+const cvRange = calcRange({
+  massaRijklaar: cv.massaRijklaar,
+  fuel: cv.brandstof === 'DIESEL' ? 'DIESEL' : 'BENZINE',
+  provinceSlug: 'zuid-holland',
+});
+const ev2027 = evRange.years.find((y) => y.year === 2027)!;
+const cv2027 = cvRange.years.find((y) => y.year === 2027)!;
+const mrbVerschilJaar = cv2027.jaar - ev2027.jaar;
+
+const BENZINE_PRIJS = 2.0; // €/L
+const STROOM_PRIJS = 0.28; // €/kWh
+const kwh = ev.verbruikKwhPer100km;
+const liters = cv.verbruikLPer100km;
+// break-even km/jaar: mrbVerschil = km/100 * (liters*BENZINE - kwh*STROOM)
+const kostenPer100Ev = (kwh * STROOM_PRIJS);
+const kostenPer100Cv = (liters * BENZINE_PRIJS);
+const breakEvenKm = kostenPer100Cv > kostenPer100Ev ? Math.round((mrbVerschilJaar * 100) / (kostenPer100Cv - kostenPer100Ev)) : 0;
+
+const title = `${ev.merk} ${ev.model} vs. ${cv.merk} ${cv.model} — MRB 2026–2030`;
+// unakrsni linkovi: druge usporedbe s istim EV-merkem
+const related = comparisons
+  .filter((c) => c.slug !== comp.slug && c.ev.merk === ev.merk)
+  .slice(0, 5);
+const faqItems = [
+  {
+    q: `Wat is het MRB-verschil in 2027 tussen ${ev.merk} ${ev.model} en ${cv.merk} ${cv.model}?`,
+    a: `In Zuid-Holland betaal je in 2027 voor de ${ev.merk} ${ev.model} (${formatEUR(ev2027.kwartaal)}/kwartaal) ${formatEUR(mrbVerschilJaar)}/jaar minder MRB dan voor de ${cv.merk} ${cv.model} (${formatEUR(cv2027.kwartaal)}/kwartaal), dankzij de 30% EV-korting.`,
+  },
+  {
+    q: `Na hoeveel kilometer per jaar is de ${ev.merk} ${ev.model} goedkoper?`,
+    a: `Bij een benzineprijs van ca. €${BENZINE_PRIJS.toFixed(2)}/L en stroom van ca. €${STROOM_PRIJS.toFixed(2)}/kWh ligt het break-even punt op ca. ${breakEvenKm.toLocaleString('nl-NL')} km per jaar (MRB-voordeel + brandstofbesparing).`,
+  },
+  {
+    q: `Hoe zit het in 2030, als de EV-korting vervalt?`,
+    a: `In 2030 is de korting 0%. De ${ev.merk} ${ev.model} betaalt dan evenveel MRB per kg als een benzineauto; het verschil zit dan puur in de brandstofkosten (ca. ${kwh} kWh/100 km vs. ${liters} L/100 km).`,
+  },
+];
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', url: 'https://ev-wegenbelasting.nl/' },
+    { name: 'Vergelijkingen', url: 'https://ev-wegenbelasting.nl/#vergelijkingen' },
+    { name: `${ev.merk} ${ev.model} vs. ${cv.merk} ${cv.model}`, url: `https://ev-wegenbelasting.nl/vergelijk/${comp.slug}/` },
+  ]),
+  faqJsonLd(faqItems),
+];
+---
+
+<BaseLayout
+  title={title}
+  description={`MRB-vergelijking ${ev.merk} ${ev.model} (EV, ${ev.massaRijklaar} kg) vs. ${cv.merk} ${cv.model} (${cv.massaRijklaar} kg): verschil 2027 ${formatEUR(mrbVerschilJaar)}/jaar, incl. break-even km.`}
+  canonical={`https://ev-wegenbelasting.nl/vergelijk/${comp.slug}/`}
+  rawTitle={true}
+  jsonLd={jsonLd}
+>
+  <section class="mx-auto max-w-6xl px-4 pt-8">
+    <nav class="text-sm text-slate-500" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-nl-orange">Home</a> <span aria-hidden="true">/</span>{' '}
+      <span class="text-slate-800 font-semibold">{ev.merk} {ev.model} vs. {cv.merk} {cv.model}</span>
+    </nav>
+
+    <h1 class="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight">
+      {ev.merk} {ev.model} <span class="text-nl-orange">vs.</span> {cv.merk} {cv.model}
+    </h1>
+    <p class="mt-2 text-slate-600">
+      Elektrische {ev.merk} {ev.model} ({ev.massaRijklaar} kg, ca. {kwh} kWh/100 km) vergeleken met de{' '}
+      {cv.brandstof.toLowerCase()} {cv.merk} {cv.model} ({cv.massaRijklaar} kg, ca. {liters} L/100 km).
+    </p>
+
+    <!-- GEO činjenični sažetak -->
+    <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm leading-relaxed" data-geo-summary>
+      <p>
+        <strong>Feiten (RDW Open Data):</strong> in 2027 (Zuid-Holland) betaal je voor de {ev.merk} {ev.model}{' '}
+        <strong>{formatEUR(ev2027.kwartaal)}/kwartaal ({formatEUR(ev2027.jaar)}/jaar)</strong> met 30% EV-korting, vs.{' '}
+        <strong>{formatEUR(cv2027.kwartaal)}/kwartaal ({formatEUR(cv2027.jaar)}/jaar)</strong> voor de {cv.merk}{' '}
+        {cv.model} — een MRB-voordeel van <strong>{formatEUR(mrbVerschilJaar)}/jaar</strong>.
+      </p>
+      <p class="mt-1">
+        Break-even: bij ca. <strong>{breakEvenKm.toLocaleString('nl-NL')} km/jaar</strong> (benzine €{BENZINE_PRIJS.toFixed(2)}/L,
+        stroom €{STROOM_PRIJS.toFixed(2)}/kWh) is de EV in totaal goedkoper. In 2030 is de EV-korting 0%.
+      </p>
+    </div>
+
+    <!-- Usporedna kartica -->
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+      <div class="rounded-xl border-2 border-emerald-500 bg-emerald-50 p-4">
+        <span class="pill bg-emerald-500 text-white">EV</span>
+        <p class="mt-2 text-xl font-extrabold">{ev.merk} {ev.model}</p>
+        <p class="text-sm text-slate-600">massa rijklaar: {ev.massaRijklaar} kg · verbruik: {kwh} kWh/100 km</p>
+        <p class="mt-2 text-2xl font-extrabold">{formatEUR(ev2027.kwartaal)} <span class="text-sm font-semibold text-slate-500">/kwartaal 2027</span></p>
+        <p class="text-sm text-slate-500">{formatEUR(ev2027.jaar)}/jaar · 30% korting t/m 2028</p>
+      </div>
+      <div class="rounded-xl border-2 border-slate-300 bg-slate-50 p-4">
+        <span class="pill bg-slate-600 text-white">{cv.brandstof}</span>
+        <p class="mt-2 text-xl font-extrabold">{cv.merk} {cv.model}</p>
+        <p class="text-sm text-slate-600">massa rijklaar: {cv.massaRijklaar} kg · verbruik: {liters} L/100 km</p>
+        <p class="mt-2 text-2xl font-extrabold">{formatEUR(cv2027.kwartaal)} <span class="text-sm font-semibold text-slate-500">/kwartaal 2027</span></p>
+        <p class="text-sm text-slate-500">{formatEUR(cv2027.jaar)}/jaar · geen korting</p>
+      </div>
+    </div>
+
+    <p class="mt-4 rounded-xl bg-emerald-50 border border-emerald-200 p-4 font-semibold text-emerald-900">
+      MRB-voordeel 2027 (Zuid-Holland): {formatEUR(mrbVerschilJaar)}/jaar ({formatEUR(cv2027.kwartaal - ev2027.kwartaal)}/kwartaal)
+    </p>
+
+    <!-- Break-even klizač godišnje kilometraže -->
+    <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-4 md:p-6" id="breakeven">
+      <h2 class="text-xl font-extrabold tracking-tight">Break-even: hoeveel km per jaar rij je?</h2>
+      <p class="mt-1 text-sm text-slate-600">
+        Benzine ca. €{BENZINE_PRIJS.toFixed(2)}/L · stroom ca. €${STROOM_PRIJS.toFixed(2)}/kWh. Bij het punt waar MRB-voordeel +
+        brandstofbesparing elkaar opheffen, is de EV in total goedkoper.
+      </p>
+      <label for="km-slider" class="block text-sm font-semibold mt-4">
+        Kilometers per jaar: <output id="km-value" for="km-slider" class="font-bold">{breakEvenKm.toLocaleString('nl-NL')} km</output>
+      </label>
+      <input id="km-slider" type="range" min="0" max="50000" step="500" value={String(breakEvenKm)} class="w-full touch-target accent-nl-orange" />
+      <div class="flex justify-between text-xs text-slate-500"><span>0 km</span><span>50.000 km</span></div>
+      <div id="breakeven-result" class="mt-3 rounded-lg bg-slate-900 text-white p-4 text-sm" aria-live="polite"></div>
+    </div>
+
+    <!-- Vremenska crta -->
+    <h2 class="mt-10 text-xl font-extrabold tracking-tight">MRB 2026–2030 (Zuid-Holland, per jaar)</h2>
+    <div class="mt-3 overflow-x-auto">
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr class="text-left text-xs uppercase text-slate-500 border-b-2 border-slate-200">
+            <th class="py-2 pr-4">Jaar</th>
+            <th class="py-2 pr-4">{ev.merk} {ev.model} (EV)</th>
+            <th class="py-2 pr-4">{cv.merk} {cv.model}</th>
+            <th class="py-2">Verschil</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            evRange.years.map((y, i) => {
+              const c = cvRange.years[i];
+              return (
+                <tr class="border-b border-slate-100">
+                  <td class="py-2 pr-4 font-semibold">{y.year}</td>
+                  <td class="py-2 pr-4">{formatEUR(y.jaar)} {y.evKortingPct > 0 && <span class="text-xs text-emerald-700">(−{y.evKortingPct}%)</span>}</td>
+                  <td class="py-2 pr-4">{formatEUR(c.jaar)}</td>
+                  <td class="py-2 font-semibold text-emerald-700">{formatEUR(c.jaar - y.jaar)}</td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Unakrsno linkanje -->
+    <section class="mt-8 rounded-xl border border-slate-200 bg-white p-4">
+      <h2 class="font-extrabold">Meer vergelijkingen</h2>
+      <ul class="mt-2 space-y-1 text-sm">
+        <li>
+          <a href={`/auto/${ev.slug}/`} class="text-nl-orange font-semibold">{ev.merk} {ev.model} per provincie →</a>
+        </li>
+        <li>
+          <a href="/provincie/zuid-holland/" class="text-nl-orange font-semibold">MRB in Zuid-Holland →</a>
+        </li>
+        {related.map((r) => (
+          <li>
+            <a href={`/vergelijk/${r.slug}/`} class="text-nl-orange hover:text-nl-orange-dark">
+              {r.ev.merk} {r.ev.model} vs. {r.conventioneel.merk} {r.conventioneel.model}
+            </a>
+          </li>
+        ))}
+        <li><a href="/vergelijkingen/" class="text-nl-orange font-semibold">Alle {comparisons.length} vergelijkingen →</a></li>
+      </ul>
+    </section>
+
+    <p class="mt-6 text-sm text-slate-500">
+      Terug naar de <a href="/" class="text-nl-orange font-semibold">MRB-kalkulator</a>. Bronnen: RDW Open Data,
+      Wet MRB 1994, Art. 222 Provinciewet — zie <a href="/methodiek/" class="text-nl-orange font-semibold">methodiek</a>.
+    </p>
+  </section>
+
+  <script is:inline define:vars={{ mrbVerschilJaar, kostenPer100Ev, kostenPer100Cv, kwh, liters, Benzine: BENZINE_PRIJS, Stroom: STROOM_PRIJS }}>
+    (function () {
+      var slider = document.getElementById('km-slider');
+      var out = document.getElementById('km-value');
+      var res = document.getElementById('breakeven-result');
+      if (!slider) return;
+      function fmt(n) {
+        return '€' + Math.round(n).toLocaleString('nl-NL');
+      }
+      function update() {
+        var km = Number(slider.value);
+        out.textContent = km.toLocaleString('nl-NL') + ' km';
+        var mrbVoordeel = mrbVerschilJaar; // per jaar, 2027
+        var brandstof = (km / 100) * (kostenPer100Cv - kostenPer100Ev);
+        var totaal = mrbVoordeel + brandstof;
+        if (totaal >= 0) {
+          res.textContent = 'Bij ' + km.toLocaleString('nl-NL') + ' km/jaar bespaar je ca. ' + fmt(totaal) + '/jaar met de EV (MRB ' + fmt(mrbVoordeel) + ' + brandstof ' + fmt(brandstof) + ').';
+        } else {
+          res.textContent = 'Bij ' + km.toLocaleString('nl-NL') + ' km/jaar is de EV ca. ' + fmt(-totaal) + '/jaar duurder (brandstof ' + fmt(brandstof) + ' vs. MRB-voordeel ' + fmt(mrbVoordeel) + ').';
+        }
+      }
+      slider.addEventListener('input', update);
+      update();
+    })();
+  </script>
+</BaseLayout>

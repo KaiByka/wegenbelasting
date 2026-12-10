@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Zaštićeni kontakt e-mail u Base64 (nema kućne adresomnakom — AVG)
+const kontaktEmailB64 = 'aW5mb0Bldi13ZWdlbmJlbGFzdGluZy5ubA=='; // info@ev-wegenbelasting.nl
+---
+
+<BaseLayout
+  title="Privacyverklaring (AVG) — ev-wegenbelasting.nl"
+  description="Hoe ev-wegenbelasting.nl omgaat met persoonsgegevens volgens de AVG/GDPR: cookies, Consent Mode v2, RDW live check en contact."
+  canonical="https://ev-wegenbelasting.nl/privacy/"
+  noindex={true}
+>
+  <article class="mx-auto max-w-3xl px-4 pt-8">
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Privacyverklaring (AVG)</h1>
+    <p class="mt-2 text-sm text-slate-500">Laatst bijgewerkt: 2026</p>
+
+    <h2 class="mt-8 text-2xl font-extrabold">1. Wie zijn wij?</h2>
+    <p class="mt-2 text-slate-700">
+      ev-wegenbelasting.nl is een onafhankelijke informatieve website over de motorrijtuigenbelasting (MRB) in
+      Nederland.Wij zijn geen onderdeel van de Belastingdienst of de RDW. Voor vragen over deze privacyverklaring kun
+      je contact opnemen via het e-mailadres dat hieronder in gecodeerde vorm staat (Base64), om spam te vermijden:
+    </p>
+    <p class="mt-2 font-mono text-sm bg-slate-100 rounded-lg px-3 py-2 inline-block select-all">{kontaktEmailB64}</p>
+    <p class="mt-1 text-sm text-slate-500">(Base64-decoderen geeft het contactadres; wij publiceren bewust geen woonadres, conform de AVG-richtlijnen voor webpublicaties.)</p>
+
+    <h2 class="mt-8 text-2xl font-extrabold">2. Welke gegevens verwerken wij?</h2>
+    <ul class="mt-2 list-disc pl-5 space-y-1 text-slate-700">
+      <li><strong>Geen accounts, geen formulieren.</strong> We slaan geen persoonsgegevens op op onze servers.</li>
+      <li><strong>Live kenteken-check (RDW):</strong> als je een kenteken invult, wordt dat kenteken alleen vanuit jouw browser naar de openbare RDW Open Data API gestuurd. Wij slaan het niet op, loggen het niet en koppelen het niet aan jou.</li>
+      <li><strong>Cookies / lokale opslag:</strong> alleen je cookievoorkeur (akkoord/weigeren) in <code>localStorage</code>, plus anonieme statistiek/advertenties <em>uitsluitend na jouw toestemming</em> (zie punt 3).</li>
+      <li><strong>Serverlogs:</strong> onze hoster (GitHub Pages) kan technische logs bewaren (IP, timestamp) voor beveiliging; deze zijn niet herleidbaar tot personen voor ons.</li>
+    </ul>
+
+    <h2 class="mt-8 text-2xl font-extrabold">3. Google Consent Mode v2</h2>
+    <p class="mt-2 text-slate-700">
+      Vóórdat er ook maar één cookie of tag wordt geladen, staan de toestemmingsstanden op <code>'denied'</code>:
+    </p>
+    <ul class="mt-2 list-disc pl-5 space-y-1 text-slate-700 font-mono text-sm">
+      <li>ad_storage: <strong>'denied'</strong></li>
+      <li>ad_user_data: <strong>'denied'</strong></li>
+      <li>ad_personalization: <strong>'denied'</strong></li>
+      <li>analytics_storage: <strong>'denied'</strong></li>
+    </ul>
+    <p class="mt-2 text-slate-700">
+      Pas na een expliciete klik op „Akkoord” in de cookiebanner worden deze standen op <code>'granted'</code> gezet
+      (Consent Mode v2, <code>wait_for_update: 500</code>). Bij „Weigeren” blijven ze <code>'denied'</code>.
+    </p>
+
+    <h2 class="mt-8 text-2xl font-extrabold">4. Jouw rechten (AVG)</h2>
+    <p class="mt-2 text-slate-700">
+      Je hebt recht op inzage, rectificatie, verwijdering, overdraagbaarheid en bezwaar. Omdat wij nagenoeg geen
+      persoonsgegevens bewaren, is er in de praktijk zelden iets te verwijderen — mail ons en we regelen het.
+      Je kunt een klacht indienen bij de <a href="https://autoriteitpersoonsgegevens.nl" rel="noopener nofollow" class="text-nl-orange font-semibold">Autoriteit Persoonsgegevens</a>.
+    </p>
+
+    <h2 class="mt-8 text-2xl font-extrabold">5. Bewaartermijnen &amp; beveiliging</h2>
+    <p class="mt-2 text-slate-700">
+      De cookievoorkeur bewaren we tot je deze wijzigt. De site wordt als statische website (SSG) gehost zonder
+      database; alle invoer van de kalkulator blijft in je eigen browser.
+    </p>
+  </article>
+</BaseLayout>

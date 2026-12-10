@@ -1,0 +1,9182 @@
+[
+ {
+  "slug": "kia/niro",
+  "merk": "Kia",
+  "merkSlug": "kia",
+  "model": "Niro",
+  "modelSlug": "niro",
+  "fuel": "PHEV",
+  "count": 81366,
+  "massaRijklaar": {
+   "min": 1415,
+   "avg": 1613,
+   "max": 1825
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1415
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1613
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1825
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.9,
+   "lPer100km": 3.8,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "volvo/xc40",
+  "merk": "Volvo",
+  "merkSlug": "volvo",
+  "model": "XC40",
+  "modelSlug": "xc40",
+  "fuel": "PHEV",
+  "count": 68775,
+  "massaRijklaar": {
+   "min": 1543,
+   "avg": 1835,
+   "max": 2240
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1543
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1835
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2240
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.9,
+   "lPer100km": 6.7,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "tesla/model-3",
+  "merk": "Tesla",
+  "merkSlug": "tesla",
+  "model": "Model 3",
+  "modelSlug": "model-3",
+  "fuel": "EV",
+  "count": 65078,
+  "massaRijklaar": {
+   "min": 1642,
+   "avg": 1847,
+   "max": 2322
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1642
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1847
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2322
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 13.2,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "tesla/model-y",
+  "merk": "Tesla",
+  "merkSlug": "tesla",
+  "model": "Model Y",
+  "modelSlug": "model-y",
+  "fuel": "EV",
+  "count": 61732,
+  "massaRijklaar": {
+   "min": 1953,
+   "avg": 2014,
+   "max": 2125
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1953
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2014
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2125
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 14.9,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "hyundai/kona",
+  "merk": "Hyundai",
+  "merkSlug": "hyundai",
+  "model": "Kona",
+  "modelSlug": "kona",
+  "fuel": "EV",
+  "count": 51010,
+  "massaRijklaar": {
+   "min": 1298,
+   "avg": 1591,
+   "max": 1775
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1298
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1591
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1775
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.0,
+   "lPer100km": 3.9,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "ford/kuga",
+  "merk": "Ford",
+  "merkSlug": "ford",
+  "model": "Kuga",
+  "modelSlug": "kuga",
+  "fuel": "PHEV",
+  "count": 49779,
+  "massaRijklaar": {
+   "min": 1464,
+   "avg": 1807,
+   "max": 1987
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1464
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1807
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1987
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 6.8,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "toyota/yaris-cross",
+  "merk": "Toyota",
+  "merkSlug": "toyota",
+  "model": "Yaris Cross",
+  "modelSlug": "yaris-cross",
+  "fuel": "PHEV",
+  "count": 45879,
+  "massaRijklaar": {
+   "min": 1185,
+   "avg": 1267,
+   "max": 1424
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1185
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1267
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1424
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 4.6,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "toyota/c-hr",
+  "merk": "Toyota",
+  "merkSlug": "toyota",
+  "model": "C-hr",
+  "modelSlug": "c-hr",
+  "fuel": "PHEV",
+  "count": 39165,
+  "massaRijklaar": {
+   "min": 1395,
+   "avg": 1560,
+   "max": 2085
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1395
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1560
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2085
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 3.9,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "lynk-co/01",
+  "merk": "Lynk&Co",
+  "merkSlug": "lynk-co",
+  "model": "01",
+  "modelSlug": "01",
+  "fuel": "PHEV",
+  "count": 37139,
+  "massaRijklaar": {
+   "min": 1814,
+   "avg": 1952,
+   "max": 2012
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1814
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1952
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2012
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 5.5,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "ford/puma",
+  "merk": "Ford",
+  "merkSlug": "ford",
+  "model": "Puma",
+  "modelSlug": "puma",
+  "fuel": "PHEV",
+  "count": 32106,
+  "massaRijklaar": {
+   "min": 1180,
+   "avg": 1341,
+   "max": 1760
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1180
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1341
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1760
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 5.6,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "skoda/kodiaq",
+  "merk": "Škoda",
+  "merkSlug": "skoda",
+  "model": "Kodiaq",
+  "modelSlug": "kodiaq",
+  "fuel": "PHEV",
+  "count": 31329,
+  "massaRijklaar": {
+   "min": 1502,
+   "avg": 1722,
+   "max": 1932
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1502
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1722
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1932
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 7.0,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "skoda/enyaq",
+  "merk": "Škoda",
+  "merkSlug": "skoda",
+  "model": "Enyaq",
+  "modelSlug": "enyaq",
+  "fuel": "EV",
+  "count": 26484,
+  "massaRijklaar": {
+   "min": 1937,
+   "avg": 2076,
+   "max": 2162
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1937
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2076
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2162
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.7,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volkswagen/id-3",
+  "merk": "Volkswagen",
+  "merkSlug": "volkswagen",
+  "model": "ID.3",
+  "modelSlug": "id-3",
+  "fuel": "EV",
+  "count": 26115,
+  "massaRijklaar": {
+   "min": 1794,
+   "avg": 1819,
+   "max": 1985
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1794
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1819
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1985
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.6,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mazda/cx-5",
+  "merk": "Mazda",
+  "merkSlug": "mazda",
+  "model": "CX-5",
+  "modelSlug": "cx-5",
+  "fuel": "PHEV",
+  "count": 26090,
+  "massaRijklaar": {
+   "min": 1435,
+   "avg": 1576,
+   "max": 1822
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1435
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1576
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1822
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 6.1,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "suzuki/vitara",
+  "merk": "Suzuki",
+  "merkSlug": "suzuki",
+  "model": "Vitara",
+  "modelSlug": "vitara",
+  "fuel": "PHEV",
+  "count": 22517,
+  "massaRijklaar": {
+   "min": 1075,
+   "avg": 1283,
+   "max": 1935
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1075
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1283
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1935
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 5.2,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volkswagen/id-4",
+  "merk": "Volkswagen",
+  "merkSlug": "volkswagen",
+  "model": "ID.4",
+  "modelSlug": "id-4",
+  "fuel": "EV",
+  "count": 22375,
+  "massaRijklaar": {
+   "min": 2109,
+   "avg": 2132,
+   "max": 2266
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2109
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2132
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2266
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.7,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volvo/ex30",
+  "merk": "Volvo",
+  "merkSlug": "volvo",
+  "model": "EX30",
+  "modelSlug": "ex30",
+  "fuel": "EV",
+  "count": 20699,
+  "massaRijklaar": {
+   "min": 1840,
+   "avg": 1854,
+   "max": 1960
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1840
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1854
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1960
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.1,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "audi/q4",
+  "merk": "Audi",
+  "merkSlug": "audi",
+  "model": "Q4",
+  "modelSlug": "q4",
+  "fuel": "EV",
+  "count": 20631,
+  "massaRijklaar": {
+   "min": 2035,
+   "avg": 2170,
+   "max": 2335
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2035
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2170
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2335
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.2,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "skoda/elroq",
+  "merk": "Škoda",
+  "merkSlug": "skoda",
+  "model": "Elroq",
+  "modelSlug": "elroq",
+  "fuel": "EV",
+  "count": 18237,
+  "massaRijklaar": {
+   "min": 1946,
+   "avg": 2051,
+   "max": 2131
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1946
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2051
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2131
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.7,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mercedes-benz/glc",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "Glc",
+  "modelSlug": "glc",
+  "fuel": "PHEV",
+  "count": 17564,
+  "massaRijklaar": {
+   "min": 1705,
+   "avg": 2103,
+   "max": 2485
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1705
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2103
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2485
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.6,
+   "lPer100km": 7.3,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "kia/ev3",
+  "merk": "Kia",
+  "merkSlug": "kia",
+  "model": "EV3",
+  "modelSlug": "ev3",
+  "fuel": "EV",
+  "count": 17177,
+  "massaRijklaar": {
+   "min": 1800,
+   "avg": 1857,
+   "max": 2010
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1800
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1857
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2010
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.2,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "renault/scenic",
+  "merk": "Renault",
+  "merkSlug": "renault",
+  "model": "Scenic",
+  "modelSlug": "scenic",
+  "fuel": "EV",
+  "count": 15939,
+  "massaRijklaar": {
+   "min": 1488,
+   "avg": 1709,
+   "max": 1923
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1488
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1709
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1923
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.2,
+   "lPer100km": 5.5,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/ix1",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "IX1",
+  "modelSlug": "ix1",
+  "fuel": "EV",
+  "count": 15782,
+  "massaRijklaar": {
+   "min": 1940,
+   "avg": 1984,
+   "max": 2136
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1940
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1984
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2136
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.5,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "audi/e-tron",
+  "merk": "Audi",
+  "merkSlug": "audi",
+  "model": "E-TRON",
+  "modelSlug": "e-tron",
+  "fuel": "EV",
+  "count": 15475,
+  "massaRijklaar": {
+   "min": 1725,
+   "avg": 2526,
+   "max": 2735
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1725
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2526
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2735
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 24.7,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "polestar/2",
+  "merk": "Polestar",
+  "merkSlug": "polestar",
+  "model": "2",
+  "modelSlug": "2",
+  "fuel": "EV",
+  "count": 15014,
+  "massaRijklaar": {
+   "min": 2013,
+   "avg": 2105,
+   "max": 2365
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2013
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2105
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2365
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.0,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mazda/cx-30",
+  "merk": "Mazda",
+  "merkSlug": "mazda",
+  "model": "CX-30",
+  "modelSlug": "cx-30",
+  "fuel": "PHEV",
+  "count": 13250,
+  "massaRijklaar": {
+   "min": 1347,
+   "avg": 1479,
+   "max": 1631
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1347
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1479
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1631
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 5.3,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "cupra/formentor",
+  "merk": "Cupra",
+  "merkSlug": "cupra",
+  "model": "Formentor",
+  "modelSlug": "formentor",
+  "fuel": "PHEV",
+  "count": 12581,
+  "massaRijklaar": {
+   "min": 1420,
+   "avg": 1678,
+   "max": 1776
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1420
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1678
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1776
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "kia/ev6",
+  "merk": "Kia",
+  "merkSlug": "kia",
+  "model": "EV6",
+  "modelSlug": "ev6",
+  "fuel": "EV",
+  "count": 12373,
+  "massaRijklaar": {
+   "min": 1875,
+   "avg": 1988,
+   "max": 2220
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1875
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1988
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2220
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.8,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/330e",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "330E",
+  "modelSlug": "330e",
+  "fuel": "PHEV",
+  "count": 12366,
+  "massaRijklaar": {
+   "min": 1735,
+   "avg": 1909,
+   "max": 2025
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1735
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1909
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2025
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.0,
+   "lPer100km": 7.1,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "land-rover/range-rover",
+  "merk": "Land Rover",
+  "merkSlug": "land-rover",
+  "model": "Range Rover",
+  "modelSlug": "range-rover",
+  "fuel": "PHEV",
+  "count": 12281,
+  "massaRijklaar": {
+   "min": 1928,
+   "avg": 2685,
+   "max": 3944
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1928
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2685
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 3944
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 12.2,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "renault/zoe",
+  "merk": "Renault",
+  "merkSlug": "renault",
+  "model": "Zoe",
+  "modelSlug": "zoe",
+  "fuel": "EV",
+  "count": 12100,
+  "massaRijklaar": {
+   "min": 1502,
+   "avg": 1573,
+   "max": 1638
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1502
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1573
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1638
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 14.7,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "dacia/duster",
+  "merk": "Dacia",
+  "merkSlug": "dacia",
+  "model": "Duster",
+  "modelSlug": "duster",
+  "fuel": "PHEV",
+  "count": 12075,
+  "massaRijklaar": {
+   "min": 1165,
+   "avg": 1364,
+   "max": 1559
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1165
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1364
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1559
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 7.3,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/ix3",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "IX3",
+  "modelSlug": "ix3",
+  "fuel": "EV",
+  "count": 11987,
+  "massaRijklaar": {
+   "min": 2160,
+   "avg": 2268,
+   "max": 2375
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2160
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2268
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2375
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.7,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "citroen/c5-aircross",
+  "merk": "Citroën",
+  "merkSlug": "citroen",
+  "model": "C5 Aircross",
+  "modelSlug": "c5-aircross",
+  "fuel": "PHEV",
+  "count": 11438,
+  "massaRijklaar": {
+   "min": 1404,
+   "avg": 1691,
+   "max": 2246
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1404
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1691
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2246
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 18.0,
+   "lPer100km": 5.2,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volvo/ex40",
+  "merk": "Volvo",
+  "merkSlug": "volvo",
+  "model": "EX40",
+  "modelSlug": "ex40",
+  "fuel": "EV",
+  "count": 10882,
+  "massaRijklaar": {
+   "min": 2040,
+   "avg": 2075,
+   "max": 2170
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2040
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2075
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2170
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.1,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/x1-xdrive25e",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "X1 XDRIVE25e",
+  "modelSlug": "x1-xdrive25e",
+  "fuel": "PHEV",
+  "count": 10641,
+  "massaRijklaar": {
+   "min": 1820,
+   "avg": 1882,
+   "max": 1992
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1820
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1882
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1992
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 14.4,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mini/cooper-se",
+  "merk": "MINI",
+  "merkSlug": "mini",
+  "model": "Cooper SE",
+  "modelSlug": "cooper-se",
+  "fuel": "EV",
+  "count": 10636,
+  "massaRijklaar": {
+   "min": 1432,
+   "avg": 1495,
+   "max": 1721
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1432
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1495
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1721
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 14.9,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/x5-xdrive45e",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "X5 XDRIVE45e",
+  "modelSlug": "x5-xdrive45e",
+  "fuel": "PHEV",
+  "count": 10507,
+  "massaRijklaar": {
+   "min": 2435,
+   "avg": 2510,
+   "max": 2630
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 2435
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2510
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2630
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 22.4,
+   "lPer100km": 10.2,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "nissan/leaf",
+  "merk": "Nissan",
+  "merkSlug": "nissan",
+  "model": "Leaf",
+  "modelSlug": "leaf",
+  "fuel": "EV",
+  "count": 10414,
+  "massaRijklaar": {
+   "min": 1580,
+   "avg": 1642,
+   "max": 1956
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1580
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1642
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1956
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.0,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "renault/austral",
+  "merk": "Renault",
+  "merkSlug": "renault",
+  "model": "Austral",
+  "modelSlug": "austral",
+  "fuel": "PHEV",
+  "count": 10142,
+  "massaRijklaar": {
+   "min": 1448,
+   "avg": 1591,
+   "max": 1702
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1448
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1591
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1702
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 5.0,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "renault/5",
+  "merk": "Renault",
+  "merkSlug": "renault",
+  "model": "5",
+  "modelSlug": "5",
+  "fuel": "EV",
+  "count": 10128,
+  "massaRijklaar": {
+   "min": 1428,
+   "avg": 1500,
+   "max": 1524
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1428
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1500
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1524
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.1,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/530e",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "530E",
+  "modelSlug": "530e",
+  "fuel": "PHEV",
+  "count": 9763,
+  "massaRijklaar": {
+   "min": 1845,
+   "avg": 2011,
+   "max": 2195
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1845
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2011
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2195
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 13.8,
+   "lPer100km": 7.1,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "hyundai/ioniq5",
+  "merk": "Hyundai",
+  "merkSlug": "hyundai",
+  "model": "Ioniq 5",
+  "modelSlug": "ioniq5",
+  "fuel": "EV",
+  "count": 9647,
+  "massaRijklaar": {
+   "min": 1905,
+   "avg": 2009,
+   "max": 2185
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1905
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2009
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2185
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.4,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/i4",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "I4",
+  "modelSlug": "i4",
+  "fuel": "EV",
+  "count": 9407,
+  "massaRijklaar": {
+   "min": 2065,
+   "avg": 2110,
+   "max": 2260
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2065
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2110
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2260
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.4,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/x3-xdrive30e",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "X3 XDRIVE30e",
+  "modelSlug": "x3-xdrive30e",
+  "fuel": "PHEV",
+  "count": 9299,
+  "massaRijklaar": {
+   "min": 2065,
+   "avg": 2065,
+   "max": 2198
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 2065
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2065
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2198
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 8.1,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mitsubishi/eclipse-cross",
+  "merk": "Mitsubishi",
+  "merkSlug": "mitsubishi",
+  "model": "Eclipse Cross",
+  "modelSlug": "eclipse-cross",
+  "fuel": "PHEV",
+  "count": 9292,
+  "massaRijklaar": {
+   "min": 1500,
+   "avg": 1845,
+   "max": 2011
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1500
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1845
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2011
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 19.3,
+   "lPer100km": 6.8,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "renault/arkana",
+  "merk": "Renault",
+  "merkSlug": "renault",
+  "model": "Arkana",
+  "modelSlug": "arkana",
+  "fuel": "PHEV",
+  "count": 8932,
+  "massaRijklaar": {
+   "min": 1336,
+   "avg": 1501,
+   "max": 1568
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1336
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1501
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1568
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 4.3,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "byd/seal-u",
+  "merk": "BYD",
+  "merkSlug": "byd",
+  "model": "Seal U",
+  "modelSlug": "seal-u",
+  "fuel": "PHEV",
+  "count": 8552,
+  "massaRijklaar": {
+   "min": 2015,
+   "avg": 2064,
+   "max": 2222
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 2015
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2064
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2222
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 20.5,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "dacia/jogger",
+  "merk": "Dacia",
+  "merkSlug": "dacia",
+  "model": "Jogger",
+  "modelSlug": "jogger",
+  "fuel": "PHEV",
+  "count": 8477,
+  "massaRijklaar": {
+   "min": 1251,
+   "avg": 1350,
+   "max": 1478
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1251
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1350
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1478
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 5.9,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mg/zs-ev",
+  "merk": "MG",
+  "merkSlug": "mg",
+  "model": "ZS EV",
+  "modelSlug": "zs-ev",
+  "fuel": "EV",
+  "count": 7979,
+  "massaRijklaar": {
+   "min": 1566,
+   "avg": 1641,
+   "max": 1800
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1566
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1641
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1800
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.3,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "audi/q8",
+  "merk": "Audi",
+  "merkSlug": "audi",
+  "model": "Q8",
+  "modelSlug": "q8",
+  "fuel": "EV",
+  "count": 7834,
+  "massaRijklaar": {
+   "min": 2123,
+   "avg": 2501,
+   "max": 2623
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2123
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2501
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2623
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 22.5,
+   "lPer100km": 8.3,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "jeep/avenger",
+  "merk": "Jeep",
+  "merkSlug": "jeep",
+  "model": "Avenger",
+  "modelSlug": "avenger",
+  "fuel": "EV",
+  "count": 7644,
+  "massaRijklaar": {
+   "min": 1255,
+   "avg": 1514,
+   "max": 1595
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1255
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1514
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1595
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.7,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "ford/explorer",
+  "merk": "Ford",
+  "merkSlug": "ford",
+  "model": "Explorer",
+  "modelSlug": "explorer",
+  "fuel": "EV",
+  "count": 7642,
+  "massaRijklaar": {
+   "min": 1908,
+   "avg": 2172,
+   "max": 2639
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1908
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2172
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2639
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.0,
+   "lPer100km": 13.7,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "seat/leon-sp",
+  "merk": "Seat",
+  "merkSlug": "seat",
+  "model": "Leon SP",
+  "modelSlug": "leon-sp",
+  "fuel": "PHEV",
+  "count": 7576,
+  "massaRijklaar": {
+   "min": 1314,
+   "avg": 1507,
+   "max": 1716
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1314
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1507
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1716
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 12.0,
+   "lPer100km": 5.1,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/x5-xdrive50e",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "X5 XDRIVE50e",
+  "modelSlug": "x5-xdrive50e",
+  "fuel": "PHEV",
+  "count": 7496,
+  "massaRijklaar": {
+   "min": 2495,
+   "avg": 2495,
+   "max": 2631
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 2495
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2495
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2631
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "hyundai/inster",
+  "merk": "Hyundai",
+  "merkSlug": "hyundai",
+  "model": "Inster",
+  "modelSlug": "inster",
+  "fuel": "EV",
+  "count": 7396,
+  "massaRijklaar": {
+   "min": 1380,
+   "avg": 1411,
+   "max": 1458
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1411
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 14.9,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "ford/mustang-mach-e",
+  "merk": "Ford",
+  "merkSlug": "ford",
+  "model": "Mustang Mach-e",
+  "modelSlug": "mustang-mach-e",
+  "fuel": "EV",
+  "count": 7354,
+  "massaRijklaar": {
+   "min": 2035,
+   "avg": 2134,
+   "max": 2382
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2035
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2134
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2382
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.1,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mini/countryman-cooper-se-all4",
+  "merk": "MINI",
+  "merkSlug": "mini",
+  "model": "Countryman Cooper SE All 4",
+  "modelSlug": "countryman-cooper-se-all4",
+  "fuel": "PHEV",
+  "count": 6834,
+  "massaRijklaar": {
+   "min": 1735,
+   "avg": 1782,
+   "max": 1790
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1782
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 14.1,
+   "lPer100km": 7.4,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "dacia/spring",
+  "merk": "Dacia",
+  "merkSlug": "dacia",
+  "model": "Spring",
+  "modelSlug": "spring",
+  "fuel": "EV",
+  "count": 6600,
+  "massaRijklaar": {
+   "min": 1009,
+   "avg": 1025,
+   "max": 1287
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1009
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1025
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1287
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 13.2,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "kia/xceed",
+  "merk": "Kia",
+  "merkSlug": "kia",
+  "model": "Xceed",
+  "modelSlug": "xceed",
+  "fuel": "PHEV",
+  "count": 6535,
+  "massaRijklaar": {
+   "min": 1332,
+   "avg": 1493,
+   "max": 1614
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1332
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1493
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1614
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 10.7,
+   "lPer100km": 6.2,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volkswagen/id-7-tourer",
+  "merk": "Volkswagen",
+  "merkSlug": "volkswagen",
+  "model": "ID.7 Tourer",
+  "modelSlug": "id-7-tourer",
+  "fuel": "EV",
+  "count": 6282,
+  "massaRijklaar": {
+   "min": 2191,
+   "avg": 2210,
+   "max": 2340
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2191
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2210
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2340
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.2,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "citroen/e-c4",
+  "merk": "Citroën",
+  "merkSlug": "citroen",
+  "model": "E-C4",
+  "modelSlug": "e-c4",
+  "fuel": "EV",
+  "count": 6033,
+  "massaRijklaar": {
+   "min": 1322,
+   "avg": 1635,
+   "max": 1659
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1322
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1635
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1659
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.2,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volkswagen/golf-gte",
+  "merk": "Volkswagen",
+  "merkSlug": "volkswagen",
+  "model": "Golf Gte",
+  "modelSlug": "golf-gte",
+  "fuel": "PHEV",
+  "count": 6024,
+  "massaRijklaar": {
+   "min": 1624,
+   "avg": 1624,
+   "max": 1708
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1624
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1624
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1708
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 10.7,
+   "lPer100km": 1.7,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mazda/cx",
+  "merk": "Mazda",
+  "merkSlug": "mazda",
+  "model": "CX",
+  "modelSlug": "cx",
+  "fuel": "PHEV",
+  "count": 5826,
+  "massaRijklaar": {
+   "min": 1932,
+   "avg": 2104,
+   "max": 2310
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1932
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2104
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2310
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.0,
+   "lPer100km": 2.2,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "renault/symbioz",
+  "merk": "Renault",
+  "merkSlug": "renault",
+  "model": "Symbioz",
+  "modelSlug": "symbioz",
+  "fuel": "PHEV",
+  "count": 5521,
+  "massaRijklaar": {
+   "min": 1359,
+   "avg": 1479,
+   "max": 1498
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1359
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1479
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1498
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 4.7,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volkswagen/tayron",
+  "merk": "Volkswagen",
+  "merkSlug": "volkswagen",
+  "model": "Tayron",
+  "modelSlug": "tayron",
+  "fuel": "PHEV",
+  "count": 5505,
+  "massaRijklaar": {
+   "min": 1682,
+   "avg": 1929,
+   "max": 1948
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1682
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1929
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1948
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "hyundai/ioniq",
+  "merk": "Hyundai",
+  "merkSlug": "hyundai",
+  "model": "Ioniq",
+  "modelSlug": "ioniq",
+  "fuel": "PHEV",
+  "count": 5482,
+  "massaRijklaar": {
+   "min": 1361,
+   "avg": 1521,
+   "max": 1602
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1361
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1521
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1602
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 11.5,
+   "lPer100km": 3.4,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "mg/4",
+  "merk": "MG",
+  "merkSlug": "mg",
+  "model": "4",
+  "modelSlug": "4",
+  "fuel": "EV",
+  "count": 5405,
+  "massaRijklaar": {
+   "min": 1695,
+   "avg": 1743,
+   "max": 1878
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1695
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1743
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1878
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.4,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "audi/q6",
+  "merk": "Audi",
+  "merkSlug": "audi",
+  "model": "Q6",
+  "modelSlug": "q6",
+  "fuel": "EV",
+  "count": 5346,
+  "massaRijklaar": {
+   "min": 2200,
+   "avg": 2272,
+   "max": 2400
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2200
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2272
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2400
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.3,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "citroen/e-c3",
+  "merk": "Citroën",
+  "merkSlug": "citroen",
+  "model": "E-C3",
+  "modelSlug": "e-c3",
+  "fuel": "EV",
+  "count": 5181,
+  "massaRijklaar": {
+   "min": 1413,
+   "avg": 1490,
+   "max": 1491
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1490
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.9,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "opel/frontera",
+  "merk": "Opel",
+  "merkSlug": "opel",
+  "model": "Frontera",
+  "modelSlug": "frontera",
+  "fuel": "EV",
+  "count": 5110,
+  "massaRijklaar": {
+   "min": 1388,
+   "avg": 1480,
+   "max": 1610
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1388
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1480
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1610
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 18.2,
+   "lPer100km": 5.3,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volvo/xc60-t8-twin-engine",
+  "merk": "Volvo",
+  "merkSlug": "volvo",
+  "model": "XC60 T8 Twin Engine",
+  "modelSlug": "xc60-t8-twin-engine",
+  "fuel": "PHEV",
+  "count": 5022,
+  "massaRijklaar": {
+   "min": 2115,
+   "avg": 2148,
+   "max": 2264
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 2115
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2148
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2264
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.9,
+   "lPer100km": 8.0,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "kia/ev5",
+  "merk": "Kia",
+  "merkSlug": "kia",
+  "model": "EV5",
+  "modelSlug": "ev5",
+  "fuel": "EV",
+  "count": 4883,
+  "massaRijklaar": {
+   "min": 2069,
+   "avg": 2093,
+   "max": 2205
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2069
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2093
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2205
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.7,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "tesla/model-s",
+  "merk": "Tesla",
+  "merkSlug": "tesla",
+  "model": "Model S",
+  "modelSlug": "model-s",
+  "fuel": "EV",
+  "count": 4812,
+  "massaRijklaar": {
+   "min": 2102,
+   "avg": 2233,
+   "max": 2333
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2102
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2233
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2333
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 18.8,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/320e",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "320E",
+  "modelSlug": "320e",
+  "fuel": "PHEV",
+  "count": 4751,
+  "massaRijklaar": {
+   "min": 1840,
+   "avg": 1883,
+   "max": 1955
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1840
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1883
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1955
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 14.6,
+   "lPer100km": 7.2,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "hyundai/bayon",
+  "merk": "Hyundai",
+  "merkSlug": "hyundai",
+  "model": "Bayon",
+  "modelSlug": "bayon",
+  "fuel": "PHEV",
+  "count": 4750,
+  "massaRijklaar": {
+   "min": 1088,
+   "avg": 1201,
+   "max": 1220
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1088
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1201
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1220
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 5.2,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volvo/c40",
+  "merk": "Volvo",
+  "merkSlug": "volvo",
+  "model": "C40",
+  "modelSlug": "c40",
+  "fuel": "EV",
+  "count": 4731,
+  "massaRijklaar": {
+   "min": 2045,
+   "avg": 2094,
+   "max": 2259
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2045
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2094
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2259
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.5,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mercedes-benz/300",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "300",
+  "modelSlug": "300",
+  "fuel": "PHEV",
+  "count": 4692,
+  "massaRijklaar": {
+   "min": 1655,
+   "avg": 2139,
+   "max": 2500
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1655
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2139
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2500
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 19.5,
+   "lPer100km": 7.3,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "toyota/auris",
+  "merk": "Toyota",
+  "merkSlug": "toyota",
+  "model": "Auris",
+  "modelSlug": "auris",
+  "fuel": "PHEV",
+  "count": 4619,
+  "massaRijklaar": {
+   "min": 1225,
+   "avg": 1389,
+   "max": 1563
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1225
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1389
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1563
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 4.7,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "bmw-i/i3",
+  "merk": "BMW i",
+  "merkSlug": "bmw-i",
+  "model": "I3",
+  "modelSlug": "i3",
+  "fuel": "EV",
+  "count": 4570,
+  "massaRijklaar": {
+   "min": 1270,
+   "avg": 1341,
+   "max": 1440
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1270
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1341
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1440
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 13.0,
+   "lPer100km": 0.6,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/x3-30e",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "X3 30E",
+  "modelSlug": "x3-30e",
+  "fuel": "PHEV",
+  "count": 4514,
+  "massaRijklaar": {
+   "min": 2140,
+   "avg": 2140,
+   "max": 2140
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2140
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mercedes-benz/gle",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "Gle",
+  "modelSlug": "gle",
+  "fuel": "PHEV",
+  "count": 4362,
+  "massaRijklaar": {
+   "min": 2150,
+   "avg": 2563,
+   "max": 2995
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 2150
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2563
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2995
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 27.0,
+   "lPer100km": 8.6,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "toyota/bz4x",
+  "merk": "Toyota",
+  "merkSlug": "toyota",
+  "model": "BZ4X",
+  "modelSlug": "bz4x",
+  "fuel": "EV",
+  "count": 4191,
+  "massaRijklaar": {
+   "min": 1920,
+   "avg": 1992,
+   "max": 2101
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1920
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1992
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2101
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 14.9,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "renault/captur-e-tech-hybrid",
+  "merk": "Renault",
+  "merkSlug": "renault",
+  "model": "Captur (e-tech Hybrid)",
+  "modelSlug": "captur-e-tech-hybrid",
+  "fuel": "PHEV",
+  "count": 4079,
+  "massaRijklaar": {
+   "min": 1436,
+   "avg": 1500,
+   "max": 1700
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1436
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1500
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1700
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 4.3,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mercedes-benz/eqb-250",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "Eqb 250+",
+  "modelSlug": "eqb-250",
+  "fuel": "EV",
+  "count": 4062,
+  "massaRijklaar": {
+   "min": 2105,
+   "avg": 2107,
+   "max": 2195
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2105
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2107
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2195
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.2,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volkswagen/arteon",
+  "merk": "Volkswagen",
+  "merkSlug": "volkswagen",
+  "model": "Arteon",
+  "modelSlug": "arteon",
+  "fuel": "PHEV",
+  "count": 4029,
+  "massaRijklaar": {
+   "min": 1504,
+   "avg": 1704,
+   "max": 1917
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1504
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1704
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1917
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 5.9,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mercedes-benz/eqa-250",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "Eqa 250+",
+  "modelSlug": "eqa-250",
+  "fuel": "EV",
+  "count": 3973,
+  "massaRijklaar": {
+   "min": 2045,
+   "avg": 2050,
+   "max": 2055
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2050
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.2,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mercedes-benz/eqa",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "Eqa",
+  "modelSlug": "eqa",
+  "fuel": "EV",
+  "count": 3870,
+  "massaRijklaar": {
+   "min": 2040,
+   "avg": 2046,
+   "max": 2135
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2040
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2046
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2135
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.9,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "cupra/born-58-62",
+  "merk": "Cupra",
+  "merkSlug": "cupra",
+  "model": "Born 58/62",
+  "modelSlug": "born-58-62",
+  "fuel": "EV",
+  "count": 3820,
+  "massaRijklaar": {
+   "min": 1811,
+   "avg": 1823,
+   "max": 1840
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1823
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.6,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/i5",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "I5",
+  "modelSlug": "i5",
+  "fuel": "EV",
+  "count": 3800,
+  "massaRijklaar": {
+   "min": 2195,
+   "avg": 2235,
+   "max": 2405
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2195
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2235
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2405
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.1,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/120",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "120",
+  "modelSlug": "120",
+  "fuel": "PHEV",
+  "count": 3714,
+  "massaRijklaar": {
+   "min": 1500,
+   "avg": 1500,
+   "max": 1500
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1500
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 0.0,
+   "lPer100km": 5.4,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "kia/ev2",
+  "merk": "Kia",
+  "merkSlug": "kia",
+  "model": "EV2",
+  "modelSlug": "ev2",
+  "fuel": "EV",
+  "count": 3612,
+  "massaRijklaar": {
+   "min": 1615,
+   "avg": 1638,
+   "max": 1665
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1638
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.3,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "byd/atto-3",
+  "merk": "BYD",
+  "merkSlug": "byd",
+  "model": "Atto 3",
+  "modelSlug": "atto-3",
+  "fuel": "EV",
+  "count": 3530,
+  "massaRijklaar": {
+   "min": 1825,
+   "avg": 1825,
+   "max": 1825
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1825
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.0,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "cupra/leon-sp",
+  "merk": "Cupra",
+  "merkSlug": "cupra",
+  "model": "Leon SP",
+  "modelSlug": "leon-sp",
+  "fuel": "PHEV",
+  "count": 3480,
+  "massaRijklaar": {
+   "min": 1395,
+   "avg": 1692,
+   "max": 1756
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1395
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1692
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1756
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "tesla/model-x",
+  "merk": "Tesla",
+  "merkSlug": "tesla",
+  "model": "Model X",
+  "modelSlug": "model-x",
+  "fuel": "EV",
+  "count": 3345,
+  "massaRijklaar": {
+   "min": 2415,
+   "avg": 2508,
+   "max": 2585
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2415
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2508
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2585
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 20.8,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "dacia/bigster",
+  "merk": "Dacia",
+  "merkSlug": "dacia",
+  "model": "Bigster",
+  "modelSlug": "bigster",
+  "fuel": "PHEV",
+  "count": 3280,
+  "massaRijklaar": {
+   "min": 1425,
+   "avg": 1490,
+   "max": 1611
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1425
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1490
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1611
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 4.9,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mazda/mx-30",
+  "merk": "Mazda",
+  "merkSlug": "mazda",
+  "model": "MX-30",
+  "modelSlug": "mx-30",
+  "fuel": "EV",
+  "count": 3174,
+  "massaRijklaar": {
+   "min": 1645,
+   "avg": 1740,
+   "max": 1881
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1645
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1740
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1881
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.3,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "cupra/terramar",
+  "merk": "Cupra",
+  "merkSlug": "cupra",
+  "model": "Terramar",
+  "modelSlug": "terramar",
+  "fuel": "PHEV",
+  "count": 3140,
+  "massaRijklaar": {
+   "min": 1638,
+   "avg": 1918,
+   "max": 1944
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1638
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1918
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1944
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volkswagen/id-3-pure",
+  "merk": "Volkswagen",
+  "merkSlug": "volkswagen",
+  "model": "ID.3 Pure",
+  "modelSlug": "id-3-pure",
+  "fuel": "EV",
+  "count": 3117,
+  "massaRijklaar": {
+   "min": 1772,
+   "avg": 1785,
+   "max": 1787
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1785
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.3,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "hyundai/santa-fe",
+  "merk": "Hyundai",
+  "merkSlug": "hyundai",
+  "model": "Santa FE",
+  "modelSlug": "santa-fe",
+  "fuel": "PHEV",
+  "count": 3041,
+  "massaRijklaar": {
+   "min": 1708,
+   "avg": 2033,
+   "max": 2165
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1708
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2033
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2165
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 9.1,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mg/5",
+  "merk": "MG",
+  "merkSlug": "mg",
+  "model": "5",
+  "modelSlug": "5",
+  "fuel": "EV",
+  "count": 2949,
+  "massaRijklaar": {
+   "min": 1624,
+   "avg": 1631,
+   "max": 1637
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1631
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.9,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volkswagen/id-5",
+  "merk": "Volkswagen",
+  "merkSlug": "volkswagen",
+  "model": "ID.5",
+  "modelSlug": "id-5",
+  "fuel": "EV",
+  "count": 2923,
+  "massaRijklaar": {
+   "min": 2110,
+   "avg": 2136,
+   "max": 2246
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2110
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2136
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2246
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.0,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "cupra/raval",
+  "merk": "Cupra",
+  "merkSlug": "cupra",
+  "model": "Raval",
+  "modelSlug": "raval",
+  "fuel": "EV",
+  "count": 2898,
+  "massaRijklaar": {
+   "min": 1589,
+   "avg": 1612,
+   "max": 1639
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1612
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 14.4,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "suzuki/s-cross",
+  "merk": "Suzuki",
+  "merkSlug": "suzuki",
+  "model": "S-cross",
+  "modelSlug": "s-cross",
+  "fuel": "PHEV",
+  "count": 2855,
+  "massaRijklaar": {
+   "min": 1205,
+   "avg": 1310,
+   "max": 1435
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1205
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1310
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1435
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 5.4,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/ix",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "IX",
+  "modelSlug": "ix",
+  "fuel": "EV",
+  "count": 2789,
+  "massaRijklaar": {
+   "min": 2440,
+   "avg": 2499,
+   "max": 2665
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2440
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2499
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2665
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 20.1,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "jaguar/i-pace",
+  "merk": "Jaguar",
+  "merkSlug": "jaguar",
+  "model": "I-pace",
+  "modelSlug": "i-pace",
+  "fuel": "EV",
+  "count": 2780,
+  "massaRijklaar": {
+   "min": 1985,
+   "avg": 2244,
+   "max": 2355
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1985
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2244
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2355
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 24.6,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "renault/4",
+  "merk": "Renault",
+  "merkSlug": "renault",
+  "model": "4",
+  "modelSlug": "4",
+  "fuel": "EV",
+  "count": 2768,
+  "massaRijklaar": {
+   "min": 1485,
+   "avg": 1535,
+   "max": 1537
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1535
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.5,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "audi/a3-phev",
+  "merk": "Audi",
+  "merkSlug": "audi",
+  "model": "A3 PHEV",
+  "modelSlug": "a3-phev",
+  "fuel": "PHEV",
+  "count": 2744,
+  "massaRijklaar": {
+   "min": 1655,
+   "avg": 1676,
+   "max": 1685
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1676
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "cupra/tavascan",
+  "merk": "Cupra",
+  "merkSlug": "cupra",
+  "model": "Tavascan",
+  "modelSlug": "tavascan",
+  "fuel": "EV",
+  "count": 2736,
+  "massaRijklaar": {
+   "min": 2096,
+   "avg": 2184,
+   "max": 2273
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2096
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2184
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2273
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.8,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mercedes-benz/cla-250",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "Cla 250+",
+  "modelSlug": "cla-250",
+  "fuel": "EV",
+  "count": 2701,
+  "massaRijklaar": {
+   "min": 2055,
+   "avg": 2059,
+   "max": 2075
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2059
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 13.1,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "audi/q3-200kw",
+  "merk": "Audi",
+  "merkSlug": "audi",
+  "model": "Q3 200kw",
+  "modelSlug": "q3-200kw",
+  "fuel": "PHEV",
+  "count": 2661,
+  "massaRijklaar": {
+   "min": 1900,
+   "avg": 1900,
+   "max": 1900
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1900
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mini/countryman",
+  "merk": "MINI",
+  "merkSlug": "mini",
+  "model": "Countryman",
+  "modelSlug": "countryman",
+  "fuel": "EV",
+  "count": 2654,
+  "massaRijklaar": {
+   "min": 1588,
+   "avg": 1939,
+   "max": 1940
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1588
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1939
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1940
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.4,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "kia/ev9",
+  "merk": "Kia",
+  "merkSlug": "kia",
+  "model": "EV9",
+  "modelSlug": "ev9",
+  "fuel": "EV",
+  "count": 2597,
+  "massaRijklaar": {
+   "min": 2387,
+   "avg": 2601,
+   "max": 2718
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2387
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2601
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2718
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 21.1,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mercedes-benz/eqe",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "Eqe",
+  "modelSlug": "eqe",
+  "fuel": "EV",
+  "count": 2573,
+  "massaRijklaar": {
+   "min": 2375,
+   "avg": 2439,
+   "max": 2845
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2375
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2439
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2845
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 18.1,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "peugeot/408",
+  "merk": "Peugeot",
+  "merkSlug": "peugeot",
+  "model": "408",
+  "modelSlug": "408",
+  "fuel": "PHEV",
+  "count": 2550,
+  "massaRijklaar": {
+   "min": 1467,
+   "avg": 1627,
+   "max": 1881
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1467
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1627
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1881
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 14.8,
+   "lPer100km": 5.3,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "opel/ampera-e",
+  "merk": "Opel",
+  "merkSlug": "opel",
+  "model": "Ampera-e",
+  "modelSlug": "ampera-e",
+  "fuel": "EV",
+  "count": 2459,
+  "massaRijklaar": {
+   "min": 1691,
+   "avg": 1691,
+   "max": 1701
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1691
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.8,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "kia/ev4",
+  "merk": "Kia",
+  "merkSlug": "kia",
+  "model": "EV4",
+  "modelSlug": "ev4",
+  "fuel": "EV",
+  "count": 2422,
+  "massaRijklaar": {
+   "min": 1811,
+   "avg": 1893,
+   "max": 2060
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1811
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1893
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2060
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.5,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mercedes-benz/eqc",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "Eqc",
+  "modelSlug": "eqc",
+  "fuel": "EV",
+  "count": 2414,
+  "massaRijklaar": {
+   "min": 1495,
+   "avg": 2495,
+   "max": 2495
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1495
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2495
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2495
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 22.9,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volvo/xc90-t8-twin-engine",
+  "merk": "Volvo",
+  "merkSlug": "volvo",
+  "model": "XC90 T8 Twin Engine",
+  "modelSlug": "xc90-t8-twin-engine",
+  "fuel": "PHEV",
+  "count": 2367,
+  "massaRijklaar": {
+   "min": 2280,
+   "avg": 2316,
+   "max": 2510
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 2280
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2316
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2510
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 19.4,
+   "lPer100km": 8.4,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "cupra/born",
+  "merk": "Cupra",
+  "merkSlug": "cupra",
+  "model": "Born",
+  "modelSlug": "born",
+  "fuel": "EV",
+  "count": 2339,
+  "massaRijklaar": {
+   "min": 1811,
+   "avg": 1811,
+   "max": 1843
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1811
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.8,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "xpeng/g6",
+  "merk": "Xpeng",
+  "merkSlug": "xpeng",
+  "model": "G6",
+  "modelSlug": "g6",
+  "fuel": "EV",
+  "count": 2330,
+  "massaRijklaar": {
+   "min": 2100,
+   "avg": 2182,
+   "max": 2315
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2100
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2182
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2315
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.6,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "fiat/600",
+  "merk": "Fiat",
+  "merkSlug": "fiat",
+  "model": "600",
+  "modelSlug": "600",
+  "fuel": "PHEV",
+  "count": 2314,
+  "massaRijklaar": {
+   "min": 1355,
+   "avg": 1456,
+   "max": 1595
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1355
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1456
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1595
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.2,
+   "lPer100km": 4.9,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/x1-xdrive30e",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "X1 XDRIVE30e",
+  "modelSlug": "x1-xdrive30e",
+  "fuel": "PHEV",
+  "count": 2311,
+  "massaRijklaar": {
+   "min": 1935,
+   "avg": 1935,
+   "max": 1965
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1935
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 6.3,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "cupra/leon",
+  "merk": "Cupra",
+  "merkSlug": "cupra",
+  "model": "Leon",
+  "modelSlug": "leon",
+  "fuel": "PHEV",
+  "count": 2290,
+  "massaRijklaar": {
+   "min": 1364,
+   "avg": 1640,
+   "max": 1708
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1364
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1640
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1708
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "nissan/ariya",
+  "merk": "Nissan",
+  "merkSlug": "nissan",
+  "model": "Ariya",
+  "modelSlug": "ariya",
+  "fuel": "EV",
+  "count": 2264,
+  "massaRijklaar": {
+   "min": 1980,
+   "avg": 2099,
+   "max": 2293
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1980
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2099
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2293
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 19.1,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "suzuki/sx4-suzuki-sx4-s-c",
+  "merk": "Suzuki",
+  "merkSlug": "suzuki",
+  "model": "SX4, Suzuki SX4, S-c",
+  "modelSlug": "sx4-suzuki-sx4-s-c",
+  "fuel": "PHEV",
+  "count": 2256,
+  "massaRijklaar": {
+   "min": 1280,
+   "avg": 1318,
+   "max": 1435
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1280
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1318
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1435
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 5.3,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "byd/atto-2",
+  "merk": "BYD",
+  "merkSlug": "byd",
+  "model": "Atto 2",
+  "modelSlug": "atto-2",
+  "fuel": "PHEV",
+  "count": 2242,
+  "massaRijklaar": {
+   "min": 1585,
+   "avg": 1679,
+   "max": 1795
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1585
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1679
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1795
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.9,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "hyundai/ioniq6",
+  "merk": "Hyundai",
+  "merkSlug": "hyundai",
+  "model": "Ioniq 6",
+  "modelSlug": "ioniq6",
+  "fuel": "EV",
+  "count": 2232,
+  "massaRijklaar": {
+   "min": 1850,
+   "avg": 1991,
+   "max": 2134
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1850
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1991
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2134
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.5,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "lexus/ux250h",
+  "merk": "Lexus",
+  "merkSlug": "lexus",
+  "model": "UX250h",
+  "modelSlug": "ux250h",
+  "fuel": "PHEV",
+  "count": 2230,
+  "massaRijklaar": {
+   "min": 1615,
+   "avg": 1621,
+   "max": 1751
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1615
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1621
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1751
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 4.2,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "bmw/ix2",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "IX2",
+  "modelSlug": "ix2",
+  "fuel": "EV",
+  "count": 2214,
+  "massaRijklaar": {
+   "min": 1960,
+   "avg": 1980,
+   "max": 2095
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1960
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1980
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2095
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.2,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volkswagen/id-4-pure",
+  "merk": "Volkswagen",
+  "merkSlug": "volkswagen",
+  "model": "ID.4 Pure",
+  "modelSlug": "id-4-pure",
+  "fuel": "EV",
+  "count": 2214,
+  "massaRijklaar": {
+   "min": 1965,
+   "avg": 1996,
+   "max": 2065
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1965
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1996
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2065
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.4,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "audi/a6-av",
+  "merk": "Audi",
+  "merkSlug": "audi",
+  "model": "A6 AV",
+  "modelSlug": "a6-av",
+  "fuel": "EV",
+  "count": 2200,
+  "massaRijklaar": {
+   "min": 2185,
+   "avg": 2218,
+   "max": 2370
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2185
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2218
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2370
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.8,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw-i/i3s",
+  "merk": "BMW i",
+  "merkSlug": "bmw-i",
+  "model": "I3S",
+  "modelSlug": "i3s",
+  "fuel": "EV",
+  "count": 2171,
+  "massaRijklaar": {
+   "min": 1340,
+   "avg": 1360,
+   "max": 1460
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1340
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1360
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1460
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 14.0,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "cupra/born-60-63",
+  "merk": "Cupra",
+  "merkSlug": "cupra",
+  "model": "Born 60/63",
+  "modelSlug": "born-60-63",
+  "fuel": "EV",
+  "count": 2153,
+  "massaRijklaar": {
+   "min": 1841,
+   "avg": 1841,
+   "max": 1842
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1841
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.6,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "ford-cng-technik/mondeo",
+  "merk": "Ford",
+  "merkSlug": "ford-cng-technik",
+  "model": "Mondeo",
+  "modelSlug": "mondeo",
+  "fuel": "PHEV",
+  "count": 2130,
+  "massaRijklaar": {
+   "min": 1579,
+   "avg": 1712,
+   "max": 1874
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1579
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1712
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1874
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 4.4,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "polestar/4",
+  "merk": "Polestar",
+  "merkSlug": "polestar",
+  "model": "4",
+  "modelSlug": "4",
+  "fuel": "EV",
+  "count": 2108,
+  "massaRijklaar": {
+   "min": 2305,
+   "avg": 2336,
+   "max": 2450
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2305
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2336
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2450
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 18.9,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "jaecoo/7-phev",
+  "merk": "Jaecoo",
+  "merkSlug": "jaecoo",
+  "model": "7 PHEV",
+  "modelSlug": "7-phev",
+  "fuel": "PHEV",
+  "count": 2085,
+  "massaRijklaar": {
+   "min": 1870,
+   "avg": 1870,
+   "max": 1870
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1870
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "leapmotor/b10",
+  "merk": "Leapmotor",
+  "merkSlug": "leapmotor",
+  "model": "B10",
+  "modelSlug": "b10",
+  "fuel": "EV",
+  "count": 2084,
+  "massaRijklaar": {
+   "min": 1835,
+   "avg": 1912,
+   "max": 1920
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1835
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1912
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1920
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.3,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "lexus/lbx",
+  "merk": "Lexus",
+  "merkSlug": "lexus",
+  "model": "Lbx",
+  "modelSlug": "lbx",
+  "fuel": "PHEV",
+  "count": 2081,
+  "massaRijklaar": {
+   "min": 1355,
+   "avg": 1357,
+   "max": 1484
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1355
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1357
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1484
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 4.5,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "leapmotor/t03",
+  "merk": "Leapmotor",
+  "merkSlug": "leapmotor",
+  "model": "T03",
+  "modelSlug": "t03",
+  "fuel": "EV",
+  "count": 2021,
+  "massaRijklaar": {
+   "min": 1250,
+   "avg": 1250,
+   "max": 1250
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1250
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.3,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mg/3-hybrid",
+  "merk": "MG",
+  "merkSlug": "mg",
+  "model": "3 Hybrid+",
+  "modelSlug": "3-hybrid",
+  "fuel": "PHEV",
+  "count": 1993,
+  "massaRijklaar": {
+   "min": 1360,
+   "avg": 1374,
+   "max": 1383
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1374
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 4.4,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mini/aceman-se",
+  "merk": "MINI",
+  "merkSlug": "mini",
+  "model": "Aceman SE",
+  "modelSlug": "aceman-se",
+  "fuel": "EV",
+  "count": 1992,
+  "massaRijklaar": {
+   "min": 1785,
+   "avg": 1785,
+   "max": 1785
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1785
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 14.2,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "byd/dolphin",
+  "merk": "BYD",
+  "merkSlug": "byd",
+  "model": "Dolphin",
+  "modelSlug": "dolphin",
+  "fuel": "EV",
+  "count": 1954,
+  "massaRijklaar": {
+   "min": 1369,
+   "avg": 1567,
+   "max": 1733
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1369
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1567
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1733
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.9,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "ds/7-crossback",
+  "merk": "DS",
+  "merkSlug": "ds",
+  "model": "7 Crossback",
+  "modelSlug": "7-crossback",
+  "fuel": "PHEV",
+  "count": 1951,
+  "massaRijklaar": {
+   "min": 1493,
+   "avg": 1691,
+   "max": 2021
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1493
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1691
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2021
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.5,
+   "lPer100km": 5.7,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "xpeng/g9",
+  "merk": "Xpeng",
+  "merkSlug": "xpeng",
+  "model": "G9",
+  "modelSlug": "g9",
+  "fuel": "EV",
+  "count": 1859,
+  "massaRijklaar": {
+   "min": 2285,
+   "avg": 2375,
+   "max": 2495
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2285
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2375
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2495
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 20.0,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "zeekr/7x",
+  "merk": "Zeekr",
+  "merkSlug": "zeekr",
+  "model": "7X",
+  "modelSlug": "7x",
+  "fuel": "EV",
+  "count": 1789,
+  "massaRijklaar": {
+   "min": 2395,
+   "avg": 2455,
+   "max": 2535
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2395
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2455
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2535
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 18.8,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volvo/ec40",
+  "merk": "Volvo",
+  "merkSlug": "volvo",
+  "model": "EC40",
+  "modelSlug": "ec40",
+  "fuel": "EV",
+  "count": 1775,
+  "massaRijklaar": {
+   "min": 2065,
+   "avg": 2102,
+   "max": 2185
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2065
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2102
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2185
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.2,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "alfa-romeo/junior",
+  "merk": "Alfa Romeo",
+  "merkSlug": "alfa-romeo",
+  "model": "Junior",
+  "modelSlug": "junior",
+  "fuel": "EV",
+  "count": 1771,
+  "massaRijklaar": {
+   "min": 1380,
+   "avg": 1492,
+   "max": 1689
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1380
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1492
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1689
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.4,
+   "lPer100km": 4.8,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "alfa-romeo/tonale",
+  "merk": "Alfa Romeo",
+  "merkSlug": "alfa-romeo",
+  "model": "Tonale",
+  "modelSlug": "tonale",
+  "fuel": "PHEV",
+  "count": 1761,
+  "massaRijklaar": {
+   "min": 1600,
+   "avg": 1757,
+   "max": 1910
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1600
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1757
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1910
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 5.7,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/i4-m50",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "I4 M50",
+  "modelSlug": "i4-m50",
+  "fuel": "EV",
+  "count": 1759,
+  "massaRijklaar": {
+   "min": 2290,
+   "avg": 2290,
+   "max": 2290
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2290
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 19.4,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mercedes-benz/eqb",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "Eqb",
+  "modelSlug": "eqb",
+  "fuel": "EV",
+  "count": 1747,
+  "massaRijklaar": {
+   "min": 2110,
+   "avg": 2136,
+   "max": 2225
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2110
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2136
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2225
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.4,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volvo/xc40-t5-twin-engine",
+  "merk": "Volvo",
+  "merkSlug": "volvo",
+  "model": "XC40 T5 Twin Engine",
+  "modelSlug": "xc40-t5-twin-engine",
+  "fuel": "PHEV",
+  "count": 1741,
+  "massaRijklaar": {
+   "min": 1812,
+   "avg": 1813,
+   "max": 1896
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1812
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1813
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1896
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.9,
+   "lPer100km": 6.9,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "hyundai/kona-kauai",
+  "merk": "Hyundai",
+  "merkSlug": "hyundai",
+  "model": "Kona, Kauai",
+  "modelSlug": "kona-kauai",
+  "fuel": "EV",
+  "count": 1711,
+  "massaRijklaar": {
+   "min": 1298,
+   "avg": 1708,
+   "max": 1785
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1298
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1708
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1785
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.0,
+   "lPer100km": 5.5,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "ford/capri",
+  "merk": "Ford",
+  "merkSlug": "ford",
+  "model": "Capri",
+  "modelSlug": "capri",
+  "fuel": "EV",
+  "count": 1697,
+  "massaRijklaar": {
+   "min": 1914,
+   "avg": 2106,
+   "max": 2234
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1914
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2106
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2234
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 13.9,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "citroen/jumpy",
+  "merk": "Citroën",
+  "merkSlug": "citroen",
+  "model": "Jumpy",
+  "modelSlug": "jumpy",
+  "fuel": "EV",
+  "count": 1696,
+  "massaRijklaar": {
+   "min": 1734,
+   "avg": 2169,
+   "max": 2715
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1734
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2169
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2715
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 26.5,
+   "lPer100km": 6.8,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "volvo/v60-t8-twin-engine",
+  "merk": "Volvo",
+  "merkSlug": "volvo",
+  "model": "V60 T8 Twin Engine",
+  "modelSlug": "v60-t8-twin-engine",
+  "fuel": "PHEV",
+  "count": 1692,
+  "massaRijklaar": {
+   "min": 2061,
+   "avg": 2066,
+   "max": 2116
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2066
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.5,
+   "lPer100km": 6.9,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "toyota/urban-cruiser",
+  "merk": "Toyota",
+  "merkSlug": "toyota",
+  "model": "Urban Cruiser",
+  "modelSlug": "urban-cruiser",
+  "fuel": "EV",
+  "count": 1682,
+  "massaRijklaar": {
+   "min": 1775,
+   "avg": 1836,
+   "max": 1935
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1775
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1836
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1935
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.1,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "audi/q4-35",
+  "merk": "Audi",
+  "merkSlug": "audi",
+  "model": "Q4 35",
+  "modelSlug": "q4-35",
+  "fuel": "EV",
+  "count": 1675,
+  "massaRijklaar": {
+   "min": 1965,
+   "avg": 1966,
+   "max": 1990
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1966
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.5,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mercedes-benz/eqv",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "Eqv",
+  "modelSlug": "eqv",
+  "fuel": "EV",
+  "count": 1667,
+  "massaRijklaar": {
+   "min": 2025,
+   "avg": 2680,
+   "max": 3135
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2025
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2680
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 3135
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 26.3,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mercedes-benz/amg",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "AMG",
+  "modelSlug": "amg",
+  "fuel": "PHEV",
+  "count": 1591,
+  "massaRijklaar": {
+   "min": 1840,
+   "avg": 2255,
+   "max": 2645
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1840
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2255
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2645
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 9.2,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "citroen/e-c3-aircross",
+  "merk": "Citroën",
+  "merkSlug": "citroen",
+  "model": "E-C3 Aircross",
+  "modelSlug": "e-c3-aircross",
+  "fuel": "EV",
+  "count": 1575,
+  "massaRijklaar": {
+   "min": 1572,
+   "avg": 1595,
+   "max": 1608
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1595
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.4,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "ds/3-crossback",
+  "merk": "DS",
+  "merkSlug": "ds",
+  "model": "3 Crossback",
+  "modelSlug": "3-crossback",
+  "fuel": "EV",
+  "count": 1549,
+  "massaRijklaar": {
+   "min": 1245,
+   "avg": 1415,
+   "max": 1625
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1245
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1415
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1625
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.8,
+   "lPer100km": 4.8,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volkswagen/id-7",
+  "merk": "Volkswagen",
+  "merkSlug": "volkswagen",
+  "model": "ID.7",
+  "modelSlug": "id-7",
+  "fuel": "EV",
+  "count": 1534,
+  "massaRijklaar": {
+   "min": 2172,
+   "avg": 2188,
+   "max": 2328
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2172
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2188
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2328
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 14.5,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "porsche/panamera-4",
+  "merk": "Porsche",
+  "merkSlug": "porsche",
+  "model": "Panamera 4",
+  "modelSlug": "panamera-4",
+  "fuel": "PHEV",
+  "count": 1531,
+  "massaRijklaar": {
+   "min": 1925,
+   "avg": 2275,
+   "max": 2443
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1925
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2275
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2443
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 18.8,
+   "lPer100km": 9.6,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "mercedes-benz/evito-tourer",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "Evito Tourer",
+  "modelSlug": "evito-tourer",
+  "fuel": "EV",
+  "count": 1495,
+  "massaRijklaar": {
+   "min": 2067,
+   "avg": 2521,
+   "max": 3115
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2067
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2521
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 3115
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 25.7,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mg/ehs",
+  "merk": "MG",
+  "merkSlug": "mg",
+  "model": "Ehs",
+  "modelSlug": "ehs",
+  "fuel": "PHEV",
+  "count": 1465,
+  "massaRijklaar": {
+   "min": 1737,
+   "avg": 1846,
+   "max": 1930
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1737
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1846
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1930
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.6,
+   "lPer100km": 1.7,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/550e",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "550E",
+  "modelSlug": "550e",
+  "fuel": "PHEV",
+  "count": 1429,
+  "massaRijklaar": {
+   "min": 2230,
+   "avg": 2262,
+   "max": 2285
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2262
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volvo/ex90",
+  "merk": "Volvo",
+  "merkSlug": "volvo",
+  "model": "EX90",
+  "modelSlug": "ex90",
+  "fuel": "EV",
+  "count": 1422,
+  "massaRijklaar": {
+   "min": 2555,
+   "avg": 2749,
+   "max": 2780
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2555
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2749
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2780
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 18.9,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "porsche/taycan",
+  "merk": "Porsche",
+  "merkSlug": "porsche",
+  "model": "Taycan",
+  "modelSlug": "taycan",
+  "fuel": "EV",
+  "count": 1391,
+  "massaRijklaar": {
+   "min": 2125,
+   "avg": 2203,
+   "max": 2355
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2125
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2203
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2355
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 27.9,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "lexus/nx450h",
+  "merk": "Lexus",
+  "merkSlug": "lexus",
+  "model": "NX450h+",
+  "modelSlug": "nx450h",
+  "fuel": "PHEV",
+  "count": 1384,
+  "massaRijklaar": {
+   "min": 2065,
+   "avg": 2068,
+   "max": 2118
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2068
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 1.2,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mini/aceman",
+  "merk": "MINI",
+  "merkSlug": "mini",
+  "model": "Aceman",
+  "modelSlug": "aceman",
+  "fuel": "EV",
+  "count": 1382,
+  "massaRijklaar": {
+   "min": 1720,
+   "avg": 1720,
+   "max": 1720
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1720
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 14.3,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mazda/6e",
+  "merk": "Mazda",
+  "merkSlug": "mazda",
+  "model": "6E",
+  "modelSlug": "6e",
+  "fuel": "EV",
+  "count": 1358,
+  "massaRijklaar": {
+   "min": 2037,
+   "avg": 2040,
+   "max": 2090
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2040
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.5,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mercedes-benz/amg-gle",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "AMG Gle",
+  "modelSlug": "amg-gle",
+  "fuel": "PHEV",
+  "count": 1335,
+  "massaRijklaar": {
+   "min": 2180,
+   "avg": 2757,
+   "max": 2800
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 2180
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2757
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2800
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 9.2,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "citroen/c5-x",
+  "merk": "Citroën",
+  "merkSlug": "citroen",
+  "model": "C5 X",
+  "modelSlug": "c5-x",
+  "fuel": "PHEV",
+  "count": 1333,
+  "massaRijklaar": {
+   "min": 1493,
+   "avg": 1708,
+   "max": 1797
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1493
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1708
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1797
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.6,
+   "lPer100km": 6.3,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mini/countryman-c",
+  "merk": "MINI",
+  "merkSlug": "mini",
+  "model": "Countryman C",
+  "modelSlug": "countryman-c",
+  "fuel": "PHEV",
+  "count": 1328,
+  "massaRijklaar": {
+   "min": 1609,
+   "avg": 1620,
+   "max": 1620
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1620
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 0.0,
+   "lPer100km": 6.2,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volkswagen/touareg-r",
+  "merk": "Volkswagen",
+  "merkSlug": "volkswagen",
+  "model": "Touareg R",
+  "modelSlug": "touareg-r",
+  "fuel": "PHEV",
+  "count": 1320,
+  "massaRijklaar": {
+   "min": 2439,
+   "avg": 2467,
+   "max": 2593
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 2439
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2467
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2593
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 2.9,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "byd/seal",
+  "merk": "BYD",
+  "merkSlug": "byd",
+  "model": "Seal",
+  "modelSlug": "seal",
+  "fuel": "EV",
+  "count": 1320,
+  "massaRijklaar": {
+   "min": 2045,
+   "avg": 2131,
+   "max": 2260
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2045
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2131
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2260
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.0,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/225xe",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "225xe",
+  "modelSlug": "225xe",
+  "fuel": "PHEV",
+  "count": 1300,
+  "massaRijklaar": {
+   "min": 1735,
+   "avg": 1743,
+   "max": 1765
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1743
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 13.2,
+   "lPer100km": 2.0,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "jeep/wrangler-unlimited",
+  "merk": "Jeep",
+  "merkSlug": "jeep",
+  "model": "Wrangler Unlimited",
+  "modelSlug": "wrangler-unlimited",
+  "fuel": "PHEV",
+  "count": 1292,
+  "massaRijklaar": {
+   "min": 1823,
+   "avg": 2346,
+   "max": 2520
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1823
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2346
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2520
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 10.6,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "renault/rafale",
+  "merk": "Renault",
+  "merkSlug": "renault",
+  "model": "Rafale",
+  "modelSlug": "rafale",
+  "fuel": "PHEV",
+  "count": 1285,
+  "massaRijklaar": {
+   "min": 1719,
+   "avg": 1841,
+   "max": 2009
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1719
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1841
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2009
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 4.7,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "audi/a5-220kw",
+  "merk": "Audi",
+  "merkSlug": "audi",
+  "model": "A5 220kw",
+  "modelSlug": "a5-220kw",
+  "fuel": "PHEV",
+  "count": 1259,
+  "massaRijklaar": {
+   "min": 2160,
+   "avg": 2160,
+   "max": 2160
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2160
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/m340i",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "M340i",
+  "modelSlug": "m340i",
+  "fuel": "PHEV",
+  "count": 1245,
+  "massaRijklaar": {
+   "min": 1745,
+   "avg": 1828,
+   "max": 1905
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1745
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1828
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1905
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 0.0,
+   "lPer100km": 7.0,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "audi/q5-270kw",
+  "merk": "Audi",
+  "merkSlug": "audi",
+  "model": "Q5 270kw",
+  "modelSlug": "q5-270kw",
+  "fuel": "PHEV",
+  "count": 1240,
+  "massaRijklaar": {
+   "min": 2245,
+   "avg": 2245,
+   "max": 2245
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2245
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "zeekr/001",
+  "merk": "Zeekr",
+  "merkSlug": "zeekr",
+  "model": "001",
+  "modelSlug": "001",
+  "fuel": "EV",
+  "count": 1228,
+  "massaRijklaar": {
+   "min": 2275,
+   "avg": 2354,
+   "max": 2455
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2275
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2354
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2455
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 18.0,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "skoda/octavia-rs",
+  "merk": "Škoda",
+  "merkSlug": "skoda",
+  "model": "Octavia RS",
+  "modelSlug": "octavia-rs",
+  "fuel": "PHEV",
+  "count": 1224,
+  "massaRijklaar": {
+   "min": 1489,
+   "avg": 1677,
+   "max": 1707
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1489
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1677
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1707
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 11.4,
+   "lPer100km": 1.5,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "leapmotor/c10",
+  "merk": "Leapmotor",
+  "merkSlug": "leapmotor",
+  "model": "C10",
+  "modelSlug": "c10",
+  "fuel": "EV",
+  "count": 1223,
+  "massaRijklaar": {
+   "min": 2025,
+   "avg": 2080,
+   "max": 2264
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2025
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2080
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2264
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 18.9,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "porsche/macan-4",
+  "merk": "Porsche",
+  "merkSlug": "porsche",
+  "model": "Macan 4",
+  "modelSlug": "macan-4",
+  "fuel": "EV",
+  "count": 1222,
+  "massaRijklaar": {
+   "min": 2405,
+   "avg": 2405,
+   "max": 2514
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2405
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2405
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2514
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 19.2,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/225e-tourer",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "225E Tourer",
+  "modelSlug": "225e-tourer",
+  "fuel": "PHEV",
+  "count": 1214,
+  "massaRijklaar": {
+   "min": 1900,
+   "avg": 1900,
+   "max": 1900
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1900
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 5.8,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "toyota/prius",
+  "merk": "Toyota",
+  "merkSlug": "toyota",
+  "model": "Prius",
+  "modelSlug": "prius",
+  "fuel": "PHEV",
+  "count": 1206,
+  "massaRijklaar": {
+   "min": 1450,
+   "avg": 1497,
+   "max": 1623
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1450
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1497
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1623
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 4.1,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "porsche/taycan-4s",
+  "merk": "Porsche",
+  "merkSlug": "porsche",
+  "model": "Taycan 4S",
+  "modelSlug": "taycan-4s",
+  "fuel": "EV",
+  "count": 1183,
+  "massaRijklaar": {
+   "min": 2215,
+   "avg": 2301,
+   "max": 2550
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2215
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2301
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2550
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 26.1,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "lexus/ct200h",
+  "merk": "Lexus",
+  "merkSlug": "lexus",
+  "model": "CT200h",
+  "modelSlug": "ct200h",
+  "fuel": "PHEV",
+  "count": 1175,
+  "massaRijklaar": {
+   "min": 1445,
+   "avg": 1482,
+   "max": 1511
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1482
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 4.0,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mg/zs",
+  "merk": "MG",
+  "merkSlug": "mg",
+  "model": "ZS",
+  "modelSlug": "zs",
+  "fuel": "PHEV",
+  "count": 1170,
+  "massaRijklaar": {
+   "min": 1239,
+   "avg": 1481,
+   "max": 1495
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1239
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1481
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1495
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 9.5,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volkswagen/id-buzz",
+  "merk": "Volkswagen",
+  "merkSlug": "volkswagen",
+  "model": "ID. Buzz",
+  "modelSlug": "id-buzz",
+  "fuel": "EV",
+  "count": 1151,
+  "massaRijklaar": {
+   "min": 2436,
+   "avg": 2485,
+   "max": 2895
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2436
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2485
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2895
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 21.1,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "lexus/nx300h",
+  "merk": "Lexus",
+  "merkSlug": "lexus",
+  "model": "NX300h",
+  "modelSlug": "nx300h",
+  "fuel": "PHEV",
+  "count": 1138,
+  "massaRijklaar": {
+   "min": 1795,
+   "avg": 1856,
+   "max": 1921
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1795
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1856
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1921
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 5.2,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "smart/1",
+  "merk": "Smart",
+  "merkSlug": "smart",
+  "model": "#1",
+  "modelSlug": "1",
+  "fuel": "EV",
+  "count": 1136,
+  "massaRijklaar": {
+   "min": 1855,
+   "avg": 1886,
+   "max": 1975
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1855
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1886
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1975
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.9,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "renault/clio-e-tech-hybrid",
+  "merk": "Renault",
+  "merkSlug": "renault",
+  "model": "Clio (e-tech Hybrid)",
+  "modelSlug": "clio-e-tech-hybrid",
+  "fuel": "PHEV",
+  "count": 1117,
+  "massaRijklaar": {
+   "min": 1313,
+   "avg": 1326,
+   "max": 1358
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1326
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 3.6,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volkswagen/id-3-neo",
+  "merk": "Volkswagen",
+  "merkSlug": "volkswagen",
+  "model": "ID.3 Neo",
+  "modelSlug": "id-3-neo",
+  "fuel": "EV",
+  "count": 1064,
+  "massaRijklaar": {
+   "min": 1885,
+   "avg": 1912,
+   "max": 1966
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1885
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1912
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1966
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 14.4,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/m440i",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "M440i",
+  "modelSlug": "m440i",
+  "fuel": "PHEV",
+  "count": 1037,
+  "massaRijklaar": {
+   "min": 1770,
+   "avg": 1911,
+   "max": 2000
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1770
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1911
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2000
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 7.0,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "audi/q5-220kw",
+  "merk": "Audi",
+  "merkSlug": "audi",
+  "model": "Q5 220kw",
+  "modelSlug": "q5-220kw",
+  "fuel": "PHEV",
+  "count": 976,
+  "massaRijklaar": {
+   "min": 2225,
+   "avg": 2225,
+   "max": 2225
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2225
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "smart/3",
+  "merk": "Smart",
+  "merkSlug": "smart",
+  "model": "#3",
+  "modelSlug": "3",
+  "fuel": "EV",
+  "count": 958,
+  "massaRijklaar": {
+   "min": 1855,
+   "avg": 1900,
+   "max": 1985
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1855
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1900
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1985
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.0,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/x2-xdrive25e",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "X2 XDRIVE25e",
+  "modelSlug": "x2-xdrive25e",
+  "fuel": "PHEV",
+  "count": 945,
+  "massaRijklaar": {
+   "min": 1805,
+   "avg": 1805,
+   "max": 1805
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1805
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 13.7,
+   "lPer100km": 7.3,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mercedes-benz/eqe-350",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "Eqe 350+",
+  "modelSlug": "eqe-350",
+  "fuel": "EV",
+  "count": 936,
+  "massaRijklaar": {
+   "min": 2355,
+   "avg": 2408,
+   "max": 2495
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2355
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2408
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2495
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 18.0,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "suzuki/swace",
+  "merk": "Suzuki",
+  "merkSlug": "suzuki",
+  "model": "Swace",
+  "modelSlug": "swace",
+  "fuel": "PHEV",
+  "count": 918,
+  "massaRijklaar": {
+   "min": 1475,
+   "avg": 1475,
+   "max": 1528
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1475
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 3.4,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "skoda/enyaq-rs",
+  "merk": "Škoda",
+  "merkSlug": "skoda",
+  "model": "Enyaq RS",
+  "modelSlug": "enyaq-rs",
+  "fuel": "EV",
+  "count": 905,
+  "massaRijklaar": {
+   "min": 2235,
+   "avg": 2252,
+   "max": 2264
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2252
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.6,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "zeekr/x",
+  "merk": "Zeekr",
+  "merkSlug": "zeekr",
+  "model": "X",
+  "modelSlug": "x",
+  "fuel": "EV",
+  "count": 892,
+  "massaRijklaar": {
+   "min": 1930,
+   "avg": 1956,
+   "max": 2035
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1930
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1956
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2035
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.5,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "lynk-co/08",
+  "merk": "Lynk&Co",
+  "merkSlug": "lynk-co",
+  "model": "08",
+  "modelSlug": "08",
+  "fuel": "PHEV",
+  "count": 878,
+  "massaRijklaar": {
+   "min": 2187,
+   "avg": 2187,
+   "max": 2187
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2187
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "geely/starray-em-i",
+  "merk": "Geely",
+  "merkSlug": "geely",
+  "model": "Starray Em-i",
+  "modelSlug": "starray-em-i",
+  "fuel": "PHEV",
+  "count": 871,
+  "massaRijklaar": {
+   "min": 1805,
+   "avg": 1866,
+   "max": 1890
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1805
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1866
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1890
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/220",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "220",
+  "modelSlug": "220",
+  "fuel": "PHEV",
+  "count": 870,
+  "massaRijklaar": {
+   "min": 1525,
+   "avg": 1525,
+   "max": 1525
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1525
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 0.0,
+   "lPer100km": 5.4,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mazda/cx-6e",
+  "merk": "Mazda",
+  "merkSlug": "mazda",
+  "model": "CX-6E",
+  "modelSlug": "cx-6e",
+  "fuel": "EV",
+  "count": 866,
+  "massaRijklaar": {
+   "min": 2205,
+   "avg": 2205,
+   "max": 2205
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2205
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 19.2,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volkswagen/id-polo",
+  "merk": "Volkswagen",
+  "merkSlug": "volkswagen",
+  "model": "ID. Polo",
+  "modelSlug": "id-polo",
+  "fuel": "EV",
+  "count": 855,
+  "massaRijklaar": {
+   "min": 1575,
+   "avg": 1576,
+   "max": 1576
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1576
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 13.5,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volvo/v60-t6-twin-engine",
+  "merk": "Volvo",
+  "merkSlug": "volvo",
+  "model": "V60 T6 Twin Engine",
+  "modelSlug": "v60-t6-twin-engine",
+  "fuel": "PHEV",
+  "count": 842,
+  "massaRijklaar": {
+   "min": 2061,
+   "avg": 2061,
+   "max": 2072
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2061
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.0,
+   "lPer100km": 7.0,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mg/hs",
+  "merk": "MG",
+  "merkSlug": "mg",
+  "model": "HS",
+  "modelSlug": "hs",
+  "fuel": "PHEV",
+  "count": 830,
+  "massaRijklaar": {
+   "min": 1588,
+   "avg": 1926,
+   "max": 1930
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1588
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1926
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1930
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "ds/7",
+  "merk": "DS",
+  "merkSlug": "ds",
+  "model": "7",
+  "modelSlug": "7",
+  "fuel": "PHEV",
+  "count": 826,
+  "massaRijklaar": {
+   "min": 1585,
+   "avg": 1876,
+   "max": 1960
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1585
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1876
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1960
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 18.4,
+   "lPer100km": 1.3,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "aiways/u5",
+  "merk": "Aiways",
+  "merkSlug": "aiways",
+  "model": "U5",
+  "modelSlug": "u5",
+  "fuel": "EV",
+  "count": 816,
+  "massaRijklaar": {
+   "min": 1795,
+   "avg": 1836,
+   "max": 1845
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1836
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.0,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "honda/civic",
+  "merk": "Honda",
+  "merkSlug": "honda",
+  "model": "Civic",
+  "modelSlug": "civic",
+  "fuel": "PHEV",
+  "count": 803,
+  "massaRijklaar": {
+   "min": 1284,
+   "avg": 1529,
+   "max": 1574
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1284
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1529
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1574
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 4.2,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "audi/rs-q8",
+  "merk": "Audi",
+  "merkSlug": "audi",
+  "model": "RS Q8",
+  "modelSlug": "rs-q8",
+  "fuel": "PHEV",
+  "count": 795,
+  "massaRijklaar": {
+   "min": 2350,
+   "avg": 2386,
+   "max": 2542
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 2350
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2386
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2542
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 12.2,
+   "deeltjesMgKm": 0.1
+  }
+ },
+ {
+  "slug": "dongfeng/box",
+  "merk": "Dongfeng",
+  "merkSlug": "dongfeng",
+  "model": "Box",
+  "modelSlug": "box",
+  "fuel": "EV",
+  "count": 791,
+  "massaRijklaar": {
+   "min": 1430,
+   "avg": 1430,
+   "max": 1430
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1430
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.6,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "audi/a8",
+  "merk": "Audi",
+  "merkSlug": "audi",
+  "model": "A8",
+  "modelSlug": "a8",
+  "fuel": "PHEV",
+  "count": 791,
+  "massaRijklaar": {
+   "min": 1955,
+   "avg": 2352,
+   "max": 3950
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1955
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2352
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 3950
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 9.6,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "vinfast/vf-6",
+  "merk": "Vinfast",
+  "merkSlug": "vinfast",
+  "model": "VF 6",
+  "modelSlug": "vf-6",
+  "fuel": "EV",
+  "count": 788,
+  "massaRijklaar": {
+   "min": 2050,
+   "avg": 2051,
+   "max": 2113
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2051
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 19.5,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mini/countryman-se-all4",
+  "merk": "MINI",
+  "merkSlug": "mini",
+  "model": "Countryman SE All 4",
+  "modelSlug": "countryman-se-all4",
+  "fuel": "EV",
+  "count": 786,
+  "massaRijklaar": {
+   "min": 2075,
+   "avg": 2075,
+   "max": 2075
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2075
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.9,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mercedes-benz/eqs",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "Eqs",
+  "modelSlug": "eqs",
+  "fuel": "EV",
+  "count": 770,
+  "massaRijklaar": {
+   "min": 2390,
+   "avg": 2655,
+   "max": 2895
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2390
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2655
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2895
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.6,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "lexus/es300h",
+  "merk": "Lexus",
+  "merkSlug": "lexus",
+  "model": "ES300h",
+  "modelSlug": "es300h",
+  "fuel": "PHEV",
+  "count": 762,
+  "massaRijklaar": {
+   "min": 1740,
+   "avg": 1759,
+   "max": 1955
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1740
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1759
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1955
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 4.5,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "mercedes-benz/eqs-450",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "Eqs 450+",
+  "modelSlug": "eqs-450",
+  "fuel": "EV",
+  "count": 748,
+  "massaRijklaar": {
+   "min": 2480,
+   "avg": 2537,
+   "max": 2780
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2480
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2537
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2780
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.7,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mercedes-benz/glc-400-with-eq-te",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "Glc 400 With EQ TE",
+  "modelSlug": "glc-400-with-eq-te",
+  "fuel": "EV",
+  "count": 731,
+  "massaRijklaar": {
+   "min": 2535,
+   "avg": 2535,
+   "max": 2535
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2535
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.7,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "toyota/bz4x-touring",
+  "merk": "Toyota",
+  "merkSlug": "toyota",
+  "model": "BZ4X Touring",
+  "modelSlug": "bz4x-touring",
+  "fuel": "EV",
+  "count": 718,
+  "massaRijklaar": {
+   "min": 1975,
+   "avg": 2033,
+   "max": 2090
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1975
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2033
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2090
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.3,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "lynk-co/02",
+  "merk": "Lynk&Co",
+  "merkSlug": "lynk-co",
+  "model": "02",
+  "modelSlug": "02",
+  "fuel": "EV",
+  "count": 709,
+  "massaRijklaar": {
+   "min": 1895,
+   "avg": 1895,
+   "max": 1895
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1895
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.1,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "smart/eq-forfour",
+  "merk": "Smart",
+  "merkSlug": "smart",
+  "model": "EQ Forfour",
+  "modelSlug": "eq-forfour",
+  "fuel": "EV",
+  "count": 707,
+  "massaRijklaar": {
+   "min": 1200,
+   "avg": 1200,
+   "max": 1200
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1200
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 19.7,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volvo/v90-t8-twin-engine",
+  "merk": "Volvo",
+  "merkSlug": "volvo",
+  "model": "V90 T8 Twin Engine",
+  "modelSlug": "v90-t8-twin-engine",
+  "fuel": "PHEV",
+  "count": 696,
+  "massaRijklaar": {
+   "min": 2038,
+   "avg": 2048,
+   "max": 2086
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2048
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.1,
+   "lPer100km": 7.1,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "byd/atto-3-evo",
+  "merk": "BYD",
+  "merkSlug": "byd",
+  "model": "Atto 3 Evo",
+  "modelSlug": "atto-3-evo",
+  "fuel": "EV",
+  "count": 693,
+  "massaRijklaar": {
+   "min": 1955,
+   "avg": 1988,
+   "max": 2065
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1955
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1988
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2065
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.6,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "cupra/born-77-82",
+  "merk": "Cupra",
+  "merkSlug": "cupra",
+  "model": "Born 77/82",
+  "modelSlug": "born-77-82",
+  "fuel": "EV",
+  "count": 687,
+  "massaRijklaar": {
+   "min": 1946,
+   "avg": 1956,
+   "max": 1969
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1956
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.8,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "zeekr/7",
+  "merk": "Zeekr",
+  "merkSlug": "zeekr",
+  "model": "7",
+  "modelSlug": "7",
+  "fuel": "EV",
+  "count": 686,
+  "massaRijklaar": {
+   "min": 2265,
+   "avg": 2325,
+   "max": 2405
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2265
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2325
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2405
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 18.6,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "omoda/9",
+  "merk": "Omoda",
+  "merkSlug": "omoda",
+  "model": "9",
+  "modelSlug": "9",
+  "fuel": "PHEV",
+  "count": 683,
+  "massaRijklaar": {
+   "min": 2270,
+   "avg": 2270,
+   "max": 2270
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2270
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mercedes-benz/glb-250",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "Glb 250+",
+  "modelSlug": "glb-250",
+  "fuel": "EV",
+  "count": 673,
+  "massaRijklaar": {
+   "min": 2195,
+   "avg": 2196,
+   "max": 2200
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2196
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.5,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "jaecoo/5-ev",
+  "merk": "Jaecoo",
+  "merkSlug": "jaecoo",
+  "model": "5 EV",
+  "modelSlug": "5-ev",
+  "fuel": "EV",
+  "count": 666,
+  "massaRijklaar": {
+   "min": 1785,
+   "avg": 1785,
+   "max": 1785
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1785
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.5,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "byd/sealion-7",
+  "merk": "BYD",
+  "merkSlug": "byd",
+  "model": "Sealion 7",
+  "modelSlug": "sealion-7",
+  "fuel": "EV",
+  "count": 663,
+  "massaRijklaar": {
+   "min": 2300,
+   "avg": 2414,
+   "max": 2510
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2300
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2414
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2510
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 21.0,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "porsche/taycan-4",
+  "merk": "Porsche",
+  "merkSlug": "porsche",
+  "model": "Taycan 4",
+  "modelSlug": "taycan-4",
+  "fuel": "EV",
+  "count": 662,
+  "massaRijklaar": {
+   "min": 2245,
+   "avg": 2325,
+   "max": 2412
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2245
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2325
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2412
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 28.1,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "audi/e-tron-s",
+  "merk": "Audi",
+  "merkSlug": "audi",
+  "model": "E-TRON S",
+  "modelSlug": "e-tron-s",
+  "fuel": "EV",
+  "count": 662,
+  "massaRijklaar": {
+   "min": 2695,
+   "avg": 2716,
+   "max": 2735
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2716
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 27.6,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mercedes-benz/cle",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "Cle",
+  "modelSlug": "cle",
+  "fuel": "PHEV",
+  "count": 655,
+  "massaRijklaar": {
+   "min": 1790,
+   "avg": 1999,
+   "max": 2175
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1790
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1999
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2175
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 6.8,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volkswagen/id-buzz-lr",
+  "merk": "Volkswagen",
+  "merkSlug": "volkswagen",
+  "model": "ID. Buzz LR",
+  "modelSlug": "id-buzz-lr",
+  "fuel": "EV",
+  "count": 640,
+  "massaRijklaar": {
+   "min": 2628,
+   "avg": 2714,
+   "max": 2853
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2628
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2714
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2853
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mercedes-benz/580",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "580",
+  "modelSlug": "580",
+  "fuel": "PHEV",
+  "count": 636,
+  "massaRijklaar": {
+   "min": 2095,
+   "avg": 2393,
+   "max": 2515
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 2095
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2393
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2515
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 22.8,
+   "lPer100km": 11.0,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "citroen/jumpy-spacetourer",
+  "merk": "Citroën",
+  "merkSlug": "citroen",
+  "model": "Jumpy Spacetourer",
+  "modelSlug": "jumpy-spacetourer",
+  "fuel": "EV",
+  "count": 630,
+  "massaRijklaar": {
+   "min": 1628,
+   "avg": 2061,
+   "max": 2557
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1628
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2061
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2557
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 26.3,
+   "lPer100km": 5.0,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "cupra/born-79-84",
+  "merk": "Cupra",
+  "merkSlug": "cupra",
+  "model": "Born 79/84",
+  "modelSlug": "born-79-84",
+  "fuel": "EV",
+  "count": 618,
+  "massaRijklaar": {
+   "min": 1964,
+   "avg": 1977,
+   "max": 2004
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1977
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.5,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "kia/optima",
+  "merk": "Kia",
+  "merkSlug": "kia",
+  "model": "Optima",
+  "modelSlug": "optima",
+  "fuel": "PHEV",
+  "count": 614,
+  "massaRijklaar": {
+   "min": 1540,
+   "avg": 1701,
+   "max": 1879
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1540
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1701
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1879
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 5.2,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "bmw/545e",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "545E",
+  "modelSlug": "545e",
+  "fuel": "PHEV",
+  "count": 608,
+  "massaRijklaar": {
+   "min": 2020,
+   "avg": 2021,
+   "max": 2305
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 2020
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2021
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2305
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.8,
+   "lPer100km": 8.1,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "porsche/panamera-turbo",
+  "merk": "Porsche",
+  "merkSlug": "porsche",
+  "model": "Panamera Turbo",
+  "modelSlug": "panamera-turbo",
+  "fuel": "PHEV",
+  "count": 608,
+  "massaRijklaar": {
+   "min": 2070,
+   "avg": 2404,
+   "max": 2542
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 2070
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2404
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2542
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 21.2,
+   "lPer100km": 11.5,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "ford/tourneo-custom",
+  "merk": "Ford",
+  "merkSlug": "ford",
+  "model": "Tourneo Custom",
+  "modelSlug": "tourneo-custom",
+  "fuel": "PHEV",
+  "count": 605,
+  "massaRijklaar": {
+   "min": 2087,
+   "avg": 2461,
+   "max": 2725
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 2087
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2461
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2725
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 6.5,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "lexus/rx450h",
+  "merk": "Lexus",
+  "merkSlug": "lexus",
+  "model": "RX450h",
+  "modelSlug": "rx450h",
+  "fuel": "PHEV",
+  "count": 604,
+  "massaRijklaar": {
+   "min": 2100,
+   "avg": 2175,
+   "max": 2280
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 2100
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2175
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2280
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 6.2,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "mg/marvel-r",
+  "merk": "MG",
+  "merkSlug": "mg",
+  "model": "Marvel R",
+  "modelSlug": "marvel-r",
+  "fuel": "EV",
+  "count": 601,
+  "massaRijklaar": {
+   "min": 1885,
+   "avg": 1905,
+   "max": 1995
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1885
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1905
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1995
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 19.6,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "opel/vivaro-zafira-life",
+  "merk": "Opel",
+  "merkSlug": "opel",
+  "model": "Vivaro / Zafira Life",
+  "modelSlug": "vivaro-zafira-life",
+  "fuel": "EV",
+  "count": 600,
+  "massaRijklaar": {
+   "min": 1734,
+   "avg": 2062,
+   "max": 2605
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1734
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2062
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2605
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 27.4,
+   "lPer100km": 5.2,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "smart/5",
+  "merk": "Smart",
+  "merkSlug": "smart",
+  "model": "#5",
+  "modelSlug": "5",
+  "fuel": "EV",
+  "count": 593,
+  "massaRijklaar": {
+   "min": 2275,
+   "avg": 2392,
+   "max": 2453
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2275
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2392
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2453
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 19.7,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "toyota/highlander",
+  "merk": "Toyota",
+  "merkSlug": "toyota",
+  "model": "Highlander",
+  "modelSlug": "highlander",
+  "fuel": "PHEV",
+  "count": 582,
+  "massaRijklaar": {
+   "min": 1964,
+   "avg": 2122,
+   "max": 2342
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1964
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2122
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2342
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 6.1,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "smart/eq-fortwo",
+  "merk": "Smart",
+  "merkSlug": "smart",
+  "model": "EQ Fortwo",
+  "modelSlug": "eq-fortwo",
+  "fuel": "EV",
+  "count": 580,
+  "massaRijklaar": {
+   "min": 1085,
+   "avg": 1091,
+   "max": 1095
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1091
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 18.4,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "alpine/a290",
+  "merk": "Alpine",
+  "merkSlug": "alpine",
+  "model": "A290",
+  "modelSlug": "a290",
+  "fuel": "EV",
+  "count": 579,
+  "massaRijklaar": {
+   "min": 1554,
+   "avg": 1554,
+   "max": 1554
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1554
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.5,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "byd/seal-6-touring",
+  "merk": "BYD",
+  "merkSlug": "byd",
+  "model": "Seal 6 Touring",
+  "modelSlug": "seal-6-touring",
+  "fuel": "PHEV",
+  "count": 576,
+  "massaRijklaar": {
+   "min": 1785,
+   "avg": 1862,
+   "max": 1880
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1785
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1862
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1880
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mitsubishi/grandis",
+  "merk": "Mitsubishi",
+  "merkSlug": "mitsubishi",
+  "model": "Grandis",
+  "modelSlug": "grandis",
+  "fuel": "PHEV",
+  "count": 554,
+  "massaRijklaar": {
+   "min": 1359,
+   "avg": 1464,
+   "max": 1465
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1359
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1464
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1465
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 4.4,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/i7",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "I7",
+  "modelSlug": "i7",
+  "fuel": "EV",
+  "count": 548,
+  "massaRijklaar": {
+   "min": 2595,
+   "avg": 2682,
+   "max": 2770
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2595
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2682
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2770
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 19.2,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mg/4-ev-urban",
+  "merk": "MG",
+  "merkSlug": "mg",
+  "model": "4 EV Urban",
+  "modelSlug": "4-ev-urban",
+  "fuel": "EV",
+  "count": 545,
+  "massaRijklaar": {
+   "min": 1535,
+   "avg": 1578,
+   "max": 1595
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1578
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.5,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "porsche/panamera-4s",
+  "merk": "Porsche",
+  "merkSlug": "porsche",
+  "model": "Panamera 4S",
+  "modelSlug": "panamera-4s",
+  "fuel": "PHEV",
+  "count": 537,
+  "massaRijklaar": {
+   "min": 1945,
+   "avg": 2266,
+   "max": 2431
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1945
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2266
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2431
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.4,
+   "lPer100km": 10.0,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "mercedes-benz/450",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "450",
+  "modelSlug": "450",
+  "fuel": "PHEV",
+  "count": 515,
+  "massaRijklaar": {
+   "min": 1845,
+   "avg": 2102,
+   "max": 2465
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1845
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2102
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2465
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 7.9,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "bmw/745e",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "745E",
+  "modelSlug": "745e",
+  "fuel": "PHEV",
+  "count": 500,
+  "massaRijklaar": {
+   "min": 2070,
+   "avg": 2072,
+   "max": 2075
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2072
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.6,
+   "lPer100km": 8.5,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "suzuki/across",
+  "merk": "Suzuki",
+  "merkSlug": "suzuki",
+  "model": "Across",
+  "modelSlug": "across",
+  "fuel": "PHEV",
+  "count": 490,
+  "massaRijklaar": {
+   "min": 2000,
+   "avg": 2015,
+   "max": 2050
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2015
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 6.6,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "omoda/5-ev",
+  "merk": "Omoda",
+  "merkSlug": "omoda",
+  "model": "5 EV",
+  "modelSlug": "5-ev",
+  "fuel": "EV",
+  "count": 487,
+  "massaRijklaar": {
+   "min": 1785,
+   "avg": 1792,
+   "max": 1810
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1792
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.1,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "citroen/e-c4-x",
+  "merk": "Citroën",
+  "merkSlug": "citroen",
+  "model": "E-C4 X",
+  "modelSlug": "e-c4-x",
+  "fuel": "EV",
+  "count": 485,
+  "massaRijklaar": {
+   "min": 1652,
+   "avg": 1658,
+   "max": 1659
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1658
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 14.5,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "audi/a6-270kw",
+  "merk": "Audi",
+  "merkSlug": "audi",
+  "model": "A6 270kw",
+  "modelSlug": "a6-270kw",
+  "fuel": "PHEV",
+  "count": 477,
+  "massaRijklaar": {
+   "min": 2240,
+   "avg": 2240,
+   "max": 2240
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2240
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "lexus/is300h",
+  "merk": "Lexus",
+  "merkSlug": "lexus",
+  "model": "IS300h",
+  "modelSlug": "is300h",
+  "fuel": "PHEV",
+  "count": 476,
+  "massaRijklaar": {
+   "min": 1695,
+   "avg": 1695,
+   "max": 1695
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1695
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 4.5,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "polestar/3",
+  "merk": "Polestar",
+  "merkSlug": "polestar",
+  "model": "3",
+  "modelSlug": "3",
+  "fuel": "EV",
+  "count": 462,
+  "massaRijklaar": {
+   "min": 2390,
+   "avg": 2631,
+   "max": 2665
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2390
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2631
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2665
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 19.4,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "audi/a5-lim-220kw",
+  "merk": "Audi",
+  "merkSlug": "audi",
+  "model": "A5 Lim 220kw",
+  "modelSlug": "a5-lim-220kw",
+  "fuel": "PHEV",
+  "count": 458,
+  "massaRijklaar": {
+   "min": 2145,
+   "avg": 2145,
+   "max": 2145
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2145
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mg/rx6",
+  "merk": "MG",
+  "merkSlug": "mg",
+  "model": "RX6",
+  "modelSlug": "rx6",
+  "fuel": "PHEV",
+  "count": 457,
+  "massaRijklaar": {
+   "min": 1607,
+   "avg": 1840,
+   "max": 1850
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1607
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1840
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1850
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 20.3,
+   "lPer100km": 8.0,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "kia/k4",
+  "merk": "Kia",
+  "merkSlug": "kia",
+  "model": "K4",
+  "modelSlug": "k4",
+  "fuel": "PHEV",
+  "count": 446,
+  "massaRijklaar": {
+   "min": 1440,
+   "avg": 1499,
+   "max": 1540
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1440
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1499
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1540
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 6.0,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mercedes-benz/amg-gle-53-4matic",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "AMG Gle 53 4MATic+",
+  "modelSlug": "amg-gle-53-4matic",
+  "fuel": "PHEV",
+  "count": 437,
+  "massaRijklaar": {
+   "min": 2305,
+   "avg": 2347,
+   "max": 2815
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 2305
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 2347
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 2815
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 9.4,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/xm-50e",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "XM 50E",
+  "modelSlug": "xm-50e",
+  "fuel": "PHEV",
+  "count": 434,
+  "massaRijklaar": {
+   "min": 2695,
+   "avg": 2695,
+   "max": 2695
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2695
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mg/s5-ev",
+  "merk": "MG",
+  "merkSlug": "mg",
+  "model": "S5 EV",
+  "modelSlug": "s5-ev",
+  "fuel": "EV",
+  "count": 433,
+  "massaRijklaar": {
+   "min": 1702,
+   "avg": 1787,
+   "max": 1800
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1702
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1787
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1800
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.0,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "skoda/epiq",
+  "merk": "Škoda",
+  "merkSlug": "skoda",
+  "model": "Epiq",
+  "modelSlug": "epiq",
+  "fuel": "EV",
+  "count": 427,
+  "massaRijklaar": {
+   "min": 1618,
+   "avg": 1618,
+   "max": 1618
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1618
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 13.9,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "seat/cupra-leon-sportstourer",
+  "merk": "Seat",
+  "merkSlug": "seat",
+  "model": "Cupra Leon Sportstourer",
+  "modelSlug": "cupra-leon-sportstourer",
+  "fuel": "PHEV",
+  "count": 425,
+  "massaRijklaar": {
+   "min": 1658,
+   "avg": 1717,
+   "max": 1717
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1717
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 1.6,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "omoda/5",
+  "merk": "Omoda",
+  "merkSlug": "omoda",
+  "model": "5",
+  "modelSlug": "5",
+  "fuel": "PHEV",
+  "count": 416,
+  "massaRijklaar": {
+   "min": 1621,
+   "avg": 1621,
+   "max": 1621
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1621
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 5.3,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/i5-m60",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "I5 M60",
+  "modelSlug": "i5-m60",
+  "fuel": "EV",
+  "count": 407,
+  "massaRijklaar": {
+   "min": 2370,
+   "avg": 2396,
+   "max": 2425
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2396
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 19.0,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/520e",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "520E",
+  "modelSlug": "520e",
+  "fuel": "PHEV",
+  "count": 404,
+  "massaRijklaar": {
+   "min": 1910,
+   "avg": 1943,
+   "max": 1975
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1943
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 14.8,
+   "lPer100km": 7.2,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "geely/e5",
+  "merk": "Geely",
+  "merkSlug": "geely",
+  "model": "E5",
+  "modelSlug": "e5",
+  "fuel": "EV",
+  "count": 401,
+  "massaRijklaar": {
+   "min": 1790,
+   "avg": 1847,
+   "max": 1890
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1790
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1847
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1890
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.9,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "porsche/taycan-turbo",
+  "merk": "Porsche",
+  "merkSlug": "porsche",
+  "model": "Taycan Turbo",
+  "modelSlug": "taycan-turbo",
+  "fuel": "EV",
+  "count": 389,
+  "massaRijklaar": {
+   "min": 2295,
+   "avg": 2382,
+   "max": 2405
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2295
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2382
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2405
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 27.6,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "audi/a5-270kw",
+  "merk": "Audi",
+  "merkSlug": "audi",
+  "model": "A5 270kw",
+  "modelSlug": "a5-270kw",
+  "fuel": "PHEV",
+  "count": 387,
+  "massaRijklaar": {
+   "min": 2185,
+   "avg": 2185,
+   "max": 2185
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2185
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "audi/a6-220kw",
+  "merk": "Audi",
+  "merkSlug": "audi",
+  "model": "A6 220kw",
+  "modelSlug": "a6-220kw",
+  "fuel": "PHEV",
+  "count": 382,
+  "massaRijklaar": {
+   "min": 2225,
+   "avg": 2225,
+   "max": 2225
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2225
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "porsche/taycan-gts",
+  "merk": "Porsche",
+  "merkSlug": "porsche",
+  "model": "Taycan Gts",
+  "modelSlug": "taycan-gts",
+  "fuel": "EV",
+  "count": 378,
+  "massaRijklaar": {
+   "min": 2360,
+   "avg": 2379,
+   "max": 2434
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2379
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 25.9,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "leapmotor/b05",
+  "merk": "Leapmotor",
+  "merkSlug": "leapmotor",
+  "model": "B05",
+  "modelSlug": "b05",
+  "fuel": "EV",
+  "count": 372,
+  "massaRijklaar": {
+   "min": 1775,
+   "avg": 1850,
+   "max": 1855
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1850
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.9,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "citroen/c4-x",
+  "merk": "Citroën",
+  "merkSlug": "citroen",
+  "model": "C4 X",
+  "modelSlug": "c4-x",
+  "fuel": "PHEV",
+  "count": 371,
+  "massaRijklaar": {
+   "min": 1300,
+   "avg": 1397,
+   "max": 1419
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1300
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1397
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1419
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 4.9,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "nissan/e-nv200",
+  "merk": "Nissan",
+  "merkSlug": "nissan",
+  "model": "E-NV200",
+  "modelSlug": "e-nv200",
+  "fuel": "EV",
+  "count": 369,
+  "massaRijklaar": {
+   "min": 1573,
+   "avg": 1698,
+   "max": 1880
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1573
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1698
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1880
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 16.5,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "kia/pv5",
+  "merk": "Kia",
+  "merkSlug": "kia",
+  "model": "PV5",
+  "modelSlug": "pv5",
+  "fuel": "EV",
+  "count": 366,
+  "massaRijklaar": {
+   "min": 2065,
+   "avg": 2145,
+   "max": 2270
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2065
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2145
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2270
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 19.2,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "vinfast/vf-8",
+  "merk": "Vinfast",
+  "merkSlug": "vinfast",
+  "model": "VF 8",
+  "modelSlug": "vf-8",
+  "fuel": "EV",
+  "count": 362,
+  "massaRijklaar": {
+   "min": 2530,
+   "avg": 2577,
+   "max": 2595
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2577
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 21.9,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "audi/rs",
+  "merk": "Audi",
+  "merkSlug": "audi",
+  "model": "RS",
+  "modelSlug": "rs",
+  "fuel": "EV",
+  "count": 361,
+  "massaRijklaar": {
+   "min": 2395,
+   "avg": 2418,
+   "max": 2420
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2418
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 21.0,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "jaecoo/7",
+  "merk": "Jaecoo",
+  "merkSlug": "jaecoo",
+  "model": "7",
+  "modelSlug": "7",
+  "fuel": "PHEV",
+  "count": 360,
+  "massaRijklaar": {
+   "min": 1870,
+   "avg": 1870,
+   "max": 1870
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1870
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 6.0,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "toyota/prius-phv",
+  "merk": "Toyota",
+  "merkSlug": "toyota",
+  "model": "Prius Phv",
+  "modelSlug": "prius-phv",
+  "fuel": "PHEV",
+  "count": 356,
+  "massaRijklaar": {
+   "min": 1605,
+   "avg": 1605,
+   "max": 1615
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1605
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 7.2,
+   "lPer100km": 4.5,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "fiat/ulysse-tripod",
+  "merk": "Fiat",
+  "merkSlug": "fiat",
+  "model": "Ulysse Tripod",
+  "modelSlug": "ulysse-tripod",
+  "fuel": "EV",
+  "count": 353,
+  "massaRijklaar": {
+   "min": 2163,
+   "avg": 2163,
+   "max": 2193
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2163
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 26.2,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "byd/dolphin-g",
+  "merk": "BYD",
+  "merkSlug": "byd",
+  "model": "Dolphin G",
+  "modelSlug": "dolphin-g",
+  "fuel": "PHEV",
+  "count": 346,
+  "massaRijklaar": {
+   "min": 1515,
+   "avg": 1624,
+   "max": 1630
+  },
+  "variants": [
+   {
+    "label": "Basis",
+    "massaRijklaar": 1515
+   },
+   {
+    "label": "Comfort",
+    "massaRijklaar": 1624
+   },
+   {
+    "label": "Top",
+    "massaRijklaar": 1630
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "honda/zr-v",
+  "merk": "Honda",
+  "merkSlug": "honda",
+  "model": "Zr-v",
+  "modelSlug": "zr-v",
+  "fuel": "PHEV",
+  "count": 341,
+  "massaRijklaar": {
+   "min": 1660,
+   "avg": 1697,
+   "max": 1710
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1697
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 4.8,
+   "deeltjesMgKm": 0.0
+  }
+ },
+ {
+  "slug": "jaecoo/8-phev",
+  "merk": "Jaecoo",
+  "merkSlug": "jaecoo",
+  "model": "8 PHEV",
+  "modelSlug": "8-phev",
+  "fuel": "PHEV",
+  "count": 341,
+  "massaRijklaar": {
+   "min": 2304,
+   "avg": 2323,
+   "max": 2335
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 2323
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "volvo/ex30-cross-country",
+  "merk": "Volvo",
+  "merkSlug": "volvo",
+  "model": "EX30 Cross Country",
+  "modelSlug": "ex30-cross-country",
+  "fuel": "EV",
+  "count": 339,
+  "massaRijklaar": {
+   "min": 1850,
+   "avg": 1897,
+   "max": 1960
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1850
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1897
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1960
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.1,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "bmw/i3",
+  "merk": "BMW",
+  "merkSlug": "bmw",
+  "model": "I3",
+  "modelSlug": "i3",
+  "fuel": "EV",
+  "count": 335,
+  "massaRijklaar": {
+   "min": 1340,
+   "avg": 2259,
+   "max": 2280
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1340
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2259
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2280
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 13.9,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "audi/sq6",
+  "merk": "Audi",
+  "merkSlug": "audi",
+  "model": "SQ6",
+  "modelSlug": "sq6",
+  "fuel": "EV",
+  "count": 335,
+  "massaRijklaar": {
+   "min": 2425,
+   "avg": 2425,
+   "max": 2545
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2425
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 2425
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 2545
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 18.1,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "toyota/prius-phev",
+  "merk": "Toyota",
+  "merkSlug": "toyota",
+  "model": "Prius PHEV",
+  "modelSlug": "prius-phev",
+  "fuel": "PHEV",
+  "count": 334,
+  "massaRijklaar": {
+   "min": 1620,
+   "avg": 1629,
+   "max": 1630
+  },
+  "variants": [
+   {
+    "label": "Standaard",
+    "massaRijklaar": 1629
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "honda/e",
+  "merk": "Honda",
+  "merkSlug": "honda",
+  "model": "E",
+  "modelSlug": "e",
+  "fuel": "EV",
+  "count": 331,
+  "massaRijklaar": {
+   "min": 1588,
+   "avg": 1595,
+   "max": 1676
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 1588
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 1595
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 1676
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 17.7,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ },
+ {
+  "slug": "mercedes-benz/esprinter",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "Esprinter",
+  "modelSlug": "esprinter",
+  "fuel": "EV",
+  "count": 328,
+  "massaRijklaar": {
+   "min": 2783,
+   "avg": 3274,
+   "max": 3644
+  },
+  "variants": [
+   {
+    "label": "RWD",
+    "massaRijklaar": 2783
+   },
+   {
+    "label": "Long Range",
+    "massaRijklaar": 3274
+   },
+   {
+    "label": "Performance",
+    "massaRijklaar": 3644
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 32.5,
+   "lPer100km": null,
+   "deeltjesMgKm": null
+  }
+ }
+]

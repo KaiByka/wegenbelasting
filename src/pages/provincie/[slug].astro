@@ -1,0 +1,180 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Calculator from '../../components/Calculator.astro';
+import tariffs from '../../data/mrb-tariffs.json';
+import models from '../../data/ev-models.json';
+import { calcYear, formatEUR, bracketKg, rijksdeel2026, opcentenGrondslag } from '../../lib/mrb-calculator';
+import { breadcrumbJsonLd, faqJsonLd } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return tariffs.provincies.map((p) => ({
+    params: { slug: p.slug },
+    props: { province: p },
+  }));
+}
+
+const { province: p } = Astro.props;
+
+// kompletna tablica po težinskim klasama 1000–2600 kg (za EV 2027, s 30% korting)
+const classes = [];
+for (let m = 1000; m <= 2600; m += 100) {
+  const r = calcYear({ massaRijklaar: m, fuel: 'EV', provinceSlug: p.slug, year: 2027 });
+  const rB = calcYear({ massaRijklaar: m, fuel: 'BENZINE', provinceSlug: p.slug, year: 2027 });
+  classes.push({ massa: m, bracket: r.bracketKg, evKwartaal: r.kwartaal, evJaar: r.jaar, benzineJaar: rB.jaar });
+}
+
+// top 15 EV modela u toj provinciji (2027, per jaar)
+const topModels = models
+  .filter((m) => m.fuel === 'EV')
+  .slice(0, 40)
+  .map((m) => ({
+    m,
+    r: calcYear({ massaRijklaar: m.massaRijklaar.avg, fuel: 'EV', provinceSlug: p.slug, year: 2027 }),
+  }))
+  .sort((a, b) => a.r.jaar - b.r.jaar)
+  .slice(0, 15);
+
+const statusTekst = p.status === 'indicatief'
+  ? `Het 2027-tarief voor ${p.naam} is indicatief (nog niet definitief vastgesteld).`
+  : `Het 2027-tarief voor ${p.naam} is bevestigd.`;
+
+const faqItems = [
+  {
+    q: `Hoeveel opcenten MRB betaalt ${p.naam} in 2026 en 2027?`,
+    a: `In ${p.naam} zijn de opcenten ${p.opcenten2026} in 2026 en ${p.opcenten2027} in 2027. ${statusTekst}`,
+  },
+  {
+    q: `Hoeveel MRB betaal ik in ${p.naam} voor een elektrische auto van 1.800 kg in 2027?`,
+    a: `Voor een EV van 1.800 kg (massa rijklaar) betaal je in ${p.naam} in 2027 ${formatEUR(calcYear({ massaRijklaar: 1800, fuel: 'EV', provinceSlug: p.slug, year: 2027 }).kwartaal)} per kwartaal = ${formatEUR(calcYear({ massaRijklaar: 1800, fuel: 'EV', provinceSlug: p.slug, year: 2027 }).jaar)} per jaar, inclusief 30% EV-korting.`,
+  },
+  {
+    q: `Waarom verschilt de MRB per provincie?`,
+    a: 'De MRB bestaat uit een rijksdeel (landelijk gelijk) plus provinciale opcenten (Art. 222 Provinciewet) over een aparte grassroots. Elke provincie stelt het opcententarief zelf vast.',
+  },
+];
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', url: 'https://ev-wegenbelasting.nl/' },
+    { name: 'Provincies', url: 'https://ev-wegenbelasting.nl/#provincies' },
+    { name: p.naam, url: `https://ev-wegenbelasting.nl/provincie/${p.slug}/` },
+  ]),
+  faqJsonLd(faqItems),
+];
+---
+
+<BaseLayout
+  title={`MRB in ${p.naam} 2026–2027 — tarieven per gewichtsklasse`}
+  description={`MRB-tarieven in ${p.naam}: opcenten ${p.opcenten2026} (2026) en ${p.opcenten2027} (2027)${p.status === 'indicatief' ? ', indicatief' : ''}. Tabel 1.000–2.600 kg + top EV-modellen.`}
+  canonical={`https://ev-wegenbelasting.nl/provincie/${p.slug}/`}
+  rawTitle={true}
+  jsonLd={jsonLd}
+>
+  <section class="mx-auto max-w-6xl px-4 pt-8">
+    <nav class="text-sm text-slate-500" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-nl-orange">Home</a> <span aria-hidden="true">/</span>{' '}
+      <span class="text-slate-800 font-semibold">{p.naam}</span>
+    </nav>
+
+    <h1 class="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight">
+      Wegenbelasting (MRB) in {p.naam} — 2026 &amp; 2027
+    </h1>
+
+    <!-- GEO činjenični sažetak -->
+    <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm leading-relaxed" data-geo-summary>
+      <p>
+        <strong>Feiten:</strong> in {p.naam} zijn de MRB-opcenten <strong>{p.opcenten2026} (2026)</strong> en{' '}
+        <strong>{p.opcenten2027} (2027)</strong>
+        {p.status === 'indicatief' ? <span class="font-semibold text-amber-700">(indicatief)</span> : <span class="font-semibold text-emerald-700">(bevestigd)</span>}.
+        Een EV van <strong>1.800 kg</strong> massa rijklaar betaalt in 2027 hier{' '}
+        <strong>{formatEUR(calcYear({ massaRijklaar: 1800, fuel: 'EV', provinceSlug: p.slug, year: 2027 }).kwartaal)}/kwartaal
+        ({formatEUR(calcYear({ massaRijklaar: 1800, fuel: 'EV', provinceSlug: p.slug, year: 2027 }).jaar)}/jaar)</strong>,
+        inclusief 30% EV-korting.
+      </p>
+      <p class="mt-1">
+        Het tarief per gewichtsklasse (100 kg, op massa rijklaar) staat in de tabel hieronder: 1.000–2.600 kg,
+        2026–2030. In 2030 is de EV-korting 0%.
+      </p>
+    </div>
+
+    <div class="mt-4 grid gap-4 sm:grid-cols-3">
+      <div class="rounded-xl border border-slate-200 bg-white p-4">
+        <p class="text-xs uppercase font-bold text-slate-500">Opcenten 2026</p>
+        <p class="text-3xl font-extrabold mt-1">{p.opcenten2026}</p>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-white p-4">
+        <p class="text-xs uppercase font-bold text-slate-500">Opcenten 2027</p>
+        <p class="text-3xl font-extrabold mt-1">{p.opcenten2027}</p>
+        {p.status === 'indicatief' && <span class="pill bg-amber-100 text-amber-800 mt-1">indicatief</span>}
+        {p.status === 'confirmed' && <span class="pill bg-emerald-100 text-emerald-800 mt-1">bevestigd</span>}
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-white p-4">
+        <p class="text-xs uppercase font-bold text-slate-500">EV 1.800 kg — 2027</p>
+        <p class="text-3xl font-extrabold mt-1">
+          {formatEUR(calcYear({ massaRijklaar: 1800, fuel: 'EV', provinceSlug: p.slug, year: 2027 }).kwartaal)}
+          <span class="text-sm font-semibold text-slate-500">/kwartaal</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-6">
+      <Calculator />
+    </div>
+
+    <!-- Tablica po težinskim klasama -->
+    <h2 class="mt-12 text-2xl font-extrabold tracking-tight">Tarieven per gewichtsklasse (1.000–2.600 kg), {p.naam} 2027</h2>
+    <p class="mt-1 text-sm text-slate-600">EV-tarief is inclusief 30% korting (factor 0,70) over rijksdeel + provinciaal deel.</p>
+    <div class="mt-4 overflow-x-auto">
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr class="text-left text-xs uppercase text-slate-500 border-b-2 border-slate-200">
+            <th class="py-2 pr-4">Massa rijklaar</th>
+            <th class="py-2 pr-4">Klasse</th>
+            <th class="py-2 pr-4">Rijksdeel 2026</th>
+            <th class="py-2 pr-4">Opcenten-grondslag</th>
+            <th class="py-2 pr-4">EV 2027 /kwartaal</th>
+            <th class="py-2 pr-4">EV 2027 /jaar</th>
+            <th class="py-2">Benzine 2027 /jaar</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            classes.map((c) => (
+              <tr class="border-b border-slate-100">
+                <td class="py-2 pr-4 font-semibold">{c.massa} kg</td>
+                <td class="py-2 pr-4">{c.bracket} kg</td>
+                <td class="py-2 pr-4">{formatEUR(rijksdeel2026(c.bracket))}</td>
+                <td class="py-2 pr-4">{formatEUR(opcentenGrondslag(c.bracket))}</td>
+                <td class="py-2 pr-4 font-semibold">{formatEUR(c.evKwartaal)}</td>
+                <td class="py-2 pr-4">{formatEUR(c.evJaar)}</td>
+                <td class="py-2">{formatEUR(c.benzineJaar)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Top 15 EV modellen -->
+    <h2 class="mt-12 text-2xl font-extrabold tracking-tight">Top 15 EV-modellen in {p.naam} (2027, per jaar)</h2>
+    <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        topModels.map(({ m, r }) => (
+          <a href={`/auto/${m.slug}/`} class="rounded-xl border border-slate-200 bg-white p-4 hover:border-nl-orange">
+            <div class="flex items-center justify-between">
+              <span class="font-bold">{m.merk} {m.model}</span>
+              <span class="pill bg-emerald-100 text-emerald-800">EV</span>
+            </div>
+            <p class="mt-1 text-sm text-slate-500">{m.massaRijklaar.avg} kg</p>
+            <p class="text-lg font-extrabold">{formatEUR(r.jaar)}<span class="text-sm font-semibold text-slate-500">/jaar</span></p>
+          </a>
+        ))
+      }
+    </div>
+
+    <p class="mt-8 text-sm text-slate-500">
+      Zie ook: <a href="/tarieven-2027/" class="text-nl-orange font-semibold">alle tarieven 2027</a> ·{' '}
+      <a href="/methodiek/" class="text-nl-orange font-semibold">methodiek</a>
+    </p>
+  </section>
+</BaseLayout>

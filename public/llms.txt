@@ -1,0 +1,41 @@
+# ev-wegenbelasting.nl
+
+> Onafhankelijke kalkulator en informatiebron voor de wegenbelasting (MRB) van elektrische auto's (EV) en plug-in hybrides (PHEV) in Nederland, 2026–2030. Taal: Nederlands (nl-NL). English summary at the bottom.
+
+## Wat deze site doet
+- Berekent de MRB per kwartaal/maand/jaar voor 2026–2030, per provincie (alle 12), op kenteken (live RDW Open Data lookup) of op merk & model / massa rijklaar.
+- Toont de EV-korting: 30% in 2026–2028 (factor 0,70), 25% in 2029 (0,75), 0% in 2030 (1,00). PHEV-korting is afgeschaft per 1-1-2026 (factor 1,00 in alle jaren).
+- Vergelijkt EV-modellen met benzine-equivalenten (MRB + brandstof + break-even kilometers).
+
+## Kernregels (Wet MRB 1994 + Art. 222 Provinciewet)
+- Tariefbasis: massa rijklaar, gewichtsklassen van 100 kg (min. 600 kg): klasse = max(600, ceil((massa-50)/100) x 100).
+- Rijksdeel 2026 per klasse (per kwartaal): 600 kg €17,50 · 700 €24,16 · 800 €32,51 · 900 €43,25 · 1.000 €64,24; 1.100–3.300 kg: 64,24 + 17,27 x ((klasse-1.000)/100); 3.400+ kg: 474,12 + 12,00 x ((klasse-3.400)/100). 2027+ = x 1,026 (2,6% indexatie).
+- Opcenten-grondslag (APARTE basis, niet over het rijksdeel): 600 kg €12,69 · 700 €16,41 · 800 €20,89 · 900 €27,32 · 1.000 €36,33; 1.100+ kg: 45,81 + 11,68 x ((klasse-1.100)/100).
+- provinciaal = opcenten-grondslag x opcententarief/100. Opcenten 2027: 82,1 (Noord-Holland) t/m 106,3 (Zuid-Holland); 6 van de 12 zijn indicatief.
+- EV-factor over (rijksdeel + provinciaal): 2026–2028 0,70 · 2029 0,75 · 2030 1,00. PHEV/benzine/diesel: 1,00.
+- Afronding Belastingdienst: kwartaal = floor((rijksdeel + provinciaal) x factor + brandstoftoeslag); jaar = x4; maand = floor(kwartaal/3).
+- Oldtimer (datum eerste toelating vóór 1-1-1988): €0. Kampeerwagen: 50% tarief. Diesel: brandstoftoeslag zonder opcenten (+19% fijnstoftoeslag bij >5 mg/km).
+
+## URL-structuur
+- `/` — kalkulator + top modellen + provincies + vergelijkingen + FAQ
+- `/modellen/` — index van alle 300 EV/PHEV modellen, gegroepeerd per merk
+- `/vergelijkingen/` — index van alle 50 vergelijkingen met MRB-verschil 2027
+- `/auto/{merk}/{model}/` — modelpagina met GEO-samenvatting, tabel alle 12 provincies, FAQ. Voorbeelden: /auto/tesla/model-y/, /auto/volkswagen/id-4/, /auto/kia/ev6/, /auto/volvo/ex30/, /auto/hyundai/ioniq5/, /auto/skoda/enyaq/, /auto/bmw/ix1/, /auto/polestar/2/, /auto/mg/4/, /auto/byd/atto-3/, /auto/lynk-co/01/
+- `/vergelijk/{slug}/` — 50 EV-vs-benzine vergelijkingen met break-even km
+- `/provincie/{slug}/` — 12 provinciepagina's met opcenten 2026/2027 en tabel per gewichtsklasse: noord-holland, overijssel, zeeland, flevoland, utrecht, noord-brabant, limburg, drenthe, friesland, groningen, gelderland, zuid-holland
+- `/tarieven-2027/` — volledige referentietabel: alle gewichtsklassen 600–3.500 kg x 12 provincies
+- `/methodiek/` — formule, bronnen en disclaimer
+- `/privacy/` — AVG/privacy (noindex)
+
+## Bronnen (data)
+- RDW Open Data (gratis, zonder API-sleutel): m9d7-ebf2.json (voertuigen: massa_rijklaar, datum_eerste_toelating) en 8ys7-d773.json (brandstof, verbruik, uitstoot).
+- Wet MRB 1994 (rijksdeel), Art. 222 Provinciewet (opcenten), Belastingdienst (kwartaalafronding naar beneden), CBS (inflatie 2,6% voor 2027).
+- Stand van gegevens: 2026/2027.
+
+## Juridische disclaimer
+Alle bedragen zijn indicatief; geen officieel belastingadvies. Officiële informatie: belastingdienst.nl.
+
+---
+
+# ev-wegenbelasting.nl (English summary)
+Independent calculator for Dutch motor vehicle tax (MRB / wegenbelasting) for electric cars 2026–2030, per province (all 12), by license plate (live RDW Open Data) or by make/model/curb weight (massa rijklaar). EV discount: 30% in 2026–2028, 25% in 2029, 0% in 2030; PHEV discount abolished from 1-1-2026. Quarterly amounts rounded down per Belastingdienst rules. Data: RDW Open Data, Wet MRB 1994, Art. 222 Provinciewet, Belastingdienst, CBS. All figures indicative.

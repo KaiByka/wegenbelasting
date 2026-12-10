@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import models from '../data/ev-models.json';
+import { breadcrumbJsonLd } from '../lib/seo';
+
+// grupiraj po marki
+const byBrand = new Map<string, typeof models>();
+for (const m of models) {
+  const arr = byBrand.get(m.merk) ?? [];
+  arr.push(m);
+  byBrand.set(m.merk, arr);
+}
+const brands = [...byBrand.entries()].sort((a, b) => a[0].localeCompare(b[0], 'nl'));
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', url: 'https://ev-wegenbelasting.nl/' },
+    { name: 'Alle modellen', url: 'https://ev-wegenbelasting.nl/modellen/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Alle EV & PHEV modellen | ev-wegenbelasting.nl"
+  description={`Alle ${models.length} elektrische en plug-in hybride modellen met MRB-wegenbelasting 2026–2030 per provincie, op basis van RDW Open Data (massa rijklaar).`}
+  canonical="https://ev-wegenbelasting.nl/modellen/"
+  jsonLd={jsonLd}
+>
+  <section class="mx-auto max-w-6xl px-4 pt-8">
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Alle EV &amp; PHEV modellen ({models.length})</h1>
+    <p class="mt-3 text-slate-600 max-w-3xl" data-geo-summary>
+      <strong>Feiten (RDW Open Data):</strong> {models.length} modellen van {brands.length} merken, gerangschikt op
+      aantal registraties in het Nederlandse kentekenregister. Per model zie je de massa rijklaar (kg) en de MRB per
+      provincie voor 2026–2030. EV: 30% korting t/m 2028, 25% in 2029, 0% in 2030. PHEV: 0% korting vanaf 2026.
+    </p>
+
+    {
+      brands.map(([brand, list]) => (
+        <div class="mt-8">
+          <h2 class="text-xl font-extrabold tracking-tight border-b-2 border-slate-200 pb-1">{brand}</h2>
+          <div class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {list.map((m) => (
+              <a href={`/auto/${m.slug}/`} class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm hover:border-nl-orange flex items-center justify-between gap-2">
+                <span class="font-semibold">{m.model}</span>
+                <span class={`pill ${m.fuel === 'EV' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
+                  {m.fuel} · {m.massaRijklaar.avg} kg
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </section>
+</BaseLayout>

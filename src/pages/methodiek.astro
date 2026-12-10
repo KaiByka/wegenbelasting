@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbJsonLd } from '../lib/seo';
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', url: 'https://ev-wegenbelasting.nl/' },
+    { name: 'Methodiek', url: 'https://ev-wegenbelasting.nl/methodiek/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Methodiek MRB-berekening"
+  description="Transparante uitleg van onze MRB-berekening: Wet MRB 1994, Art. 222 Provinciewet, RDW Open Data, massa rijklaar, EV-korting 2026–2030 en de afronding per kwartaal. Inclusief disclaimer."
+  canonical="https://ev-wegenbelasting.nl/methodiek/"
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-3xl px-4 pt-8 prose-headings:font-extrabold">
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Methodiek &amp; disclaimer</h1>
+
+    <h2 class="mt-8 text-2xl font-extrabold">1. Wettelijk kader</h2>
+    <ul class="mt-2 list-disc pl-5 space-y-1 text-slate-700">
+      <li><strong>Wet MRB 1994</strong> — het landelijke rijksdeel, per gewichtsklasse van 100 kg op basis van de <em>massa rijklaar</em> (vanaf 1 juli 2026).</li>
+      <li><strong>Art. 222 Provinciewet</strong> — de provinciale opcenten. Belangrijk: de opcenten worden berekend over een <em>aparte grassroots</em> (de opcenten-grondslag), <em>niet</em> over het rijksdeel.</li>
+      <li><strong>EV-korting</strong> — elektrische auto's betalen in 2026 t/m 2028 30% minder (factor 0,70) over rijksdeel + provinciaal deel; in 2029 25% (0,75); in 2030 0% (1,00).</li>
+      <li><strong>PHEV</strong> — de korting voor plug-in hybrides is per 1 januari 2026 afgeschaft: factor 1,00 in alle jaren.</li>
+      <li><strong>Diesel</strong> — bovenop het normale tarief geldt een brandstoftoeslag (fijnstoftoeslag), zonder opcenten; +19% bij deeltjesuitstoot &gt; 5 mg/km of bij toelating vóór 1 september 2009 zonder geregistreerde deeltjeswaarde.</li>
+      <li><strong>Oldtimer</strong> — datum eerste toelating vóór 1 januari 1988: vrijgesteld (€0). <strong>Kampeerwagen</strong>: 50% tarief.</li>
+    </ul>
+
+    <h2 class="mt-8 text-2xl font-extrabold">2. De formule</h2>
+    <div class="mt-3 rounded-xl bg-slate-900 text-slate-100 p-4 text-sm overflow-x-auto">
+      <code class="whitespace-pre block">
+{'gewichtsklasse = max(600, ceil((massaRijklaar − 50) / 100) × 100)\n\nrijksdeel 2026: 600 kg → €17,50 · 700 → €24,16 · 800 → €32,51 · 900 → €43,25 · 1.000 → €64,24\n                 1.100–3.300 kg → 64,24 + 17,27 × ((klasse − 1.000)/100)\n                 3.400+ kg     → 474,12 + 12,00 × ((klasse − 3.400)/100)\n\nopcenten-grondslag: 600 kg → €12,69 · 700 → €16,41 · 800 → €20,89 · 900 → €27,32 · 1.000 → €36,33\n                 1.100+ kg     → 45,81 + 11,68 × ((klasse − 1.100)/100)\n\nrijksdeel 2027+ = rijksdeel 2026 × 1,026  (2,6% indexatie)\nprovinciaal      = opcenten-grondslag × (opcenten provincie / 100)\nEV-factor        = 0,70 (2026–2028) · 0,75 (2029) · 1,00 (2030)\n\nkwartaal = floor((rijksdeel + provinciaal) × EV-factor + brandstoftoeslag)\njaar     = kwartaal × 4        maand = floor(kwartaal / 3)'}
+      </code>
+    </div>
+    <p class="mt-3 text-slate-700 text-sm">
+      Verificatie: een benzineauto van <strong>1.200 kg</strong> in <strong>Utrecht</strong> (opcenten 86,4) betaalt in
+      2026 exact <strong>€148 per kwartaal</strong> (64,24 + 17,27×2 = 98,78 rijksdeel; 45,81 + 11,68 = 57,49
+      grassroots × 0,864 = 49,67 provinciaal; totaal 148,45 → afgerond €148).
+    </p>
+
+    <h2 class="mt-8 text-2xl font-extrabold">3. Databronnen</h2>
+    <ul class="mt-2 list-disc pl-5 space-y-1 text-slate-700">
+      <li><strong>RDW Open Data</strong> (gratis, zonder API-sleutel): <code>m9d7-ebf2.json</code> (gekentekende voertuigen: massa rijklaar, datum eerste toelating, inrichting) en <code>8ys7-d773.json</code> (brandstof, verbruik, deeltjesuitstoot).</li>
+      <li><strong>Belastingdienst / Wet MRB 1994</strong> — rijksdeel tarieven en afronding per kwartaal.</li>
+      <li><strong>Provinciale besluiten</strong> — opcententarieven 2026 en 2027 (Art. 222 Provinciewet).</li>
+      <li><strong>CBS</strong> — inflatie-indexatie (2,6% voor 2027; wij modelleren 2028–2030 optioneel met 2% per jaar).</li>
+    </ul>
+
+    <h2 class="mt-8 text-2xl font-extrabold">4. Live kenteken-check</h2>
+    <p class="mt-2 text-slate-700">
+      Bij „Op kenteken” vragen we direct in je browser de RDW Open Data API op (parallel aan beide bronnen).
+      We normaliseren het kenteken (bijv. <code>G-123-AB</code> → <code>G123AB</code>), halen massa rijklaar op
+      (met fallback <code>massa ledig voertuig + 100 kg</code>), bepalen het brandstof type (EV / PHEV / benzine /
+      diesel) en detecteren oldtimers (vóór 1988 → €0) en kampeerwagens (50% tarief). Er worden geen gegevens
+      opgeslagen of verstuurd naar onze server — de check draait volledig in je browser.
+    </p>
+
+    <h2 class="mt-8 text-2xl font-extrabold">5. Disclaimer</h2>
+    <div class="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+      <p>
+        ev-wegenbelasting.nl is een onafhankelijke, informatieve website en geen onderdeel van de Belastingdienst.
+        Alle berekeningen zijn <strong>indicatief</strong>: tarieven, opcenten (zeker de indicatieve 2027-waarden) en
+        wet- en regelgeving kunnen wijzigen. Aan de getoonde bedragen kunnen geen rechten worden ontleend. Raadpleeg
+        voor je aangifte altijd de officiële informatie van de Belastingdienst.
+      </p>
+    </div>
+  </article>
+</BaseLayout>
