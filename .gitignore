@@ -3,3 +3,4 @@ dist/
 scripts/.cache/
 *.log
 .DS_Store
+.astro/
