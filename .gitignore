@@ -4,3 +4,7 @@ scripts/.cache/
 *.log
 .DS_Store
 .astro/
+scripts/.backup/
+scripts/__pycache__/
+# privatni GSC zip exporti blijven lokaal (niet in de public repo)
+docs/

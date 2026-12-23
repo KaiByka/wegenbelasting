@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import models from '../../data/ev-models.json';
+import tariffs from '../../data/mrb-tariffs.json';
+import { calcRange, formatEUR } from '../../lib/mrb-calculator';
+import { breadcrumbJsonLd, faqJsonLd, escLen } from '../../lib/seo';
+
+export function getStaticPaths() {
+  const byBrand = new Map<string, typeof models>();
+  for (const m of models) {
+    const arr = byBrand.get(m.merkSlug) ?? [];
+    arr.push(m);
+    byBrand.set(m.merkSlug, arr);
+  }
+  return [...byBrand.entries()].map(([merkSlug, list]) => ({
+    params: { merk: merkSlug },
+    props: { merkSlug, merk: list[0].merk, list: [...list].sort((a, b) => -a.count + b.count) },
+  }));
+}
+
+const { merkSlug, merk, list } = Astro.props;
+
+// per model: 2027 per kwartaal in Noord-Holland (goedkoopst) en Zuid-Holland (duurst), 2030 ZH per jaar
+const rows = list.map((m) => {
+  const nh = calcRange({ massaRijklaar: m.massaRijklaar.avg, fuel: m.fuel, provinceSlug: 'noord-holland' });
+  const zh = calcRange({ massaRijklaar: m.massaRijklaar.avg, fuel: m.fuel, provinceSlug: 'zuid-holland' });
+  return {
+    m,
+    kw2027NH: nh.years.find((y) => y.year === 2027)!.kwartaal,
+    kw2027ZH: zh.years.find((y) => y.year === 2027)!.kwartaal,
+    jaar2030ZH: zh.years.find((y) => y.year === 2030)!.jaar,
+  };
+});
+
+const minKw = Math.min(...rows.map((r) => r.kw2027NH));
+const maxKw = Math.max(...rows.map((r) => r.kw2027ZH));
+const minKg = Math.min(...list.map((m) => m.massaRijklaar.min));
+const maxKg = Math.max(...list.map((m) => m.massaRijklaar.max));
+const fuelCounts = list.reduce<Record<string, number>>((a, m) => {
+  a[m.fuel] = (a[m.fuel] ?? 0) + 1;
+  return a;
+}, {});
+const fuelParts = (['EV', 'PHEV', 'HEV'] as const)
+  .filter((f) => fuelCounts[f])
+  .map((f) => `${fuelCounts[f]} ${f}`)
+  .join(', ');
+
+const faqItems = [
+  {
+    q: `Hoeveel wegenbelasting betaal ik in 2027 voor een ${merk}?`,
+    a: `Voor een ${merk} betaal je in 2027 per kwartaal tussen ${formatEUR(minKw)} (Noord-Holland) en ${formatEUR(maxKw)} (Zuid-Holland), afhankelijk van het model en de massa rijklaar. EV-modellen krijgen 30% korting t/m 2028.`,
+  },
+  {
+    q: `Welke ${merk}-modellen zijn elektrisch of hybride?`,
+    a: `${merk} heeft ${list.length} modellen in het RDW-register met elektrische aandrijving: ${fuelParts}. PHEV en HEV betalen vanaf 2026 het volle tarief (0% korting).`,
+  },
+  {
+    q: `Wat verandert er in 2030 voor ${merk}?`,
+    a: `In 2030 vervalt de EV-korting (0%). Dan betaalt een elektrische ${merk} evenveel MRB per kg als een benzineauto; het verschil zit dan in de energiekosten.`,
+  },
+];
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', url: 'https://ev-wegenbelasting.nl/' },
+    { name: 'Modellen', url: 'https://ev-wegenbelasting.nl/modellen/' },
+    { name: merk, url: `https://ev-wegenbelasting.nl/auto/${merkSlug}/` },
+  ]),
+  faqJsonLd(faqItems),
+];
+
+const fuelBadgeClass = (fuel: string) =>
+  fuel === 'EV' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800';
+---
+
+<BaseLayout
+  title={(() => {
+    const t1 = `Wegenbelasting ${merk} 2027 — alle EV & hybride modellen`;
+    if (escLen(t1) <= 65) return t1;
+    const t2 = `Wegenbelasting ${merk} 2027 — alle modellen`;
+    if (escLen(t2) <= 65) return t2;
+    return `Wegenbelasting ${merk} 2027`;
+  })()}
+  description={(() => {
+    const core = `Wegenbelasting ${merk} 2027: ${list.length} modellen (${fuelParts}) van ${minKg}–${maxKg} kg massa rijklaar, van ${formatEUR(minKw)}/kw (Noord-Holland) t/m ${formatEUR(maxKw)}/kw (Zuid-Holland).`;
+    const tail = ' Alle modellen per provincie.';
+    return escLen(core + tail) <= 160 ? core + tail : core;
+  })()}
+  canonical={`https://ev-wegenbelasting.nl/auto/${merkSlug}/`}
+  rawTitle={true}
+  jsonLd={jsonLd}
+>
+  <section class="mx-auto max-w-6xl px-4 pt-8">
+    <nav class="text-sm text-slate-500" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-nl-orange">Home</a> <span aria-hidden="true">/</span>{' '}
+      <a href="/modellen/" class="hover:text-nl-orange">Modellen</a> <span aria-hidden="true">/</span>{' '}
+      <span class="text-slate-800 font-semibold">{merk}</span>
+    </nav>
+
+    <h1 class="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight">
+      Wegenbelasting {merk} — alle modellen (2026–2030)
+    </h1>
+    <p class="mt-1 text-xs text-slate-500">Laatst bijgewerkt: {tariffs.dataStand}</p>
+
+    <!-- GEO-feitenoverzicht -->
+    <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm leading-relaxed" data-geo-summary>
+      <p>
+        <strong>Feiten (RDW Open Data, stand {tariffs.dataStand}):</strong> {merk} telt <strong>{list.length} modellen</strong>{' '}
+        met elektrische aandrijving ({fuelParts}), met een massa rijklaar van <strong>{minKg.toLocaleString('nl-NL')}–{maxKg.toLocaleString('nl-NL')} kg</strong>.
+        In 2027 betaal je daarvoor per kwartaal tussen <strong>{formatEUR(minKw)} (Noord-Holland)</strong> en{' '}
+        <strong>{formatEUR(maxKw)} (Zuid-Holland)</strong>.
+      </p>
+      <p class="mt-1">
+        EV-modellen van {merk} krijgen 30% korting t/m 2028 (25% in 2029, 0% in 2030); PHEV en HEV/mild-hybride betalen
+        vanaf 1-1-2026 het volle tarief (factor 1,00, 0% korting).
+      </p>
+    </div>
+
+    <!-- Tabel alle modellen van het merk -->
+    <h2 class="mt-10 text-2xl font-extrabold tracking-tight">Alle {list.length} {merk}-modellen — MRB 2027 per kwartaal</h2>
+    <div class="mt-4 overflow-x-auto">
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr class="text-left text-xs uppercase text-slate-500 border-b-2 border-slate-200">
+            <th class="py-2 pr-4">Model</th>
+            <th class="py-2 pr-4">Type</th>
+            <th class="py-2 pr-4">Massa (gem.)</th>
+            <th class="py-2 pr-4">2027 /kw (NH–ZH)</th>
+            <th class="py-2">2030 /jaar (ZH)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map(({ m, kw2027NH, kw2027ZH, jaar2030ZH }) => (
+              <tr class="border-b border-slate-100">
+                <td class="py-2 pr-4 font-semibold">
+                  <a href={`/auto/${m.slug}/`} class="text-nl-orange hover:text-nl-orange-dark">
+                    {m.merk} {m.model}
+                  </a>
+                </td>
+                <td class="py-2 pr-4">
+                  <span class={`pill ${fuelBadgeClass(m.fuel)}`}>{m.fuel}</span>
+                </td>
+                <td class="py-2 pr-4 whitespace-nowrap">{m.massaRijklaar.avg.toLocaleString('nl-NL')} kg</td>
+                <td class="py-2 pr-4 whitespace-nowrap">
+                  {formatEUR(kw2027NH)}–{formatEUR(kw2027ZH)}
+                </td>
+                <td class="py-2 whitespace-nowrap">{formatEUR(jaar2030ZH)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- FAQ -->
+    <h2 class="mt-10 text-xl font-extrabold tracking-tight">Veelgestelde vragen</h2>
+    <div class="mt-3 space-y-3 max-w-3xl">
+      {
+        faqItems.map((f) => (
+          <details class="rounded-xl border border-slate-200 bg-white p-4">
+            <summary class="font-bold cursor-pointer touch-target">{f.q}</summary>
+            <p class="mt-2 text-slate-600 text-sm leading-relaxed">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+
+    <p class="mt-8 text-sm text-slate-500">
+      Bronnen: RDW Open Data (m9d7-ebf2, 8ys7-d773), Wet MRB 1994, Art. 222 Provinciewet. Stand {tariffs.dataStand}.
+      Zie <a href="/modellen/" class="text-nl-orange font-semibold">alle modellen</a> ·{' '}
+      <a href="/plug-in-hybride/" class="text-nl-orange font-semibold">plug-in hybride &amp; hybride</a> ·{' '}
+      <a href="/methodiek/" class="text-nl-orange font-semibold">methodiek</a>.
+    </p>
+  </section>
+</BaseLayout>

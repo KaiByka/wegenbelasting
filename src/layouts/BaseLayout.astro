@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import tariffs from '../data/mrb-tariffs.json';
+import { escLen } from '../lib/seo';
 
 interface Props {
   title: string;
@@ -9,7 +10,8 @@ interface Props {
   noindex?: boolean;
   jsonLd?: Record<string, unknown>[];
   ogImage?: string;
-  rawTitle?: boolean; // title se koristi točno onako kako je zadano (bez brand sufiksa)
+  rawTitle?: boolean; // title wordt exact zo gebruikt (zonder brand-suffix)
+  redirectTo?: string; // redirect-stub: meta refresh naar dit pad
 }
 
 const {
@@ -20,24 +22,43 @@ const {
   jsonLd = [],
   ogImage = 'https://ev-wegenbelasting.nl/og-default.png',
   rawTitle = false,
+  redirectTo,
 } = Astro.props;
 
 const canonicalUrl = canonical ?? `https://ev-wegenbelasting.nl${Astro.url.pathname}`;
-// title: brand sufiks ako je prekratak; rawTitle znači "bez automatskog sufiksa" osim ako je < 50 znakova
+// title: brand-suffix als de (geëscapete) titel kort genoeg is; rawTitle = "zonder automatische suffix"
 const fullTitle =
   rawTitle || title.includes('ev-wegenbelasting.nl')
-    ? title.length <= 41 // sufiks stane unutar 65 znakova
+    ? escLen(title) <= 42 // brand-suffix van 23 tekens past dan binnen de 65
       ? `${title} | ev-wegenbelasting.nl`
       : title
     : `${title} | ev-wegenbelasting.nl`;
-// description: prilagodi duljinu u raspon 135–160 (cilj SEO), osim noindex stranica
+// description: normaliseer witruimte en houd de HTML-geëscapete lengte netjes binnen 135–160
+// (SEO), behalve noindex. Te lang? afknippen op een complete zin. Te kort? eenmalig een
+// kortere natuurlijke aanvulling die wél past (nooit dezelfde suffix dubbel erachter).
 function fitDesc(s: string): string {
   if (noindex) return s;
-  let d = s;
-  while (d.length < 135) d += ' Gratis en onafhankelijk.';
-  if (d.length > 160) {
-    d = d.slice(0, 160);
-    d = d.slice(0, d.lastIndexOf(' '));
+  let d = s.replace(/\s+/g, ' ').trim();
+  if (escLen(d) > 160) {
+    const cut = d.slice(0, 160);
+    const end = Math.max(cut.lastIndexOf('.'), cut.lastIndexOf('!'), cut.lastIndexOf('?'));
+    if (end >= 100 && escLen(d.slice(0, end + 1)) <= 160) {
+      d = d.slice(0, end + 1);
+    } else {
+      let sp = cut.lastIndexOf(' ');
+      while (sp > 0 && escLen(cut.slice(0, sp) + '.') > 160) sp = cut.lastIndexOf(' ', sp - 1);
+      if (sp > 0) d = cut.slice(0, sp) + '.';
+    }
+  }
+  const fillers = [' Gratis en onafhankelijk.', ' Bereken direct gratis online.', ' 100% gratis en actueel.'];
+  let guard = 0;
+  while (escLen(d) < 135 && guard++ < 4) {
+    const room = 160 - escLen(d);
+    const f =
+      fillers.find((x) => escLen(x) <= room && escLen(d + x) >= 135) ??
+      fillers.find((x) => escLen(x) <= room);
+    if (!f) break;
+    d += f;
   }
   return d;
 }
@@ -53,7 +74,8 @@ const indicatiefCount = tariffs.provincies.filter((p) => p.status === 'indicatie
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonicalUrl} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {noindex && <meta name="robots" content={redirectTo ? 'noindex, follow' : 'noindex, nofollow'} />}
+    {redirectTo && <meta http-equiv="refresh" content={`0;url=${redirectTo}`} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ev-wegenbelasting.nl" />
     <meta property="og:title" content={fullTitle} />
@@ -68,7 +90,7 @@ const indicatiefCount = tariffs.provincies.filter((p) => p.status === 'indicatie
     <link rel="alternate" hreflang="nl" href={canonicalUrl} />
     <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
 
-    <!-- Google Consent Mode v2: zadana stanja MORAJU biti 'denied' PRIJE bilo kakve Google/GTM skripte u <head> -->
+    <!-- Google Consent Mode v2: standaardwaarden MOETEN op 'denied' staan VÓÓR enige Google/GTM-script in <head> -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
@@ -80,7 +102,7 @@ const indicatiefCount = tariffs.provincies.filter((p) => p.status === 'indicatie
         wait_for_update: 500
       });
     </script>
-    <!-- Google Tag Manager (nakon consent default-a; tagovi se pale tek nakon 'granted') -->
+    <!-- Google Tag Manager (na de consent-standaard; tags gaan pas af na 'granted') -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KGSBK8CG"></script>
     <script is:inline>
       gtag('js', new Date());
@@ -109,12 +131,45 @@ const indicatiefCount = tariffs.provincies.filter((p) => p.status === 'indicatie
           ev-wegenbelasting<span class="text-nl-orange">.nl</span>
         </a>
         <nav class="hidden md:flex items-center gap-5 text-sm font-semibold text-slate-700">
-          <a href="/" class="hover:text-nl-orange">Kalkulator</a>
+          <a href="/" class="hover:text-nl-orange">Calculator</a>
           <a href="/modellen/" class="hover:text-nl-orange">Alle modellen</a>
+          <a href="/plug-in-hybride/" class="hover:text-nl-orange">Plug-in hybride</a>
           <a href="/vergelijkingen/" class="hover:text-nl-orange">Vergelijkingen</a>
           <a href="/tarieven-2027/" class="hover:text-nl-orange">Tarieven 2027</a>
           <a href="/methodiek/" class="hover:text-nl-orange">Methodiek</a>
         </nav>
+        <!-- Mobiele navigatie (< md): lichtgewicht <details>-menu met ≥44px touch targets -->
+        <details id="mobile-nav" class="md:hidden relative">
+          <summary
+            class="touch-target list-none [&::-webkit-details-marker]:hidden flex cursor-pointer select-none items-center gap-2 rounded-lg border-2 border-slate-300 bg-white px-4 text-sm font-bold text-slate-800"
+            aria-label="Menu openen of sluiten"
+          >
+            <span aria-hidden="true">☰</span> Menu
+          </summary>
+          <nav
+            aria-label="Mobiele navigatie"
+            class="absolute right-0 top-full z-40 mt-2 w-60 rounded-xl border border-slate-200 bg-white p-2 shadow-lg"
+          >
+            <a href="/" class="touch-target flex items-center rounded-lg px-4 font-semibold text-slate-800 hover:bg-slate-100">Calculator</a>
+            <a href="/modellen/" class="touch-target flex items-center rounded-lg px-4 font-semibold text-slate-800 hover:bg-slate-100">Alle modellen</a>
+            <a href="/plug-in-hybride/" class="touch-target flex items-center rounded-lg px-4 font-semibold text-slate-800 hover:bg-slate-100">Plug-in hybride</a>
+            <a href="/vergelijkingen/" class="touch-target flex items-center rounded-lg px-4 font-semibold text-slate-800 hover:bg-slate-100">Vergelijkingen</a>
+            <a href="/tarieven-2027/" class="touch-target flex items-center rounded-lg px-4 font-semibold text-slate-800 hover:bg-slate-100">Tarieven 2027</a>
+            <a href="/methodiek/" class="touch-target flex items-center rounded-lg px-4 font-semibold text-slate-800 hover:bg-slate-100">Methodiek</a>
+          </nav>
+        </details>
+        <script is:inline>
+          (function () {
+            var nav = document.getElementById('mobile-nav');
+            if (!nav) return;
+            nav.querySelectorAll('a').forEach(function (a) {
+              a.addEventListener('click', function () { nav.removeAttribute('open'); });
+            });
+            document.addEventListener('click', function (ev) {
+              if (nav.hasAttribute('open') && !nav.contains(ev.target)) nav.removeAttribute('open');
+            });
+          })();
+        </script>
       </div>
     </header>
 
@@ -126,13 +181,14 @@ const indicatiefCount = tariffs.provincies.filter((p) => p.status === 'indicatie
       <div class="mx-auto max-w-6xl px-4 py-10 grid gap-8 md:grid-cols-4 text-sm text-slate-600">
         <div>
           <p class="font-bold text-slate-900 mb-2">ev-wegenbelasting.nl</p>
-          <p>Onafhankelijke kalkulator voor de motorrijtuigenbelasting (MRB) van elektrische auto's in Nederland, 2026–2030.</p>
+          <p>Onafhankelijke calculator voor de motorrijtuigenbelasting (MRB) van elektrische auto's in Nederland, 2026–2030.</p>
         </div>
         <div>
-          <p class="font-bold text-slate-900 mb-2">Kalkulator</p>
+          <p class="font-bold text-slate-900 mb-2">Calculator</p>
           <ul class="space-y-1">
-            <li><a href="/" class="hover:text-nl-orange">MRB kalkulator</a></li>
-            <li><a href="/modellen/" class="hover:text-nl-orange">Alle EV/PHEV modellen</a></li>
+            <li><a href="/" class="hover:text-nl-orange">MRB calculator</a></li>
+            <li><a href="/modellen/" class="hover:text-nl-orange">Alle EV/PHEV/HEV modellen</a></li>
+            <li><a href="/plug-in-hybride/" class="hover:text-nl-orange">Plug-in hybride (PHEV) &amp; hybride (HEV)</a></li>
             <li><a href="/vergelijkingen/" class="hover:text-nl-orange">EV vs. benzine</a></li>
             <li><a href="/tarieven-2027/" class="hover:text-nl-orange">Tarieven 2027</a></li>
             <li><a href="/methodiek/" class="hover:text-nl-orange">Methodiek &amp; bronnen</a></li>
@@ -183,7 +239,7 @@ const indicatiefCount = tariffs.provincies.filter((p) => p.status === 'indicatie
         if (!done) banner.classList.remove('hidden');
         function setConsent(granted) {
           var v = granted ? 'granted' : 'denied';
-          // standardni Consent Mode v2 update — GTM/GA4/AdSense ovo čitaju
+          // standaard Consent Mode v2 update — GTM/GA4/AdSense lezen dit uit
           gtag('consent', 'update', {
             ad_storage: v,
             ad_user_data: v,

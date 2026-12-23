@@ -15,7 +15,7 @@ export function getStaticPaths() {
 
 const { province: p } = Astro.props;
 
-// kompletna tablica po težinskim klasama 1000–2600 kg (za EV 2027, s 30% korting)
+// complete tabel per gewichtsklasse 1.000–2.600 kg (EV 2027, incl. 30% korting)
 const classes = [];
 for (let m = 1000; m <= 2600; m += 100) {
   const r = calcYear({ massaRijklaar: m, fuel: 'EV', provinceSlug: p.slug, year: 2027 });
@@ -23,7 +23,7 @@ for (let m = 1000; m <= 2600; m += 100) {
   classes.push({ massa: m, bracket: r.bracketKg, evKwartaal: r.kwartaal, evJaar: r.jaar, benzineJaar: rB.jaar });
 }
 
-// top 15 EV modela u toj provinciji (2027, per jaar)
+// top 15 EV-modellen in deze provincie (2027, per jaar)
 const topModels = models
   .filter((m) => m.fuel === 'EV')
   .slice(0, 40)
@@ -49,7 +49,7 @@ const faqItems = [
   },
   {
     q: `Waarom verschilt de MRB per provincie?`,
-    a: 'De MRB bestaat uit een rijksdeel (landelijk gelijk) plus provinciale opcenten (Art. 222 Provinciewet) over een aparte grassroots. Elke provincie stelt het opcententarief zelf vast.',
+    a: 'De MRB bestaat uit een rijksdeel (landelijk gelijk) plus provinciale opcenten (Art. 222 Provinciewet) over een aparte grondslag. Elke provincie stelt het opcententarief zelf vast.',
   },
 ];
 
@@ -64,8 +64,8 @@ const jsonLd = [
 ---
 
 <BaseLayout
-  title={`MRB in ${p.naam} 2026–2027 — tarieven per gewichtsklasse`}
-  description={`MRB-tarieven in ${p.naam}: opcenten ${p.opcenten2026} (2026) en ${p.opcenten2027} (2027)${p.status === 'indicatief' ? ', indicatief' : ''}. Tabel 1.000–2.600 kg + top EV-modellen.`}
+  title={`Wegenbelasting ${p.naam} 2027 — MRB-tarieven & opcenten`}
+  description={`Wegenbelasting in ${p.naam}: opcenten ${p.opcenten2026} (2026) en ${p.opcenten2027} (2027)${p.status === 'indicatief' ? ' (indicatief)' : ''}. EV van 1.800 kg: ${formatEUR(calcYear({ massaRijklaar: 1800, fuel: 'EV', provinceSlug: p.slug, year: 2027 }).kwartaal)}/kwartaal in 2027. Tabel 1.000–2.600 kg + top modellen.`}
   canonical={`https://ev-wegenbelasting.nl/provincie/${p.slug}/`}
   rawTitle={true}
   jsonLd={jsonLd}
@@ -73,14 +73,16 @@ const jsonLd = [
   <section class="mx-auto max-w-6xl px-4 pt-8">
     <nav class="text-sm text-slate-500" aria-label="Breadcrumb">
       <a href="/" class="hover:text-nl-orange">Home</a> <span aria-hidden="true">/</span>{' '}
+      <a href="/#provincies" class="hover:text-nl-orange">Provincies</a> <span aria-hidden="true">/</span>{' '}
       <span class="text-slate-800 font-semibold">{p.naam}</span>
     </nav>
 
     <h1 class="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight">
       Wegenbelasting (MRB) in {p.naam} — 2026 &amp; 2027
     </h1>
+    <p class="mt-1 text-xs text-slate-500">Laatst bijgewerkt: {tariffs.dataStand}</p>
 
-    <!-- GEO činjenični sažetak -->
+    <!-- GEO-feitenoverzicht -->
     <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm leading-relaxed" data-geo-summary>
       <p>
         <strong>Feiten:</strong> in {p.naam} zijn de MRB-opcenten <strong>{p.opcenten2026} (2026)</strong> en{' '}
@@ -118,10 +120,10 @@ const jsonLd = [
     </div>
 
     <div class="mt-6">
-      <Calculator />
+      <Calculator preset={{ provinceSlug: p.slug }} />
     </div>
 
-    <!-- Tablica po težinskim klasama -->
+    <!-- Tabel per gewichtsklasse -->
     <h2 class="mt-12 text-2xl font-extrabold tracking-tight">Tarieven per gewichtsklasse (1.000–2.600 kg), {p.naam} 2027</h2>
     <p class="mt-1 text-sm text-slate-600">EV-tarief is inclusief 30% korting (factor 0,70) over rijksdeel + provinciaal deel.</p>
     <div class="mt-4 overflow-x-auto">
@@ -155,7 +157,7 @@ const jsonLd = [
       </table>
     </div>
 
-    <!-- Top 15 EV modellen -->
+    <!-- Top 15 EV-modellen -->
     <h2 class="mt-12 text-2xl font-extrabold tracking-tight">Top 15 EV-modellen in {p.naam} (2027, per jaar)</h2>
     <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {

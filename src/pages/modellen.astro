@@ -5,10 +5,12 @@ import { breadcrumbJsonLd } from '../lib/seo';
 
 // grupiraj po marki
 const byBrand = new Map<string, typeof models>();
+const brandSlug = new Map<string, string>();
 for (const m of models) {
   const arr = byBrand.get(m.merk) ?? [];
   arr.push(m);
   byBrand.set(m.merk, arr);
+  if (!brandSlug.has(m.merk)) brandSlug.set(m.merk, m.merkSlug);
 }
 const brands = [...byBrand.entries()].sort((a, b) => a[0].localeCompare(b[0], 'nl'));
 
@@ -21,8 +23,8 @@ const jsonLd = [
 ---
 
 <BaseLayout
-  title="Alle EV & PHEV modellen | ev-wegenbelasting.nl"
-  description={`Alle ${models.length} elektrische en plug-in hybride modellen met MRB-wegenbelasting 2026–2030 per provincie, op basis van RDW Open Data (massa rijklaar).`}
+  title="Alle EV, PHEV & HEV modellen | ev-wegenbelasting.nl"
+  description={`Alle ${models.length} elektrische (EV), plug-in hybride (PHEV) en hybride (HEV) modellen met MRB-wegenbelasting 2026–2030 per provincie, op basis van RDW Open Data.`}
   canonical="https://ev-wegenbelasting.nl/modellen/"
   jsonLd={jsonLd}
 >
@@ -31,13 +33,15 @@ const jsonLd = [
     <p class="mt-3 text-slate-600 max-w-3xl" data-geo-summary>
       <strong>Feiten (RDW Open Data):</strong> {models.length} modellen van {brands.length} merken, gerangschikt op
       aantal registraties in het Nederlandse kentekenregister. Per model zie je de massa rijklaar (kg) en de MRB per
-      provincie voor 2026–2030. EV: 30% korting t/m 2028, 25% in 2029, 0% in 2030. PHEV: 0% korting vanaf 2026.
+      provincie voor 2026–2030. EV: 30% korting t/m 2028, 25% in 2029, 0% in 2030. PHEV: 0% korting vanaf 2026. HEV/mild-hybride: 0% korting (normaal tarief).
     </p>
 
     {
       brands.map(([brand, list]) => (
         <div class="mt-8">
-          <h2 class="text-xl font-extrabold tracking-tight border-b-2 border-slate-200 pb-1">{brand}</h2>
+          <h2 class="text-xl font-extrabold tracking-tight border-b-2 border-slate-200 pb-1">
+            <a href={`/auto/${brandSlug.get(brand)}/`} class="hover:text-nl-orange">{brand} →</a>
+          </h2>
           <div class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {list.map((m) => (
               <a href={`/auto/${m.slug}/`} class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm hover:border-nl-orange flex items-center justify-between gap-2">

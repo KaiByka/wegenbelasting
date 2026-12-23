@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Wegenbelasting (MRB) kalkulator za električna vozila u Nizozemskoj — ev-wegenbelasting.nl",
+  "description": "Wegenbelasting (MRB) calculator voor elektrische auto's in Nederland — ev-wegenbelasting.nl",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

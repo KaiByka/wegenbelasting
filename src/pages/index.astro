@@ -17,7 +17,7 @@ const faqItems = [
     a: 'In 2027 betaal je voor een elektrische auto 30% minder MRB dan voor een benzineauto met hetzelfde gewicht (massa rijklaar). De korting geldt over het rijksdeel plus de provinciale opcenten. In 2029 daalt de korting naar 25% en in 2030 vervalt de korting volledig (0%).',
   },
   {
-    q: 'Goldt de 30% korting ook voor plug-in hybrides (PHEV)?',
+    q: 'Geldt de 30% korting ook voor plug-in hybrides (PHEV)?',
     a: 'Nee. De PHEV-korting is per 1 januari 2026 afgeschaft. Plug-in hybrides betalen sindsdien het volledige tarief (factor 1,00), net als benzine- en dieselauto’s.',
   },
   {
@@ -25,8 +25,8 @@ const faqItems = [
     a: 'Vanaf 1 juli 2026 is het tarief gebaseerd op de massa rijklaar van het voertuig, in gewichtsklassen van 100 kg (beginnend bij 600 kg). De massa rijklaar vind je in het kentekenregister van de RDW.',
   },
   {
-    q: 'Wat is het verschil tussen het rijksdeel en de provincial opcenten?',
-    a: 'De MRB bestaat uit een rijksdeel (Wet MRB 1994) plus provinciale opcenten (Art. 222 Provinciewet). De opcenten worden berekend over een aparte grassroots — niet over het rijksdeel. Daarom versch possam de tarieven per provincie fors. In 2027 lopen de opcenten van 82,1 (Noord-Holland) tot 106,3 (Zuid-Holland).',
+    q: 'Wat is het verschil tussen het rijksdeel en de provinciale opcenten?',
+    a: 'De MRB bestaat uit een rijksdeel (Wet MRB 1994) plus provinciale opcenten (Art. 222 Provinciewet). De opcenten worden berekend over een aparte grondslag — niet over het rijksdeel. Daarom verschillen de tarieven per provincie fors. In 2027 lopen de opcenten van 82,1 (Noord-Holland) tot 106,3 (Zuid-Holland).',
   },
   {
     q: 'Betaal ik MRB voor een oldtimer?',
@@ -49,13 +49,14 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    name: 'ev-wegenbelasting.nl — MRB-kalkulator elektrische auto',
+    name: 'ev-wegenbelasting.nl — MRB-calculator elektrische auto',
     url: 'https://ev-wegenbelasting.nl/',
     applicationCategory: 'FinanceApplication',
     operatingSystem: 'Web',
     inLanguage: 'nl-NL',
+    dateModified: tariffs.dataStand,
     description:
-      'Gratis kalkulator voor de wegenbelasting (MRB) van elektrische auto\'s in Nederland, 2026–2030, per provincie en per model.',
+      'Gratis calculator voor de wegenbelasting (MRB) van elektrische auto\'s in Nederland, 2026–2030, per provincie en per model.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
   },
   faqJsonLd(faqItems),
@@ -63,8 +64,9 @@ const jsonLd = [
 ---
 
 <BaseLayout
-  title="MRB berekenen voor je EV (2026–2030) | ev-wegenbelasting.nl"
-  description="Bereken hoeveel wegenbelasting (MRB) je in 2026–2030 betaalt voor je elektrische auto — per provincie, op kenteken of per model. Gratis."
+  title="Wegenbelasting elektrische auto berekenen (2026–2030)"
+  description="Bereken de wegenbelasting (MRB) van je elektrische auto in Nederland voor 2026–2030 — per provincie, op kenteken of per model, incl. 30% EV-korting t/m 2028."
+  rawTitle={true}
   jsonLd={jsonLd}
 >
   <section class="mx-auto max-w-6xl px-4 pt-8 md:pt-12">
@@ -77,7 +79,8 @@ const jsonLd = [
         Vul je kenteken in of kies je merk &amp; model. Je ziet direct het MRB-tarief per provincie,
         hoeveel je bespaart met de 30% EV-korting en wat de heffing in 2030 wordt als de korting vervalt.
       </p>
-      <!-- GEO činjenični sažetak -->
+      <p class="mt-3 text-xs text-slate-500">Laatst bijgewerkt: {tariffs.dataStand} · gratis en onafhankelijk</p>
+      <!-- GEO-feitenoverzicht -->
       <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm leading-relaxed" data-geo-summary>
         <p>
           <strong>Feiten (stand {tariffs.dataStand}):</strong> een elektrische auto van <strong>1.800 kg</strong> massa
@@ -92,14 +95,14 @@ const jsonLd = [
       </div>
     </div>
 
-    <!-- Kalkulator above the fold -->
+    <!-- Calculator above the fold -->
     <div class="mt-6">
       <Calculator />
     </div>
   </section>
 
-  <!-- 12 provincija 2027 -->
-  <section class="mx-auto max-w-6xl px-4 mt-16">
+  <!-- 12 provincies 2027 -->
+  <section id="provincies" class="mx-auto max-w-6xl px-4 mt-16 scroll-mt-24">
     <h2 class="text-2xl font-extrabold tracking-tight">MRB-tarieven per provincie — 2027</h2>
     <p class="mt-2 text-slate-600 text-sm">
       Voorbeeld: elektrische auto van <strong>1.800 kg</strong> (massa rijklaar). Bedragen per kwartaal, incl. 30% EV-korting.

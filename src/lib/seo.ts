@@ -1,4 +1,18 @@
-/** JSON-LD pomoćnici (schema.org) */
+/** JSON-LD helpers (schema.org) */
+import tariffs from '../data/mrb-tariffs.json';
+
+/**
+ * Lengte zoals de string in HTML terechtkomt (Astro escapt &, ", <, >, ' in attributen
+ * en tekst). De SEO-audit meet de geërenderde HTML, dus tel escapes mee.
+ */
+export function escLen(s: string): number {
+  return s
+    .replace(/&/g, '&#38;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/'/g, '&#39;').length;
+}
 
 export function websiteJsonLd() {
   return {
@@ -9,6 +23,7 @@ export function websiteJsonLd() {
     description:
       'Bereken de wegenbelasting (MRB) van je elektrische auto in Nederland voor 2026–2030, per provincie, op kenteken of per model.',
     inLanguage: 'nl-NL',
+    dateModified: tariffs.dataStand,
     publisher: {
       '@type': 'Organization',
       name: 'ev-wegenbelasting.nl',

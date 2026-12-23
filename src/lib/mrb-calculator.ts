@@ -1,9 +1,9 @@
 /**
- * Točna MRB (motorrijtuigenbelasting) matematika za Nizozemsku.
+ * Exacte MRB (motorrijtuigenbelasting) wiskunde voor Nederland.
  *
- * Pravna osnova:
- *  - Wet MRB 1994 (rijksdeel tarball, massa rijklaar)
- *  - Art. 222 Provinciewet (opcenten op aparte grassroots, NIET op het rijksdeel)
+ * Wettelijke basis:
+ *  - Wet MRB 1994 (rijksdeel tabel, massa rijklaar)
+ *  - Art. 222 Provinciewet (opcenten over een aparte grondslag, NIET over het rijksdeel)
  *  - Vanaf 1 juli 2026: tarief gebaseerd op `massa rijklaar` (Wet fiscale verzamelwet 2025)
  *  - EV-korting: 2026–2028 30% (factor 0,70), 2029 25% (0,75), 2030 0% (1,00)
  *  - PHEV-korting is per 1-1-2026 afgeschaft (factor 1,00 in alle jaren)
@@ -13,7 +13,7 @@
 
 import tariffs from '../data/mrb-tariffs.json';
 
-export type FuelType = 'EV' | 'PHEV' | 'BENZINE' | 'DIESEL';
+export type FuelType = 'EV' | 'PHEV' | 'HEV' | 'BENZINE' | 'DIESEL';
 export type InflatieMode = 'constant2027' | 'inflatie2';
 
 export interface Province {
@@ -37,7 +37,7 @@ export function opcentenForYear(p: Province, year: number): number {
   return year <= 2026 ? p.opcenten2026 : p.opcenten2027;
 }
 
-/** Težinski razred po 100 kg na granicama 51–50 kg (massa rijklaar). */
+/** Gewichtsklasse per 100 kg op de grens 51–50 kg (massa rijklaar). */
 export function bracketKg(massaRijklaar: number): number {
   if (!Number.isFinite(massaRijklaar) || massaRijklaar <= 0) {
     throw new Error('Ongeldige massa rijklaar');
@@ -101,9 +101,10 @@ export function opcentenGrondslagForYear(b: number, year: number, mode: Inflatie
   return v;
 }
 
-/** EV-factor op (rijksdeel + provinciaal): 2026–2028 0,70; 2029 0,75; 2030 1,00. */
+/** EV-factor op (rijksdeel + provinciaal): 2026–2028 0,70; 2029 0,75; 2030 1,00.
+ *  PHEV-korting afgeschaft per 1-1-2026; HEV/mild-hybride krijgt nooit korting (factor 1,00). */
 export function evFactor(fuel: FuelType, year: number): number {
-  if (fuel !== 'EV') return 1.0; // PHEV-korting afgeschaft per 1-1-2026
+  if (fuel !== 'EV') return 1.0; // PHEV en HEV: factor 1,00
   if (year <= 2028) return 0.7;
   if (year === 2029) return 0.75;
   return 1.0;
@@ -145,6 +146,8 @@ export interface YearResult {
   evFactor: number;
   evKortingPct: number;
   brandstoftoeslag: number;
+  oldtimer: boolean;
+  kampeerwagen: boolean;
   brutoKwartaal: number;
   /** Belastingdienst-afgerond per kwartaal */
   kwartaal: number;
@@ -160,9 +163,14 @@ export interface CalcInput {
   mode?: InflatieMode;
   deeltjesMgKm?: number | null;
   datumEersteToelating?: string | null;
+  inrichting?: string | null;
+  /** Expliciete oldtimer-vlag (bijv. vanuit de RDW-kentekenlookup); anders afgeleid uit datumEersteToelating */
+  oldtimer?: boolean;
+  /** Expliciete kampeerwagen-vlag (halftarief); anders afgeleid uit `inrichting` */
+  kampeerwagen?: boolean;
 }
 
-/** Izračun za jedno tromjesečje (kwartaal) u zadanoj godini. */
+/** Berekening voor één kwartaal in het opgegeven jaar. */
 export function calcYear(input: CalcInput): YearResult {
   const mode: InflatieMode = input.mode ?? 'constant2027';
   const p = getProvince(input.provinceSlug);
@@ -180,7 +188,11 @@ export function calcYear(input: CalcInput): YearResult {
     deeltjesMgKm: input.deeltjesMgKm,
     datumEersteToelating: input.datumEersteToelating,
   });
-  const bruto = (rijksdeel + provinciaal) * factor + toeslag;
+  const oldtimer = input.oldtimer ?? isOldtimer(input.datumEersteToelating);
+  const kampeerwagen = input.kampeerwagen ?? isKampeerwagen(input.inrichting);
+  let bruto = (rijksdeel + provinciaal) * factor + toeslag;
+  if (kampeerwagen) bruto *= 0.5; // kampeerwagenregeling: halftarief (50%)
+  if (oldtimer) bruto = 0; // oldtimerregeling: vrijgesteld van MRB (€0)
   const kwartaal = Math.floor(bruto);
   return {
     year: input.year,
@@ -192,6 +204,8 @@ export function calcYear(input: CalcInput): YearResult {
     evFactor: factor,
     evKortingPct: Math.round((1 - factor) * 100),
     brandstoftoeslag: toeslag,
+    oldtimer,
+    kampeerwagen,
     brutoKwartaal: bruto,
     kwartaal,
     maand: Math.floor(kwartaal / 3),
@@ -232,9 +246,9 @@ export function formatEUR(n: number): string {
 
 /**
  * Visine stupaca (u %) za vremensku crtu 2026–2030.
- * Ako je raspon veći od 15% (stvarni EV skok zbog ukidanja popusta), skaliraj od
- * donje granice floor = min*0.88 kako bi razlike bile vidljive; inače klasično od nule.
- * Najniži stupac nikad nije niži od 18%.
+ * Als het bereik groter is dan 15% (werkelijke EV-sprong door het vervallen van de korting), schaal vanaf
+ * ondergrens floor = min*0,88 zodat verschillen zichtbaar blijven; anders klassiek vanaf nul.
+ * Laagste staaf is nooit lager dan 18%.
  */
 export function getBarHeights(values: number[]): number[] {
   if (!values.length) return [];
@@ -248,14 +262,14 @@ export function getBarHeights(values: number[]): number[] {
   return values.map((v) => Math.round((v / maxVal) * 100));
 }
 
-/** Semantička boja stupca prema EV-kortingu: 30% -> zeleno, 25% -> jantar, 0% -> crveno. */
+/** Semantische staafkleur volgens EV-korting: 30% -> groen, 25% -> amber, 0% -> rood. */
 export function barColorClass(evKortingPct: number): string {
   if (evKortingPct >= 30) return 'bg-emerald-500';
   if (evKortingPct >= 25) return 'bg-amber-500';
   return 'bg-rose-600';
 }
 
-/** Razlika u odnosu na 2026: "Basis" za 2026, inače "+€ 32" / "−€ 12". */
+/** Verschil t.o.v. 2026: "Basis" voor 2026, anders "+€ 32" / "−€ 12". */
 export function formatDeltaVs2026(diff: number): string {
   if (diff === 0) return 'Basis';
   const sign = diff > 0 ? '+' : '−';

@@ -50,7 +50,7 @@ a {
   @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold;
 }
 
-/* Ad slot s CLS zaštitom */
+/* Ad-slot met CLS-bescherming */
 .ad-slot {
   min-height: 250px;
 }
@@ -66,7 +66,7 @@ a {
   min-width: 44px;
 }
 
-/* Sticky bottom bar na mobitelu — rezerva prostora da ne prekriva sadržaj (footer) */
+/* Sticky bottom bar op mobiel — reserveer ruimte zodat de balk de content (footer) niet bedekt */
 @media (max-width: 767px) {
   .mobile-sticky-bar {
     position: fixed;
@@ -75,15 +75,15 @@ a {
     right: 0;
     z-index: 40;
   }
-  /* visina bara (~64px) + safe area, da fiksirani bar ne "lebdi" preko sadržaja;
-     klasu has-sticky-bar postavlja kalkulator (samo stranice s barom) */
+  /* hoogte van de balk (~64px) + safe area, zodat de gefixeerde balk niet over de content hangt;
+     de klasse has-sticky-bar wordt door de calculator gezet (alleen pagina's met de balk) */
   body.has-sticky-bar {
     padding-bottom: calc(76px + env(safe-area-inset-bottom));
   }
   body.has-sticky-bar.sticky-bar-hidden {
     padding-bottom: env(safe-area-inset-bottom);
   }
-  /* cookie banner iznad sticky bara na mobilnom */
+  /* cookiebanner boven de sticky balk op mobiel */
   body.has-sticky-bar #cookie-banner {
     bottom: calc(76px + env(safe-area-inset-bottom));
   }
@@ -95,7 +95,7 @@ a {
   transition: transform 0.25s ease;
 }
 
-/* Čisti CSS stupčasti graf */
+/* Schone CSS-staafgrafiek */
 .chart-bar {
   transition: height 0.4s ease;
 }

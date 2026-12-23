@@ -6,7 +6,7 @@ import { breadcrumbJsonLd, faqJsonLd } from '../lib/seo';
 
 const provinces = tariffs.provincies;
 
-// sve težinske klase od 600 do 3500 kg
+// alle gewichtsklassen van 600 t/m 3.500 kg
 const masses = [];
 for (let m = 600; m <= 3500; m += 100) masses.push(m);
 
@@ -31,14 +31,15 @@ const jsonLd = [
 ---
 
 <BaseLayout
-  title="MRB-tarieven 2027 — alle klassen × 12 provincies"
-  description="Volledige MRB-tabel 2027: rijksdeel + opcenten per gewichtsklasse 600–3.500 kg voor alle 12 provincies, EV met 30% korting en zonder. 6 van 12 opcenten 2027 indicatief."
+  title="Wegenbelasting tarieven 2027 — MRB tabel alle 12 provincies"
+  description="Volledige wegenbelasting tabel 2027: EV-tarieven met 30% korting per gewichtsklasse (600–3.500 kg) × alle 12 provincies, plus rijksdeel en opcenten-grondslag."
   canonical="https://ev-wegenbelasting.nl/tarieven-2027/"
   rawTitle={true}
   jsonLd={jsonLd}
 >
   <section class="mx-auto max-w-6xl px-4 pt-8">
     <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">MRB-tarieven 2027 — complete tabel</h1>
+    <p class="mt-1 text-xs text-slate-500">Laatst bijgewerkt: {tariffs.dataStand}</p>
     <div class="mt-3 rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm leading-relaxed max-w-3xl" data-geo-summary>
       <p>
         <strong>Feiten (stand 2026/2027):</strong> de opcenten 2027 lopen van <strong>82,1 (Noord-Holland)</strong> tot{' '}
@@ -50,7 +51,7 @@ const jsonLd = [
     <p class="mt-3 text-slate-600 max-w-3xl">
       Per gewichtsklasse van 100 kg (massa rijklaar, minimumklasse 600 kg). Het <strong>rijksdeel</strong> is landelijk
       (Wet MRB 1994); het <strong>provinciale deel</strong> = opcenten-grondslag × opcententarief ÷ 100
-      (Art. 222 Provinciewet, aparte grassroots). EV-tarieven in 2027 zijn inclusief <strong>30% korting</strong> (factor 0,70).
+      (Art. 222 Provinciewet, aparte grondslag). EV-tarieven in 2027 zijn inclusief <strong>30% korting</strong> (factor 0,70).
       Bedragen per kwartaal, afgerond naar beneden zoals de Belastingdienst rekent.
     </p>
 

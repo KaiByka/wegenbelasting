@@ -1,11 +1,12 @@
 /**
- * Čisti klijentski TS island za MRB kalkulator — bez React/Vue runtimea.
+ * Schone client-side TS island voor de MRB-calculator — zonder React/Vue runtime.
  * Sav izlaz ide kroz textContent / createElement (XSS-sigurno).
  */
 
 import {
   calcRange,
   getProvince,
+  PROVINCES,
   formatEUR,
   getBarHeights,
   barColorClass,
@@ -30,6 +31,9 @@ interface Preset {
   merk?: string;
   model?: string;
   modelSlug?: string;
+  provinceSlug?: string;
+  oldtimer?: boolean;
+  kampeerwagen?: boolean;
 }
 
 function $(id: string): HTMLElement {
@@ -51,13 +55,32 @@ export function initCalculator(): void {
     tab: 'model' as 'kenteken' | 'model',
     fuel: (preset?.fuel ?? 'EV') as FuelType,
     massa: preset?.massaRijklaar ?? 1800,
-    province: 'zuid-holland',
+    province:
+      preset?.provinceSlug && PROVINCES.some((p) => p.slug === preset.provinceSlug)
+        ? preset.provinceSlug
+        : 'zuid-holland',
     mode: 'constant2027' as InflatieMode,
     unit: 'jaar' as 'kwartaal' | 'maand' | 'jaar',
     modelSlug: preset?.modelSlug ?? null as string | null,
+    oldtimer: preset?.oldtimer ?? false,
+    kampeerwagen: preset?.kampeerwagen ?? false,
+    datumEersteToelating: null as string | null,
   };
 
-  // --- tabovi ---
+  /** Gemeenschappelijke calc-input (inclusief oldtimer/kampeerwagen-flags). */
+  function calcOpts(fuel: FuelType) {
+    return {
+      massaRijklaar: state.massa,
+      fuel,
+      provinceSlug: state.province,
+      mode: state.mode,
+      oldtimer: state.oldtimer,
+      kampeerwagen: state.kampeerwagen,
+      datumEersteToelating: state.datumEersteToelating,
+    };
+  }
+
+  // --- tabs ---
   const tabK = $('tab-kenteken');
   const tabM = $('tab-model');
   const panelK = $('panel-kenteken');
@@ -81,7 +104,7 @@ export function initCalculator(): void {
   tabK.addEventListener('click', () => selectTab('kenteken'));
   tabM.addEventListener('click', () => selectTab('model'));
 
-  // --- kenteken lookup ---
+  // --- kenteken-lookup ---
   const kInput = $('kenteken-input') as HTMLInputElement;
   const kStatus = $('kenteken-status');
   const kInfo = $('kenteken-info');
@@ -105,6 +128,9 @@ export function initCalculator(): void {
     try {
       const v = await fetchVoertuig(norm);
       state.fuel = v.fuel;
+      state.datumEersteToelating = v.datumEersteToelating;
+      state.oldtimer = v.oldtimer || isOldtimer(v.datumEersteToelating);
+      state.kampeerwagen = v.kampeerwagen || isKampeerwagen(v.inrichting);
       if (v.massaRijklaar !== null) {
         state.massa = v.massaRijklaar;
         ($('mass-slider') as HTMLInputElement).value = String(Math.min(3200, Math.max(800, Math.round(v.massaRijklaar / 10) * 10)));
@@ -112,8 +138,8 @@ export function initCalculator(): void {
       }
       ( $('fuel-select') as HTMLSelectElement ).value = v.fuel;
       let info = `${v.merk} ${v.handelsbenaming} — massa rijklaar ${v.massaRijklaar ?? (v.massaLedig !== null ? `${v.massaLedig}+100` : '?')} kg, brandstof: ${v.fuel}`;
-      if (v.oldtimer || isOldtimer(v.datumEersteToelating)) info += ' · OLDTIMER (vóór 1988): €0 MRB';
-      if (v.kampeerwagen || isKampeerwagen(v.inrichting)) info += ' · Kampeerwagen: 50% tarief';
+      if (state.oldtimer) info += ' · Oldtimer (vóór 1988): € 0 MRB (vrijgesteld)';
+      if (state.kampeerwagen) info += ' · Kampeerwagen: 50% halftarief';
       kInfo.textContent = info;
       kStatus.textContent = `Gevonden: kenteken ${formatKenteken(v.kenteken)}`;
       kStatus.className = 'mt-2 text-sm text-emerald-700 font-semibold';
@@ -130,7 +156,7 @@ export function initCalculator(): void {
     if (ev.key === 'Enter') void doLookup();
   });
 
-  // --- model pretraga ---
+  // --- model zoeken ---
   const mSearch = $('model-search') as HTMLInputElement;
   const mSelected = $('model-selected');
   mSearch.addEventListener('change', () => {
@@ -151,7 +177,7 @@ export function initCalculator(): void {
     }
   });
 
-  // --- kontrole ---
+  // --- besturingselementen ---
   ($('fuel-select') as HTMLSelectElement).addEventListener('change', (e) => {
     state.fuel = (e.target as HTMLSelectElement).value as FuelType;
     render();
@@ -187,11 +213,11 @@ export function initCalculator(): void {
           ? 'unit-btn touch-target flex-1 rounded-full bg-slate-900 text-white px-3 py-2 text-xs font-bold'
           : 'unit-btn touch-target flex-1 rounded-full border-2 border-slate-300 px-3 py-2 text-xs font-bold';
       });
-      render(); // puni re-render: graf (visine + delta oznake) prati aktivnu jedinicu
+      render(); // volledige re-render: graf (hoogtes + delta-labels) volgt de actieve eenheid
     });
   });
 
-  // --- preset primijeni ---
+  // --- preset toepassen ---
   if (preset) {
     if (preset.massaRijklaar) {
       state.massa = preset.massaRijklaar;
@@ -202,6 +228,12 @@ export function initCalculator(): void {
       state.fuel = preset.fuel;
       ($('fuel-select') as HTMLSelectElement).value = preset.fuel;
     }
+    if (preset.provinceSlug && PROVINCES.some((p) => p.slug === preset.provinceSlug)) {
+      state.province = preset.provinceSlug;
+      ($('province-select-2') as HTMLSelectElement).value = preset.provinceSlug;
+    }
+    if (preset.oldtimer) state.oldtimer = true;
+    if (preset.kampeerwagen) state.kampeerwagen = true;
     if (preset.modelSlug) {
       state.modelSlug = preset.modelSlug;
       const hit = models.find((m) => m.slug === preset.modelSlug);
@@ -216,12 +248,13 @@ export function initCalculator(): void {
   const FUEL_LABEL: Record<FuelType, string> = {
     EV: 'Elektrisch (EV)',
     PHEV: 'Plug-in hybride (PHEV)',
+    HEV: 'Hybride (HEV / mild-hybride)',
     BENZINE: 'Benzine',
     DIESEL: 'Diesel',
   };
 
   function render(): void {
-    const range = calcRange({ massaRijklaar: state.massa, fuel: state.fuel, provinceSlug: state.province, mode: state.mode });
+    const range = calcRange(calcOpts(state.fuel));
     const p = getProvince(state.province);
     const y2027 = range.years.find((y) => y.year === 2027)!;
     const y2026 = range.years.find((y) => y.year === 2026)!;
@@ -233,15 +266,36 @@ export function initCalculator(): void {
     setText('hero-jaar', formatEUR(y2027.jaar));
     setText('badge-fuel', `${FUEL_LABEL[state.fuel]} · ${state.massa} kg`);
 
+    // oldtimer / kampeerwagen badge
+    const special = $('badge-special');
+    if (state.oldtimer) {
+      special.textContent = 'Oldtimer (vóór 1988) — € 0 MRB';
+      special.className = 'pill bg-emerald-500 text-white';
+    } else if (state.kampeerwagen) {
+      special.textContent = 'Kampeerwagen — 50% halftarief';
+      special.className = 'pill bg-amber-400 text-amber-950';
+    } else {
+      special.textContent = '';
+      special.className = 'pill hidden';
+    }
+
     const badge = $('badge-saving');
-    if (state.fuel === 'EV') {
-      const zonder = calcRange({ massaRijklaar: state.massa, fuel: 'BENZINE', provinceSlug: state.province, mode: state.mode }).years.find((y) => y.year === 2027)!;
+    if (state.oldtimer) {
+      badge.textContent = 'Oldtimer: € 0 MRB per jaar (vrijgesteld)';
+      badge.className = 'pill bg-emerald-400 text-emerald-950';
+      setText('warning-2030', 'Ook in 2030 betaal je € 0 — oldtimers zijn vrijgesteld van MRB.');
+    } else if (state.fuel === 'EV') {
+      const zonder = calcRange(calcOpts('BENZINE')).years.find((y) => y.year === 2027)!;
       const sparen = zonder.jaar - y2027.jaar;
       badge.textContent = `Je bespaart ${formatEUR(sparen)}/jaar in 2027 dankzij de 30% EV-korting`;
       badge.className = 'pill bg-emerald-400 text-emerald-950';
       setText('warning-2030', `Let op: in 2030 is de korting 0% — dan betaal je ${formatEUR(y2030.jaar)}/jaar (${formatEUR(y2030.jaar - y2027.jaar)} meer dan in 2027).`);
     } else if (state.fuel === 'PHEV') {
       badge.textContent = 'PHEV: korting afgeschaft vanaf 1-1-2026 (factor 1,00)';
+      badge.className = 'pill bg-amber-300 text-amber-950';
+      setText('warning-2030', `In 2030 betaal je ${formatEUR(y2030.jaar)}/jaar.`);
+    } else if (state.fuel === 'HEV') {
+      badge.textContent = 'HEV/mild-hybride: geen korting (normaal tarief, factor 1,00)';
       badge.className = 'pill bg-amber-300 text-amber-950';
       setText('warning-2030', `In 2030 betaal je ${formatEUR(y2030.jaar)}/jaar.`);
     } else {
@@ -317,7 +371,7 @@ export function initCalculator(): void {
   }
 
   function renderCards(): void {
-    const range = calcRange({ massaRijklaar: state.massa, fuel: state.fuel, provinceSlug: state.province, mode: state.mode });
+    const range = calcRange(calcOpts(state.fuel));
     const wrap = $('cards-years');
     wrap.textContent = '';
     for (const y of range.years) {
@@ -342,7 +396,7 @@ export function initCalculator(): void {
     }
   }
 
-  // --- sticky bar: sakrij kad su rezultati vidljivi ---
+  // --- sticky balk: verberg zodra de resultaten zichtbaar zijn ---
   const bar = $('sticky-bar');
   const results = $('results-section');
   document.body.classList.add('has-sticky-bar');
@@ -363,7 +417,7 @@ export function initCalculator(): void {
     results.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  // inicijalno stanje: tab model (predpopunjeno), osim ako je kenteken zadano
+  // initiële status: modeltab (vooringevuld)
   if (!preset) selectTab('model');
   else selectTab('model');
   render();

@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Calculator from '../components/Calculator.astro';
+import models from '../data/ev-models.json';
+import tariffs from '../data/mrb-tariffs.json';
+import { calcYear, formatEUR } from '../lib/mrb-calculator';
+import { breadcrumbJsonLd, faqJsonLd } from '../lib/seo';
+
+// vergelijking EV vs PHEV vs HEV vs Benzine voor drie gewichtsklassen (Zuid-Holland, 2027)
+const masses = [1500, 1800, 2100];
+const fuels = ['EV', 'PHEV', 'HEV', 'BENZINE'] as const;
+const fuelLabels: Record<string, string> = {
+  EV: 'EV (100% elektrisch)',
+  PHEV: 'PHEV (plug-in hybride)',
+  HEV: 'HEV / mild-hybride',
+  BENZINE: 'Benzine',
+};
+const tableRows = masses.map((massa) => ({
+  massa,
+  cells: fuels.map((f) => calcYear({ massaRijklaar: massa, fuel: f, provinceSlug: 'zuid-holland', year: 2027 })),
+}));
+
+// top 20 PHEV & HEV modellen (op registraties)
+const topHybrids = models
+  .filter((m) => m.fuel === 'PHEV' || m.fuel === 'HEV')
+  .sort((a, b) => -a.count + b.count)
+  .slice(0, 20)
+  .map((m) => ({
+    m,
+    kw2027: calcYear({ massaRijklaar: m.massaRijklaar.avg, fuel: m.fuel, provinceSlug: 'zuid-holland', year: 2027 }).kwartaal,
+  }));
+
+const counts = {
+  phev: models.filter((m) => m.fuel === 'PHEV').length,
+  hev: models.filter((m) => m.fuel === 'HEV').length,
+  ev: models.filter((m) => m.fuel === 'EV').length,
+};
+
+const faqItems = [
+  {
+    q: 'Krijg ik in 2026 nog korting op de wegenbelasting voor een plug-in hybride (PHEV)?',
+    a: 'Nee. De PHEV-korting is per 1 januari 2026 afgeschaft. Plug-in hybrides betalen sindsdien het volledige tarief (factor 1,00, oftewel 0% korting), net als benzine- en dieselauto’s. In 2025 was dat nog 25% korting.',
+  },
+  {
+    q: 'Hoe zit het met een gewone hybride (HEV / mild-hybride) zoals een Toyota C-HR of Renault Captur E-Tech?',
+    a: 'Ook HEV/mild-hybrides krijgen geen MRB-korting: zij betalen het normale benzinetarief (factor 1,00) in 2026–2030. Alleen volledig elektrische auto’s (EV) krijgen korting: 30% in 2026–2028, 25% in 2029 en 0% in 2030.',
+  },
+  {
+    q: 'Hoeveel scheelt een PHEV dan met een EV van hetzelfde gewicht in 2027?',
+    a: `In 2027 (Zuid-Holland) betaalt een EV van 1.800 kg ${formatEUR(calcYear({ massaRijklaar: 1800, fuel: 'EV', provinceSlug: 'zuid-holland', year: 2027 }).kwartaal)}/kwartaal, een PHEV van 1.800 kg ${formatEUR(calcYear({ massaRijklaar: 1800, fuel: 'PHEV', provinceSlug: 'zuid-holland', year: 2027 }).kwartaal)}/kwartaal — het verschil is de 30% EV-korting over rijksdeel + provinciaal deel.`,
+  },
+  {
+    q: 'Kan ik een PHEV in 2026 nog fiscaal aantrekkelijk rijden?',
+    a: 'Voor de wegenbelasting zelf niet: PHEV = 100% tarief (factor 1,00) vanaf 1-1-2026. Andere fiscale regels (zoals bijtelling) kunnen per aandrijving nog wel verschillen — daarvoor kun je terecht bij de Belastingdienst. Bereken je exacte MRB hierboven op kenteken.',
+  },
+];
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', url: 'https://ev-wegenbelasting.nl/' },
+    { name: 'Plug-in hybride & hybride', url: 'https://ev-wegenbelasting.nl/plug-in-hybride/' },
+  ]),
+  faqJsonLd(faqItems),
+];
+---
+
+<BaseLayout
+  title="Wegenbelasting plug-in hybride (PHEV) & hybride 2026–2027"
+  description="PHEV-korting afgeschaft per 1-1-2026: plug-in hybrides betalen 100% MRB (factor 1,00). HEV/mild-hybride: 0% korting. Alleen EV krijgt 30% korting t/m 2028."
+  canonical="https://ev-wegenbelasting.nl/plug-in-hybride/"
+  rawTitle={true}
+  jsonLd={jsonLd}
+>
+  <section class="mx-auto max-w-6xl px-4 pt-8">
+    <nav class="text-sm text-slate-500" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-nl-orange">Home</a> <span aria-hidden="true">/</span>{' '}
+      <span class="text-slate-800 font-semibold">Plug-in hybride &amp; hybride</span>
+    </nav>
+
+    <h1 class="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight">
+      Wegenbelasting plug-in hybride (PHEV) &amp; hybride (HEV) — 2026–2027
+    </h1>
+    <p class="mt-1 text-xs text-slate-500">Laatst bijgewerkt: {tariffs.dataStand}</p>
+
+    <!-- GEO-feitenoverzicht -->
+    <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm leading-relaxed" data-geo-summary>
+      <p>
+        <strong>Feiten (stand {tariffs.dataStand}):</strong> de PHEV-korting op de MRB is per <strong>1 januari 2026
+        afgeschaft</strong>: in 2025 was dat nog 25% korting, vanaf 2026 betaal je als PHEV het <strong>volle tarief
+        (factor 1,00, 0% korting)</strong>. HEV/mild-hybrides (zoals Toyota C-HR, Dacia Bigster, Mazda CX-30, Renault Captur
+        E-Tech) hebben nooit MRB-korting gekregen: ook zij betalen factor 1,00. Alleen volledig elektrische auto's (EV)
+        krijgen korting: <strong>30% in 2026–2028</strong>, 25% in 2029, 0% in 2030.
+      </p>
+      <p class="mt-1">
+        In onze database zitten {counts.ev} EV-, {counts.phev} PHEV- en {counts.hev} HEV-modellen. Voorbeeld 1.800 kg in 2027
+        (Zuid-Holland): EV <strong>{formatEUR(calcYear({ massaRijklaar: 1800, fuel: 'EV', provinceSlug: 'zuid-holland', year: 2027 }).kwartaal)}/kw</strong>,
+        PHEV <strong>{formatEUR(calcYear({ massaRijklaar: 1800, fuel: 'PHEV', provinceSlug: 'zuid-holland', year: 2027 }).kwartaal)}/kw</strong>,
+        HEV <strong>{formatEUR(calcYear({ massaRijklaar: 1800, fuel: 'HEV', provinceSlug: 'zuid-holland', year: 2027 }).kwartaal)}/kw</strong>.
+      </p>
+    </div>
+
+    <!-- Calculator met PHEV preset -->
+    <div class="mt-6">
+      <Calculator preset={{ fuel: 'PHEV', massaRijklaar: 1850 }} />
+    </div>
+
+    <!-- Vergelijkingstabel EV vs PHEV vs HEV vs Benzine -->
+    <h2 class="mt-12 text-2xl font-extrabold tracking-tight">EV vs. PHEV vs. HEV vs. benzine — 2027, Zuid-Holland (€/kwartaal)</h2>
+    <div class="mt-4 overflow-x-auto">
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr class="text-left text-xs uppercase text-slate-500 border-b-2 border-slate-200">
+            <th class="py-2 pr-4">Massa rijklaar</th>
+            {fuels.map((f) => <th class="py-2 pr-4">{fuelLabels[f]}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            tableRows.map((row) => (
+              <tr class="border-b border-slate-100">
+                <td class="py-2 pr-4 font-semibold">{row.massa.toLocaleString('nl-NL')} kg</td>
+                {row.cells.map((c) => (
+                  <td class="py-2 pr-4 whitespace-nowrap">
+                    {formatEUR(c.kwartaal)}
+                    {c.evKortingPct > 0 && <span class="text-xs text-emerald-700">(−{c.evKortingPct}%)</span>}
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-2 text-sm text-slate-600">
+      Bij gelijke massa is een PHEV of HEV in 2027 dus <strong>net zo duur als benzine</strong>; alleen de EV betaalt 30%
+      minder (factor 0,70) over rijksdeel + provinciaal deel.
+    </p>
+
+    <!-- Top 20 PHEV & HEV modellen -->
+    <h2 class="mt-12 text-2xl font-extrabold tracking-tight">Top 20 PHEV &amp; HEV modellen (2027, Zuid-Holland)</h2>
+    <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        topHybrids.map(({ m, kw2027 }) => (
+          <a href={`/auto/${m.slug}/`} class="rounded-xl border border-slate-200 bg-white p-4 hover:border-nl-orange">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold">{m.merk} {m.model}</span>
+              <span class={`pill ${m.fuel === 'PHEV' ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-800'}`}>{m.fuel}</span>
+            </div>
+            <p class="mt-1 text-sm text-slate-500">ca. {m.massaRijklaar.avg.toLocaleString('nl-NL')} kg · {m.count.toLocaleString('nl-NL')} geregistreerd</p>
+            <p class="text-lg font-extrabold">{formatEUR(kw2027)}<span class="text-sm font-semibold text-slate-500">/kw 2027</span></p>
+          </a>
+        ))
+      }
+    </div>
+    <p class="mt-3 text-sm">
+      <a href="/modellen/" class="font-semibold text-nl-orange">Alle {models.length} EV/PHEV/HEV modellen →</a>
+    </p>
+
+    <!-- FAQ -->
+    <h2 class="mt-12 text-2xl font-extrabold tracking-tight">Veelgestelde vragen</h2>
+    <div class="mt-4 space-y-3 max-w-3xl">
+      {
+        faqItems.map((f) => (
+          <details class="rounded-xl border border-slate-200 bg-white p-4">
+            <summary class="font-bold cursor-pointer touch-target">{f.q}</summary>
+            <p class="mt-2 text-slate-600 text-sm leading-relaxed">{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+
+    <p class="mt-8 text-sm text-slate-500">
+      Bronnen: RDW Open Data, Wet MRB 1994, Art. 222 Provinciewet, Belastingdienst. Stand {tariffs.dataStand}. Zie onze{' '}
+      <a href="/methodiek/" class="text-nl-orange font-semibold">methodiek</a> voor de exacte formule en disclaimer.
+    </p>
+  </section>
+</BaseLayout>

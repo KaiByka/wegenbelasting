@@ -4,79 +4,148 @@ import Calculator from '../../components/Calculator.astro';
 import models from '../../data/ev-models.json';
 import comparisons from '../../data/comparisons.json';
 import tariffs from '../../data/mrb-tariffs.json';
+import redirects from '../../data/redirects.json';
 import { calcRange, formatEUR, PROVINCES } from '../../lib/mrb-calculator';
-import { breadcrumbJsonLd, faqJsonLd } from '../../lib/seo';
+import { breadcrumbJsonLd, faqJsonLd, escLen } from '../../lib/seo';
 
 export function getStaticPaths() {
-  return models.map((m) => ({
+  const pages = models.map((m) => ({
     params: { slug: m.slug },
     props: { model: m },
   }));
+  // redirect-stubs voor geconsolideerde /auto/... URL's (zero 404, SEO-equity behouden)
+  for (const [oldPath, target] of Object.entries(redirects)) {
+    if (!oldPath.startsWith('/auto/')) continue;
+    const slug = oldPath.slice('/auto/'.length).replace(/\/$/, '');
+    if (models.some((m) => m.slug === slug)) continue; // canoniek bestaat al
+    pages.push({ params: { slug }, props: { redirect: target } });
+  }
+  return pages;
 }
 
-const { model } = Astro.props;
-const massa = model.massaRijklaar.avg;
+const { model, redirect } = Astro.props;
+if (model) {
 
-// GEO činjenični sažetak: raspon 2027 od najjeftinije do najdužoj provinciji + skok 2030
-const range2027 = calcRange({ massaRijklaar: massa, fuel: model.fuel, provinceSlug: 'noord-holland' }).years.find((y) => y.year === 2027)!;
-const range2027ZH = calcRange({ massaRijklaar: massa, fuel: model.fuel, provinceSlug: 'zuid-holland' }).years.find((y) => y.year === 2027)!;
-const y2030 = calcRange({ massaRijklaar: massa, fuel: model.fuel, provinceSlug: 'zuid-holland' }).years.find((y) => y.year === 2030)!;
+  var  massa = model.massaRijklaar.avg;
 
-const perProvince = PROVINCES.map((p) => {
-  const r = calcRange({ massaRijklaar: massa, fuel: model.fuel, provinceSlug: p.slug });
-  return { p, y2027: r.years.find((y) => y.year === 2027)!, y2030: r.years.find((y) => y.year === 2030)! };
-});
+  // GEO-feitenoverzicht: spreiding 2027 van goedkoopste tot duurste provincie + sprong 2030
+  var  range2027 = calcRange({ massaRijklaar: massa, fuel: model.fuel, provinceSlug: 'noord-holland' }).years.find((y) => y.year === 2027)!;
+  var  range2027ZH = calcRange({ massaRijklaar: massa, fuel: model.fuel, provinceSlug: 'zuid-holland' }).years.find((y) => y.year === 2027)!;
+  var  y2030 = calcRange({ massaRijklaar: massa, fuel: model.fuel, provinceSlug: 'zuid-holland' }).years.find((y) => y.year === 2030)!;
 
-const fuelLabel = model.fuel === 'EV' ? 'volledig elektrische' : 'plug-in hybride (PHEV)';
-const kortingTekst = model.fuel === 'EV'
-  ? 'In 2026 t/m 2028 geldt 30% korting; in 2029 nog 25% en in 2030 vervalt de korting (0%).'
-  : 'Sinds 1 januari 2026 geldt er geen korting meer voor PHEV: het tarief is 100% (factor 1,00).';
-const kortingMeta = model.fuel === 'EV'
-  ? 'inclusief 30% EV-korting t/m 2028 (25% in 2029, 0% in 2030)'
-  : 'zonder korting — PHEV-tarief is 100% vanaf 1-1-2026';
+  var  perProvince = PROVINCES.map((p) => {
+    const r = calcRange({ massaRijklaar: massa, fuel: model.fuel, provinceSlug: p.slug });
+    return { p, y2026: r.years.find((y) => y.year === 2026)!, y2027: r.years.find((y) => y.year === 2027)!, y2030: r.years.find((y) => y.year === 2030)! };
+  });
+  // 2027-spreiding over alle 12 provincies (voor SERP-snippet met echte bedragen)
+  var  min2027 = Math.min(...perProvince.map((x) => x.y2027.kwartaal));
+  var  max2027 = Math.max(...perProvince.map((x) => x.y2027.kwartaal));
+  var  zh2026 = perProvince.find((x) => x.p.slug === 'zuid-holland')!.y2026.jaar;
+  var  zh2027 = range2027ZH.jaar;
+  var  delta2627 = zh2027 - zh2026; // exact 2026→2027 verschil in EUR/jaar (Zuid-Holland)
 
-// unakrsni linkovi
-const comparison = comparisons.find((c) => c.ev.slug === model.slug);
-const related = models
-  .filter((m) => m.merkSlug === model.merkSlug && m.slug !== model.slug)
-  .slice(0, 6);
+  var  fuelLabel =
+    model.fuel === 'EV' ? 'volledig elektrische auto'
+    : model.fuel === 'HEV' ? 'hybride (HEV / mild-hybride)'
+    : 'plug-in hybride (PHEV)';
+  var  kortingTekst = model.fuel === 'EV'
+    ? 'In 2026 t/m 2028 geldt 30% korting; in 2029 nog 25% en in 2030 vervalt de korting (0%).'
+    : model.fuel === 'HEV'
+    ? "Voor hybride auto's (HEV / mild-hybride) geldt het normale benzinetarief: 0% korting (factor 1,00) in 2026–2030."
+    : 'Sinds 1 januari 2026 geldt er geen korting meer voor PHEV: het tarief is 100% (factor 1,00).';
+  var  kortingMeta = model.fuel === 'EV'
+    ? 'inclusief 30% EV-korting t/m 2028 (25% in 2029, 0% in 2030)'
+    : model.fuel === 'HEV'
+    ? 'zonder korting — HEV/mild-hybride betaalt het normale tarief (100%)'
+    : 'zonder korting — PHEV-tarief is 100% vanaf 1-1-2026';
 
-const faqItems = [
-  {
-    q: `Hoeveel MRB betaal ik voor een ${model.merk} ${model.model} in 2027?`,
-    a: `Voor een ${model.merk} ${model.model} (${fuelLabel}, massa rijklaar ca. ${massa} kg) betaal je in 2027 tussen ${formatEUR(range2027.kwartaal)} en ${formatEUR(range2027ZH.kwartaal)} per kwartaal, afhankelijk van je provincie.`,
-  },
-  {
-    q: `Hoeveel wegenbelasting betaal ik in 2030 voor deze ${model.merk} ${model.model}?`,
-    a: model.fuel === 'EV'
-      ? `In 2030 is de EV-korting afgeschaft. In Zuid-Holland betaal je dan ${formatEUR(y2030.kwartaal)} per kwartaal (${formatEUR(y2030.jaar)} per jaar) voor ca. ${massa} kg.`
-      : `In 2030 betaal je in Zuid-Holland ${formatEUR(y2030.kwartaal)} per kwartaal (${formatEUR(y2030.jaar)} per jaar).`,
-  },
-  {
-    q: `Welke gewichtsklasse geldt voor deze auto?`,
-    a: `De massa rijklaar van de ${model.merk} ${model.model} ligt tussen ${model.massaRijklaar.min} en ${model.massaRijklaar.max} kg; het tarief wordt bepaald per klasse van 100 kg op basis van de massa rijklaar.`,
-  },
-];
+  // crosslinks
+  var  comparison = comparisons.find((c) => c.ev.slug === model.slug);
+  var  related = models
+    .filter((m) => m.merkSlug === model.merkSlug && m.slug !== model.slug)
+    .slice(0, 6);
 
-const jsonLd = [
-  breadcrumbJsonLd([
-    { name: 'Home', url: 'https://ev-wegenbelasting.nl/' },
-    { name: 'Auto modellen', url: 'https://ev-wegenbelasting.nl/#modellen' },
-    { name: `${model.merk} ${model.model}`, url: `https://ev-wegenbelasting.nl/auto/${model.slug}/` },
-  ]),
-  faqJsonLd(faqItems),
-];
+  // veelgebruikte Nederlandse zoek-spellingvarianten (aliases) van deze modelnaam
+  var  primaryName = `${model.merk} ${model.model}`;
+  var  aliasSet = new Set([model.model, primaryName]);
+  for (const a of [
+    model.model.replace(/\./g, ''),               // ID.3 -> ID3, ID. Buzz -> ID Buzz
+    model.model.replace(/-/g, ''),                  // e-tron -> etron
+    model.merk.replace(/\s*&\s*/g, ' en '),       // Lynk & Co -> Lynk en Co
+    primaryName.replace(/\./g, ''),                 // Lynk & Co 01 (punt weg)
+  ]) {
+    // alleen zinnige varianten: niet het kale merk, niet de primaire naam, minstens 3 tekens
+    if (a && a.length >= 3 && a !== model.merk && a !== model.model && a !== primaryName) aliasSet.add(a);
+  }
+  var  aliases = [...aliasSet];
+
+  var  faqItems = [
+    {
+      q: `Hoeveel MRB betaal ik voor een ${model.merk} ${model.model} in 2027?`,
+      a: `Voor een ${model.merk} ${model.model} (${fuelLabel}, massa rijklaar ca. ${massa} kg) betaal je in 2027 tussen ${formatEUR(range2027.kwartaal)} en ${formatEUR(range2027ZH.kwartaal)} per kwartaal, afhankelijk van je provincie.`,
+    },
+    {
+      q: `Hoeveel wegenbelasting betaal ik in 2030 voor deze ${model.merk} ${model.model}?`,
+      a: model.fuel === 'EV'
+        ? `In 2030 is de EV-korting afgeschaft. In Zuid-Holland betaal je dan ${formatEUR(y2030.kwartaal)} per kwartaal (${formatEUR(y2030.jaar)} per jaar) voor ca. ${massa} kg.`
+        : `In 2030 betaal je in Zuid-Holland ${formatEUR(y2030.kwartaal)} per kwartaal (${formatEUR(y2030.jaar)} per jaar).`,
+    },
+    {
+      q: `Welke gewichtsklasse geldt voor deze auto?`,
+      a: `De massa rijklaar van de ${model.merk} ${model.model} ligt tussen ${model.massaRijklaar.min} en ${model.massaRijklaar.max} kg; het tarief wordt bepaald per klasse van 100 kg op basis van de massa rijklaar.`,
+    },
+  ];
+
+  var  jsonLd = [
+    breadcrumbJsonLd([
+      { name: 'Home', url: 'https://ev-wegenbelasting.nl/' },
+      { name: 'Modellen', url: 'https://ev-wegenbelasting.nl/modellen/' },
+      { name: model.merk, url: `https://ev-wegenbelasting.nl/auto/${model.merkSlug}/` },
+      { name: `${model.merk} ${model.model}`, url: `https://ev-wegenbelasting.nl/auto/${model.slug}/` },
+    ]),
+    faqJsonLd(faqItems),
+  ];
+
+}
 ---
 
+{redirect && (
+  <BaseLayout
+    title={`Doorverwezen: /auto/${Astro.params.slug}/ | ev-wegenbelasting.nl`}
+    description={`Deze pagina is verplaatst naar ${redirect}.`}
+    canonical={`https://ev-wegenbelasting.nl${redirect}`}
+    noindex={true}
+    redirectTo={redirect}
+  >
+    <section class="mx-auto max-w-2xl px-4 pt-16 text-center">
+      <h1 class="text-2xl font-extrabold">Pagina verplaatst</h1>
+      <p class="mt-3 text-slate-600">
+        Deze modelpagina is samengevoegd. Je wordt automatisch doorgestuurd naar{' '}
+        <a href={redirect} class="text-nl-orange font-semibold">{redirect}</a>.
+      </p>
+      <p class="mt-4">
+        <a href={redirect} class="touch-target inline-block rounded-lg bg-nl-orange px-6 py-3 font-bold text-white">
+          Ga direct naar de nieuwe pagina →
+        </a>
+      </p>
+    </section>
+  </BaseLayout>
+)}
+{!redirect && (
 <BaseLayout
   title={(() => {
-    const full = `Wegenbelasting ${model.merk} ${model.model} 2026–2030`;
-    if (full.length <= 65) return full;
-    const mid = `${model.merk} ${model.model} — MRB 2026–2030 per provincie`;
-    if (mid.length <= 65) return mid;
-    return `${model.merk} ${model.model} — MRB 2026–2030`;
+    // SERP-CTR: echt 2027-bedrag in de titel; fallback als de HTML-lengte > 65 tekens
+    const withAmount = `Wegenbelasting ${model.merk} ${model.model} 2027: vanaf ${formatEUR(min2027)}/kw`;
+    if (escLen(withAmount) <= 65) return withAmount;
+    return `Wegenbelasting ${model.merk} ${model.model} (2026–2030)`;
   })()}
-  description={`MRB van de ${model.merk} ${model.model} (${fuelLabel}, ${massa} kg) in 2026–2030 per provincie — ${kortingMeta}.`}
+  description={(() => {
+    const fuelShort = model.fuel;
+    const kortingShort = model.fuel === 'EV' ? 'incl. 30% EV-korting' : model.fuel === 'HEV' ? 'geen korting, HEV 100% tarief' : 'geen korting, factor 1,00';
+    const core = `Wegenbelasting ${model.merk} ${model.model} (${fuelShort}, ${massa} kg) in 2027: ${formatEUR(min2027)}–${formatEUR(max2027)}/kwartaal per provincie (${kortingShort}).`;
+    const tail = ' Bereken 2026–2030 direct.';
+    return escLen(core + tail) <= 160 ? core + tail : core;
+  })()}
   canonical={`https://ev-wegenbelasting.nl/auto/${model.slug}/`}
   rawTitle={true}
   jsonLd={jsonLd}
@@ -84,14 +153,18 @@ const jsonLd = [
   <section class="mx-auto max-w-6xl px-4 pt-8">
     <nav class="text-sm text-slate-500" aria-label="Breadcrumb">
       <a href="/" class="hover:text-nl-orange">Home</a> <span aria-hidden="true">/</span>{' '}
+      <a href="/modellen/" class="hover:text-nl-orange">Modellen</a> <span aria-hidden="true">/</span>{' '}
+      <a href={`/auto/${model.merkSlug}/`} class="hover:text-nl-orange">{model.merk}</a>{' '}
+      <span aria-hidden="true">/</span>{' '}
       <span class="text-slate-800 font-semibold">{model.merk} {model.model}</span>
     </nav>
 
     <h1 class="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight">
-      Wegenbelasting {model.merk} {model.model} (2026–2030) per provincie
+      Wegenbelasting {`${model.merk} ${model.model}`} (2026–2030) per provincie
     </h1>
+    <p class="mt-1 text-xs text-slate-500">Laatst bijgewerkt: {tariffs.dataStand}</p>
 
-    <!-- GEO činjenični sažetak (2 rečenice odmah iznad kalkulatora) -->
+    <!-- GEO-feitenoverzicht (2 zinnen direct boven de calculator) -->
     <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm leading-relaxed" data-geo-summary>
       <p>
         <strong>Feiten (RDW Open Data, stand {tariffs.dataStand}):</strong> de {model.merk} {model.model} is een{' '}
@@ -102,16 +175,44 @@ const jsonLd = [
         <strong>{formatEUR(range2027ZH.kwartaal)} (Zuid-Holland)</strong>.
       </p>
       <p class="mt-1">
-        {kortingTekst} In 2030 betaal je in Zuid-Holland <strong>{formatEUR(y2030.kwartaal)}/kwartaal ({formatEUR(y2030.jaar)}/jaar)</strong>
-        voor deze massa.
+        {model.alsoAvailableAs && model.alsoAvailableAs.length > 0 && (
+          <span>
+            Deze modelserie is er ook als{' '}
+            {model.alsoAvailableAs.map((a) => (a.fuel === 'EV' ? 'volledig elektrisch (EV)' : a.fuel === 'PHEV' ? 'plug-in hybride (PHEV)' : a.fuel === 'HEV' ? 'hybride (HEV)' : a.fuel === 'DIESEL' ? 'diesel' : 'benzine')).join(' en ')}{' '}
+            ({model.alsoAvailableAs.reduce((sum, a) => sum + a.count, 0).toLocaleString('nl-NL')} registraties).{' '}
+          </span>
+        )}
+        {kortingTekst} In 2027 betaal je in Zuid-Holland <strong>{formatEUR(delta2627)}/jaar meer</strong> dan in 2026
+        ({formatEUR(zh2026)}/jaar in 2026 → {formatEUR(zh2027)}/jaar in 2027). In 2030 betaal je in Zuid-Holland{' '}
+        <strong>{formatEUR(y2030.kwartaal)}/kwartaal ({formatEUR(y2030.jaar)}/jaar)</strong> voor deze massa.
       </p>
     </div>
+    <div class="mt-3">
+      <a
+        href="#mrb-calculator"
+        data-cta-kenteken
+        class="touch-target inline-block rounded-lg bg-nl-orange px-5 py-3 text-sm font-bold text-white hover:bg-nl-orange-dark"
+        >Bereken exact op jouw kenteken →</a
+      >
+    </div>
+    <script is:inline>
+      // CTA: spring naar de calculator én selecteer direct de kenteken-tab
+      document.querySelectorAll('[data-cta-kenteken]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tab = document.getElementById('tab-kenteken');
+          if (tab) tab.click();
+        });
+      });
+    </script>
 
+    {aliases.length > 2 && (
+      <p class="mt-2 text-xs text-slate-500">Ook gezocht als: {aliases.filter((a) => a !== model.model && a !== primaryName).join(' · ')}</p>
+    )}
     <div class="mt-6">
       <Calculator preset={{ fuel: model.fuel, massaRijklaar: massa, merk: model.merk, model: model.model, modelSlug: model.slug }} />
     </div>
 
-    <!-- Tablica svih 12 provincija -->
+    <!-- Tabel alle 12 provincies -->
     <h2 class="mt-12 text-2xl font-extrabold tracking-tight">Alle 12 provincies — {model.merk} {model.model} ({massa} kg)</h2>
     <div class="mt-4 overflow-x-auto">
       <table class="w-full text-sm border-collapse">
@@ -144,18 +245,46 @@ const jsonLd = [
       </table>
     </div>
 
-    <!-- Izvedbe -->
+    <!-- Uitvoeringen (echte RDW-trims; klik = calculator gewicht bijwerken) -->
     {
       model.variants.length > 1 && (
         <>
           <h2 class="mt-10 text-xl font-extrabold tracking-tight">Uitvoeringen van de {model.merk} {model.model}</h2>
-          <div class="mt-3 flex flex-wrap gap-2">
+          <p class="mt-1 text-sm text-slate-600">Klik op een uitvoering om de calculator direct met dat gewicht te vullen:</p>
+          <div class="mt-3 flex flex-wrap gap-2" id="variant-knoppen">
             {model.variants.map((v) => (
-              <span class="pill bg-slate-100 text-slate-800 border border-slate-200">
+              <button
+                type="button"
+                class="pill touch-target cursor-pointer bg-slate-100 text-slate-800 border border-slate-300 hover:border-nl-orange"
+                data-variant-massa={String(v.massaRijklaar)}
+                data-variant-fuel={model.fuel}
+                aria-label={`Kies uitvoering ${v.label} (${v.massaRijklaar} kg) in de calculator`}
+              >
                 {v.label}: {v.massaRijklaar} kg
-              </span>
+              </button>
             ))}
           </div>
+          <script is:inline>
+            // variantknoppen: massa-slider + brandstof van de calculator bijwerken (XSS-vrij via dataset)
+            document.querySelectorAll('[data-variant-massa]').forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                var massa = btn.getAttribute('data-variant-massa');
+                var fuel = btn.getAttribute('data-variant-fuel');
+                var slider = document.getElementById('mass-slider');
+                if (massa && slider) {
+                  slider.value = massa;
+                  slider.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+                var sel = document.getElementById('fuel-select');
+                if (fuel && sel) {
+                  sel.value = fuel;
+                  sel.dispatchEvent(new Event('change', { bubbles: true }));
+                }
+                var calc = document.getElementById('mrb-calculator');
+                if (calc) calc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              });
+            });
+          </script>
         </>
       )
     }
@@ -173,7 +302,7 @@ const jsonLd = [
       }
     </div>
 
-    <!-- Unakrsno linkanje -->
+    <!-- Crosslinks -->
     <section class="mt-10 grid gap-6 md:grid-cols-2">
       {
         comparison && (
@@ -191,6 +320,9 @@ const jsonLd = [
       }
       <div class="rounded-xl border border-slate-200 bg-white p-4">
         <h2 class="font-extrabold">Meer van {model.merk}</h2>
+        <p class="mt-1 text-sm">
+          <a href={`/auto/${model.merkSlug}/`} class="text-nl-orange font-semibold">Alle {model.merk}-modellen (wegenbelasting 2027) →</a>
+        </p>
         <ul class="mt-1 space-y-1 text-sm">
           {related.map((r) => (
             <li>
@@ -214,3 +346,5 @@ const jsonLd = [
     </p>
   </section>
 </BaseLayout>
+  )
+}

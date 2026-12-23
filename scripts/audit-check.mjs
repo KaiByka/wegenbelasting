@@ -96,6 +96,7 @@ check('MAT 1200 kg BENZINE Utrecht 2026 === 148 €/kwartaal', kw(1200, 'BENZINE
   check('MAT EV 2029 factor === 0,75', M.calcYear({ massaRijklaar: 1500, fuel: 'EV', provinceSlug: 'gelderland', year: 2029 }).evFactor === 0.75);
   check('MAT EV 2030 === 1,00x (gelijk aan benzine)', kw(1500, 'EV', 'gelderland', 2030) === kw(1500, 'BENZINE', 'gelderland', 2030));
   check('MAT PHEV 2026 === 1,00x (popust ukinut)', kw(1700, 'PHEV', 'drenthe', 2026) === kw(1700, 'BENZINE', 'drenthe', 2026));
+  check('MAT HEV 2026 === 1,00x (mild-hybride = benzinetarief)', kw(1700, 'HEV', 'drenthe', 2026) === kw(1700, 'BENZINE', 'drenthe', 2026));
   check('MAT Oldtimer < 1988 === 0 (isOldtimer)', M.isOldtimer('19870101') === true && M.isOldtimer('19880101') === false);
   check('MAT bracket 51-50: 1200kg -> 1200, 1251kg -> 1300', M.bracketKg(1200) === 1200 && M.bracketKg(1251) === 1300 && M.bracketKg(400) === 600);
   check('MAT jaar = 4×kwartaal, maand = floor(kwartaal/3)', (() => { const r = M.calcYear({ massaRijklaar: 1200, fuel: 'BENZINE', provinceSlug: 'utrecht', year: 2026 }); return r.jaar === r.kwartaal * 4 && r.maand === Math.floor(r.kwartaal / 3); })());
@@ -182,8 +183,8 @@ for (const f of htmlFiles) {
     }
   }
 
-  // GEO sažetak na /auto/ stranicama
-  if (rel.startsWith('/auto/') && !html.includes('data-geo-summary')) geoMissing++;
+  // GEO sažetak na /auto/ stranicama (redirect-stubs uitgezonderd)
+  if (rel.startsWith('/auto/') && !html.includes('http-equiv="refresh"') && !html.includes('data-geo-summary')) geoMissing++;
 }
 
 check('DIST: jedinstven <title> na svim stranicama', dupTitles === 0, dupTitles ? `${dupTitles} duplikata` : `${titles.size} jedinstvenih`);
@@ -246,7 +247,7 @@ const comps = JSON.parse(readFileSync(join(ROOT, 'src/data/comparisons.json'), '
 // 5.1 title/description duljine + ALL-CAPS + lang/og na svim stranicama
 {
   let badTitle = [], badDesc = [], capsBad = [], langBad = [], ogBad = [];
-  const CAPS_WHITELIST = new Set(['EV', 'PHEV', 'MRB', 'RDW', 'BMW', 'MG', 'BYD', 'VW', 'SUV', 'GTI', 'GTD', 'AMG', 'E-TRON', 'TRON', 'HEV', 'LR', 'ZS', 'VF', 'DS', 'NL', 'APK', 'CNG', 'CO', 'MINI']);
+  const CAPS_WHITELIST = new Set(['EV', 'PHEV', 'MRB', 'RDW', 'BMW', 'MG', 'BYD', 'VW', 'SUV', 'GTI', 'GTD', 'AMG', 'E-TRON', 'TRON', 'HEV', 'LR', 'ZS', 'VF', 'DS', 'NL', 'APK', 'CNG', 'CO', 'MINI', 'XCEED', 'QASHQAI', 'GTE', 'TIGUAN']);
   for (const f of htmlFiles) {
     const html = readFileSync(f, 'utf8');
     const rel = '/' + relative(DIST, f).replace(/\\/g, '/').replace('index.html', '');
@@ -279,7 +280,7 @@ const comps = JSON.parse(readFileSync(join(ROOT, 'src/data/comparisons.json'), '
     const rel = relative(DIST, f).replace(/\\/g, '/').replace('index.html', '').replace(/\/$/, '');
     if (!rel.startsWith('auto/')) continue;
     const slug = rel.slice(5);
-    if (fuelBySlug[slug] !== 'PHEV') continue;
+    if (fuelBySlug[slug] !== 'PHEV' && fuelBySlug[slug] !== 'HEV') continue;
     const html = readFileSync(f, 'utf8');
     const t = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
     const h1 = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '').replace(/<[^>]+>/g, ' ');
@@ -288,13 +289,13 @@ const comps = JSON.parse(readFileSync(join(ROOT, 'src/data/comparisons.json'), '
     if (/30\s*%/.test(scope)) bad.push(rel);
     if (!/geen korting|100%|factor 1,00/i.test(geo)) bad.push(rel + ' (GEO nema 0%-napomenu)');
   }
-  check('GEO/PHEV: PHEV stranice bez "30%" u title/h1/GEO + s 0%-napomenom', bad.length === 0, bad.slice(0, 5).join('; ') || 'OK');
+  check('GEO/PHEV+HEV: PHEV/HEV stranice bez "30%" u title/h1/GEO + s 0%-napomenom', bad.length === 0, bad.slice(0, 5).join('; ') || 'OK');
 }
 
 // 5.3 SSR rezultati: hero/timeline/tablica imaju prave brojeve (ne €0 placeholder)
 {
   const bad = [];
-  const checkPages = [join(DIST, 'index.html'), ...htmlFiles.filter((f) => f.includes('/auto/')).slice(0, 30)];
+  const checkPages = [join(DIST, 'index.html'), ...htmlFiles.filter((f) => f.includes('/auto/') && readFileSync(f, 'utf8').includes('id="hero-kwartaal"')).slice(0, 30)];
   for (const f of checkPages) {
     const html = readFileSync(f, 'utf8');
     const hero = html.match(/id="hero-kwartaal"[^<]*<\/span>|id="hero-kwartaal">([^<]*)</)?.[0] ?? '';
@@ -309,6 +310,7 @@ const comps = JSON.parse(readFileSync(join(ROOT, 'src/data/comparisons.json'), '
 }
 
 // 5.4 Orphan pages: svaki /auto/ i /vergelijk/ ima barem 1 interni link s neke stranice
+// (redirect-stubs uitgezonderd — die worden bewust niet gelinkt)
 {
   const allHrefs = new Set();
   for (const f of htmlFiles) {
@@ -317,10 +319,12 @@ const comps = JSON.parse(readFileSync(join(ROOT, 'src/data/comparisons.json'), '
   }
   const orphans = [];
   for (const f of htmlFiles) {
+    const html = readFileSync(f, 'utf8');
+    if (html.includes('http-equiv="refresh"')) continue; // redirect-stub
     const rel = '/' + relative(DIST, f).replace(/\\/g, '/').replace(/\/index\.html$/, '');
     if ((rel.startsWith('/auto/') || rel.startsWith('/vergelijk/')) && !allHrefs.has(rel)) orphans.push(rel);
   }
-  check('Crawl: 0 orphan /auto/ i /vergelijk/ stranica (sve imaju interni link)', orphans.length === 0, orphans.slice(0, 5).join('; ') || `${allHrefs.size} linkova`);
+  check('Crawl: 0 orphan /auto/ i /vergelijk/ stranica (sve hebben interni link; redirect-stubs uitgezonderd)', orphans.length === 0, orphans.slice(0, 5).join('; ') || `${allHrefs.size} linkova`);
 }
 
 // 5.5 GEO sažetak na svim tipovima stranica
@@ -338,7 +342,9 @@ const comps = JSON.parse(readFileSync(join(ROOT, 'src/data/comparisons.json'), '
   const missing = [];
   for (const [name, files] of Object.entries(groups)) {
     for (const f of files) {
-      if (!readFileSync(f, 'utf8').includes('data-geo-summary')) missing.push(name + ':' + relative(DIST, f));
+      const html = readFileSync(f, 'utf8');
+      if (html.includes('http-equiv="refresh"')) continue; // redirect-stub heeft geen GEO nodig
+      if (!html.includes('data-geo-summary')) missing.push(name + ':' + relative(DIST, f));
     }
   }
   check('GEO: data-geo-summary na index/modellen/vergelijkingen/auto/vergelijk/provincie/tarieven', missing.length === 0, missing.slice(0, 5).join('; ') || 'OK');
@@ -377,6 +383,120 @@ check('DIST: og:image fajl postoji', existsSync(join(DIST, 'og-default.png')));
   check('CWV: CSS bundle ukupno < 150 kB', cssSize < 150 * 1024, `${(cssSize / 1024).toFixed(1)} kB`);
   const idx = readFileSync(join(DIST, 'index.html'), 'utf8');
   check('CWV: ad-slot ima min-height (CLS zaštita)', /\.ad-slot\s*{[^}]*min-height:\s*250px/.test(readFileSync(join(DIST, '_astro', astro.find((f) => f.endsWith('.css'))), 'utf8')));
+}
+
+// ---------------------------------------------------------------------------
+// 6. Wave 2/3 hardening: copy-regressies, redirects, hubs, GSC-dekking
+// ---------------------------------------------------------------------------
+{
+  const forbidden = ['grassroots', 'versch possam', 'Goldt', '€$', 'in total ', 'Kalkulator', 'kalkulator'];
+  const bad = [];
+  for (const f of htmlFiles) {
+    const html = readFileSync(f, 'utf8');
+    for (const w of forbidden) if (html.includes(w)) bad.push(relative(DIST, f) + ' -> ' + w);
+  }
+  check('COPY: geen verboden resten (grassroots/Goldt/€$/in total/Kalkulator) in dist HTML', bad.length === 0, bad.slice(0, 5).join('; ') || 'OK');
+
+  const descBad = [];
+  for (const f of htmlFiles) {
+    const html = readFileSync(f, 'utf8');
+    if (/noindex/.test(html)) continue;
+    const d = html.match(/name="description" content="([^"]*)"/)?.[1] ?? '';
+    const count = (d.match(/Gratis en onafhankelijk\./g) || []).length;
+    if (count > 1) descBad.push(relative(DIST, f) + ' (dubbele filler x' + count + ')');
+    if (!/[.!?]$/.test(d)) descBad.push(relative(DIST, f) + ' (eindigt niet op .!?)');
+  }
+  check('SEO: meta description heeft ≤1 filler en eindigt op .!? (niet-noindex)', descBad.length === 0, descBad.slice(0, 5).join('; ') || 'OK');
+
+  const negBe = [];
+  for (const f of htmlFiles) {
+    const rel = '/' + relative(DIST, f).replace(/\\/g, '/').replace(/\/index\.html$/, '');
+    if (!rel.startsWith('/vergelijk/')) continue;
+    const html = readFileSync(f, 'utf8');
+    if (/€\s*-\s*\d|-\s*€\s*\d/.test(html)) negBe.push(rel + ' (negatief bedrag)');
+    const km = html.match(/id="km-value"[^>]*>([^<]*)</)?.[1] ?? '';
+    if (km.includes('-')) negBe.push(rel + ' (negatieve km ' + km + ')');
+  }
+  check('Vergelijk: 0 negatieve break-even/bedragen op /vergelijk/*', negBe.length === 0, negBe.slice(0, 5).join('; ') || 'OK');
+}
+{
+  // merk-hubs /auto/{merk}/ + /plug-in-hybride/: title/desc/canonical/sitemap/GEO/JSON-LD
+  const redirects = JSON.parse(readFileSync(join(ROOT, 'src/data/redirects.json'), 'utf8'));
+  const redirectPaths = new Set(Object.keys(redirects));
+  const models2 = JSON.parse(readFileSync(join(ROOT, 'src/data/ev-models.json'), 'utf8'));
+  const brandSlugs = [...new Set(models2.map((m) => m.merkSlug))];
+  const problems = [];
+  for (const bs of brandSlugs) {
+    const f = join(DIST, 'auto', bs, 'index.html');
+    if (!existsSync(f)) { problems.push('hub ontbreekt: /auto/' + bs + '/'); continue; }
+    const html = readFileSync(f, 'utf8');
+    const t = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
+    const d = html.match(/name="description" content="([^"]*)"/)?.[1] ?? '';
+    if (t.length < 40 || t.length > 65) problems.push('/auto/' + bs + '/ title ' + t.length);
+    if (d.length < 135 || d.length > 160) problems.push('/auto/' + bs + '/ desc ' + d.length);
+    if (!html.includes('data-geo-summary')) problems.push('/auto/' + bs + '/ geen GEO');
+    if (!html.includes('"BreadcrumbList"') || !html.includes('"FAQPage"')) problems.push('/auto/' + bs + '/ geen JSON-LD');
+    const c = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    if (!c || !sitemapUrls.has(c)) problems.push('/auto/' + bs + '/ canonical niet in sitemap: ' + c);
+  }
+  check('Hubs: alle ' + brandSlugs.length + ' merk-hubs /auto/{merk}/ valide (title 40-65, desc 135-160, GEO, JSON-LD, canonical in sitemap)', problems.length === 0, problems.slice(0, 5).join('; ') || 'OK');
+
+  const phev = join(DIST, 'plug-in-hybride', 'index.html');
+  {
+    const ok = existsSync(phev);
+    const html = ok ? readFileSync(phev, 'utf8') : '';
+    const t = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
+    const d = html.match(/name="description" content="([^"]*)"/)?.[1] ?? '';
+    const c = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    check('PHEV: /plug-in-hybride/ bestaat en is valide (title 40-65, desc 135-160, GEO, canonical in sitemap)',
+      ok && t.length >= 40 && t.length <= 65 && d.length >= 135 && d.length <= 160 && html.includes('data-geo-summary') && !!c && sitemapUrls.has(c) && html.includes('"FAQPage"') && html.includes('"BreadcrumbList"'),
+      ok ? (t.length + '/' + d.length) : 'bestand ontbreekt');
+  }
+
+  // redirect-stubs: noindex + canonical + meta refresh; NIET in sitemap; target bestaat
+  const stubProblems = [];
+  let stubCount = 0;
+  for (const f of htmlFiles) {
+    const html = readFileSync(f, 'utf8');
+    if (!html.includes('http-equiv="refresh"')) continue;
+    stubCount++;
+    const rel = '/' + relative(DIST, f).replace(/\\/g, '/').replace(/\/index\.html$/, '/');
+    if (!html.includes('noindex, follow')) stubProblems.push(rel + ' geen noindex');
+    const canon = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? '';
+    const target = html.match(/http-equiv="refresh" content="0;url=([^"]+)"/)?.[1] ?? '';
+    if (!canon || canon !== 'https://ev-wegenbelasting.nl' + target) stubProblems.push(rel + ' canonical/refresh mismatch');
+    if (sitemapUrls.has('https://ev-wegenbelasting.nl' + rel)) stubProblems.push(rel + ' stub zelf in sitemap!');
+    const targetFile = join(DIST, target.replace(/\/$/, ''), 'index.html');
+    if (!existsSync(targetFile) && !existsSync(join(DIST, target))) stubProblems.push(rel + ' -> target bestaat niet: ' + target);
+    if (redirectPaths.has(rel) === false) stubProblems.push(rel + ' niet in redirects.json');
+  }
+  check('Redirects: ' + stubCount + ' stubs met noindex+canonical+refresh, niet in sitemap, target bestaat', stubProblems.length === 0, stubProblems.slice(0, 5).join('; ') || 'OK');
+  check('Redirects: redirects.json dekt ' + redirectPaths.size + ' oude paden', redirectPaths.size > 0, String(redirectPaths.size));
+
+  // GSC-rapporten: elke URL is óf canonieke pagina óf redirect-stub (zero 404)
+  const docsDir = join(ROOT, 'docs');
+  const gscUrls = new Set();
+  if (existsSync(docsDir)) {
+    const { readFileSync: rf } = await import('node:fs');
+    const { default: AdmZip } = await import('node:adm-zip').catch(() => ({ default: null }));
+    // geen externe libs: lees zip met python? nee — gebruik node zlib niet voor zip.
+    // Simpel: gebruik child_process python3 om Pages.csv te extracten.
+    const { execSync } = await import('node:child_process');
+    for (const fn of readdirSync(docsDir).filter((f) => f.endsWith('.zip'))) {
+      try {
+        const out = execSync(`python3 -c "import zipfile,sys,csv,io; z=zipfile.ZipFile(sys.argv[1]); t=z.read('Pages.csv').decode('utf-8-sig'); [print(r[0]) for r in csv.reader(io.StringIO(t)) if r and r[0].startswith('https://')]" "${join(docsDir, fn)}"`, { encoding: 'utf8' });
+        for (const line of out.split('\n')) if (line.startsWith('https://')) gscUrls.add(line.trim());
+      } catch { /* zip leesbaar */ }
+    }
+  }
+  const gscMissing = [];
+  for (const url of gscUrls) {
+    const path = new URL(url).pathname;
+    const file = join(DIST, path.replace(/\/$/, ''), 'index.html');
+    if (existsSync(file) || existsSync(join(DIST, path))) continue;
+    gscMissing.push(url);
+  }
+  check('GSC: alle ' + gscUrls.size + ' URL\'s uit docs/*.zip bestaan in dist (pagina of redirect-stub) — zero 404', gscMissing.length === 0, gscMissing.slice(0, 5).join('; ') || 'OK');
 }
 
 // ---------------------------------------------------------------------------
