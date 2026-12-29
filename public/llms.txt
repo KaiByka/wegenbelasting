@@ -12,7 +12,7 @@
 - Tariefbasis: massa rijklaar, gewichtsklassen van 100 kg (min. 600 kg): klasse = max(600, ceil((massa-50)/100) x 100).
 - Rijksdeel 2026 per klasse (per kwartaal): 600 kg €17,50 · 700 €24,16 · 800 €32,51 · 900 €43,25 · 1.000 €64,24; 1.100–3.300 kg: 64,24 + 17,27 x ((klasse-1.000)/100); 3.400+ kg: 474,12 + 12,00 x ((klasse-3.400)/100). 2027+ = x 1,026 (2,6% indexatie).
 - Opcenten-grondslag (APARTE basis, niet over het rijksdeel): 600 kg €12,69 · 700 €16,41 · 800 €20,89 · 900 €27,32 · 1.000 €36,33; 1.100+ kg: 45,81 + 11,68 x ((klasse-1.100)/100).
-- provinciaal = opcenten-grondslag x opcententarief/100. Opcenten 2027: 82,1 (Noord-Holland) t/m 106,3 (Zuid-Holland); 6 van de 12 zijn indicatief.
+- provinciaal = opcenten-grondslag x opcententarief/100. Opcenten 2027: 82,1 (Noord-Holland) t/m 106,3 (Zuid-Holland); alle 12 provincies bijgewerkt op basis van provinciale besluiten & CBS (dec. 2026).
 - EV-factor over (rijksdeel + provinciaal): 2026–2028 0,70 · 2029 0,75 · 2030 1,00. PHEV/benzine/diesel: 1,00.
 - Afronding Belastingdienst: kwartaal = floor((rijksdeel + provinciaal) x factor + brandstoftoeslag); jaar = x4; maand = floor(kwartaal/3).
 - Oldtimer (datum eerste toelating vóór 1-1-1988): €0. Kampeerwagen: 50% tarief. Diesel: brandstoftoeslag zonder opcenten (+19% fijnstoftoeslag bij >5 mg/km).

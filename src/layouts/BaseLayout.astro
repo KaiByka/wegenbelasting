@@ -212,8 +212,11 @@ const indicatiefCount = tariffs.provincies.filter((p) => p.status === 'indicatie
           </ul>
           <p class="mt-3 text-xs text-slate-500 leading-relaxed">
             Stand van gegevens: {tariffs.dataStand}. Bronnen: RDW Open Data, Belastingdienst (Wet MRB 1994),
-            Art. 222 Provinciewet, CBS. {indicatiefCount} van de 12 provinciale opcententarieven voor 2027 zijn
-            indicatief. Geen officieel belastingadvies.
+            Art. 222 Provinciewet, CBS.{' '}
+            {indicatiefCount > 0
+              ? `${indicatiefCount} van de 12 provinciale opcententarieven voor 2027 zijn indicatief.`
+              : 'Alle 12 provinciale opcententarieven voor 2027 zijn bijgewerkt (provinciale besluiten & CBS).'}
+            {' '}Geen officieel belastingadvies.
           </p>
         </div>
       </div>
