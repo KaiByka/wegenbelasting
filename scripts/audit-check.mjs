@@ -50,7 +50,8 @@ const comparisons = JSON.parse(readFileSync(join(ROOT, 'src/data/comparisons.jso
 const tariffs = JSON.parse(readFileSync(join(ROOT, 'src/data/mrb-tariffs.json'), 'utf8'));
 
 // null je dozvoljen samo u neobaveznim poljima potrošnje (PHEV nema kWh, EV nema L)
-const OPTIONAL_NULL = new Set(['kwhPer100km', 'lPer100km', 'deeltjesMgKm']);
+// + Wave 3: trekgewicht (null = RDW rapporteert niets) en verbruik-velden in comparisons (EV-vs-EV)
+const OPTIONAL_NULL = new Set(['kwhPer100km', 'lPer100km', 'deeltjesMgKm', 'geremdKg', 'ongeremdKg', 'verbruikKwhPer100km', 'verbruikLPer100km']);
 function noBadNumbers(obj, path = '') {
   if (typeof obj === 'number') return Number.isFinite(obj) && obj >= 0 ? null : path;
   if (Array.isArray(obj)) {
@@ -74,8 +75,43 @@ check('JSON ev-models: broj modela u rasponu 250-350', models.length >= 250 && m
 const badNum = noBadNumbers(models);
 check('JSON ev-models: bez NaN/null/negativnih (osim neobavezne potrošnje)', !badNum, badNum ?? '');
 check('JSON ev-models: jedinstveni slugovi', new Set(models.map((m) => m.slug)).size === models.length, `${new Set(models.map((m) => m.slug)).size}/${models.length}`);
-check('JSON comparisons: 50 parova', comparisons.length === 50, `${comparisons.length}`);
-check('JSON comparisons: bez null u obaveznim poljima', comparisons.every((c) => c.slug && c.ev.slug && c.ev.massaRijklaar > 0 && c.conventioneel.massaRijklaar > 0 && c.ev.verbruikKwhPer100km > 0 && c.conventioneel.verbruikLPer100km > 0));
+check('JSON comparisons: >= 50 parova (Wave 3 toeegt 9)', comparisons.length >= 50, `${comparisons.length}`);
+{
+  const modelSlugs = new Set(models.map((m) => m.slug));
+  const bad = comparisons
+    .filter(
+      (c) =>
+        !c.slug ||
+        !c.ev.slug ||
+        !modelSlugs.has(c.ev.slug) || // elke ev.slug moet een echte modelpagina hebben
+        !(c.ev.massaRijklaar > 0) ||
+        !(c.conventioneel.massaRijklaar > 0) ||
+        !(c.ev.verbruikKwhPer100km > 0) ||
+        // EV-vs-EV: conventionele zijde heeft kWh; anders L/100km
+        (c.conventioneel.brandstof === 'EV'
+          ? !(c.conventioneel.verbruikKwhPer100km > 0)
+          : !(c.conventioneel.verbruikLPer100km > 0))
+    )
+    .map((c) => c.slug);
+  check('JSON comparisons: valide velden + elke ev.slug bestaat in ev-models.json (EV-vs-EV gebruikt kWh)', bad.length === 0, bad.slice(0, 5).join('; ') || 'OK');
+}
+{
+  // Wave 3: trekgewicht (RDW) — null = niet gerapporteerd (toegestaan), anders integer 0..3500
+  const bad = [];
+  let known = 0;
+  for (const m of models) {
+    const t = m.trekgewicht;
+    if (!t || typeof t !== 'object') { bad.push(m.slug + ' geen trekgewicht-veld'); continue; }
+    for (const k of ['geremdKg', 'ongeremdKg']) {
+      const v = t[k];
+      if (v === null || v === undefined) continue;
+      if (!Number.isInteger(v) || v < 0 || v > 3500) bad.push(`${m.slug}.${k}=${v}`);
+      else if (k === 'geremdKg') known++;
+    }
+    if (t.geremdKg != null && t.ongeremdKg != null && t.geremdKg < t.ongeremdKg) bad.push(`${m.slug} geremd<ongeremd`);
+  }
+  check('JSON ev-models: trekgewicht valide (null of integer 0-3500; geremd >= ongeremd)', bad.length === 0, bad.slice(0, 5).join('; ') || `${known}/${models.length} modellen met geremd trekgewicht`);
+}
 check('JSON mrb-tariffs: 12 provincija', tariffs.provincies.length === 12);
 check('JSON mrb-tariffs: dataStand 2026/2027', tariffs.dataStand === '2026/2027');
 check('JSON mrb-tariffs: opcenten u rasponu', tariffs.provincies.every((p) => p.opcenten2026 > 50 && p.opcenten2026 < 200 && p.opcenten2027 > 50 && p.opcenten2027 < 200));
@@ -420,6 +456,47 @@ check('DIST: og:image fajl postoji', existsSync(join(DIST, 'og-default.png')));
     if (km.includes('-')) negBe.push(rel + ' (negatieve km ' + km + ')');
   }
   check('Vergelijk: 0 negatieve break-even/bedragen op /vergelijk/*', negBe.length === 0, negBe.slice(0, 5).join('; ') || 'OK');
+
+  // Wave 3: EV-vs-EV vergelijkingen — beide zijden EV-factor 0,70 in 2027, pagina bestaat in dist
+  {
+    const evEv = comps.filter((c) => c.conventioneel.brandstof === 'EV');
+    const bad = [];
+    for (const c of evEv) {
+      const a = M.calcYear({ massaRijklaar: c.ev.massaRijklaar, fuel: 'EV', provinceSlug: 'zuid-holland', year: 2027 });
+      const b = M.calcYear({ massaRijklaar: c.conventioneel.massaRijklaar, fuel: 'EV', provinceSlug: 'zuid-holland', year: 2027 });
+      if (!(a.jaar > 0) || !(b.jaar > 0) || a.evFactor !== 0.7 || b.evFactor !== 0.7) bad.push(c.slug + ' (factor/bedrag)');
+      if (!existsSync(join(DIST, 'vergelijk', c.slug, 'index.html'))) bad.push(c.slug + ' (geen pagina in dist)');
+    }
+    check(`Vergelijk EV-vs-EV: ${evEv.length} paren met factor 0,70 aan beide zijden + pagina in dist`, bad.length === 0, bad.slice(0, 5).join('; ') || evEv.map((c) => c.slug).join(', '));
+  }
+  // Wave 3: PHEV als linkerzijde (bv. byd-atto-2-vs-byd-atto-3) — 100% tarief (factor 1,00), geen EV-korting
+  {
+    const phevSide = comps.filter((c) => c.ev.fuel === 'PHEV');
+    const bad = [];
+    for (const c of phevSide) {
+      const a = M.calcYear({ massaRijklaar: c.ev.massaRijklaar, fuel: 'PHEV', provinceSlug: 'zuid-holland', year: 2027 });
+      if (a.evFactor !== 1) bad.push(c.slug + ' (PHEV factor != 1,00)');
+      const f = join(DIST, 'vergelijk', c.slug, 'index.html');
+      if (!existsSync(f)) bad.push(c.slug + ' (geen pagina)');
+      else if (readFileSync(f, 'utf8').includes('id="hero')) bad.push(c.slug + ' (hero?)');
+    }
+    check(`Vergelijk PHEV-zijde: ${phevSide.length} paren met factor 1,00 (100% tarief) + pagina in dist`, bad.length === 0, bad.slice(0, 5).join('; ') || phevSide.map((c) => c.slug).join(', '));
+  }
+  // Wave 3: trekgewicht zichtbaar op modelpagina's met bekende trekrating (GEO + FAQ 1:1)
+  {
+    const withTow = evModels.filter((m) => m.trekgewicht && m.trekgewicht.geremdKg != null);
+    const missingGeo = [];
+    const missingFaq = [];
+    for (const m of withTow) {
+      const f = join(DIST, 'auto', ...m.slug.split('/'), 'index.html');
+      if (!existsSync(f)) { missingGeo.push(m.slug + ' (geen pagina)'); continue; }
+      const html = readFileSync(f, 'utf8');
+      if (!html.includes('trekgewicht')) missingGeo.push(m.slug + ' (geen trekgewicht in GEO)');
+      if (!html.includes(`Wat is het trekgewicht van de ${m.merk} ${m.model}?`)) missingFaq.push(m.slug);
+    }
+    check(`Trekgewicht: ${withTow.length} modelpagina's tonen trekgewicht in GEO-box`, missingGeo.length === 0, missingGeo.slice(0, 5).join('; ') || 'OK');
+    check(`Trekgewicht: FAQ-item aanwezig (JSON-LD 1:1) op pagina's met trekgewicht`, missingFaq.length === 0, missingFaq.slice(0, 5).join('; ') || 'OK');
+  }
 
   // geen "€ -" / "€ -" (negatieve bedragen) op homepage en vergelijkingen-index
   const negHome = [];

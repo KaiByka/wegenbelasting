@@ -164,7 +164,7 @@ const jsonLd = [
         topModels.map(({ m, r }) => (
           <a href={`/auto/${m.slug}/`} class="rounded-xl border border-slate-200 bg-white p-4 hover:border-nl-orange">
             <div class="flex items-center justify-between">
-              <span class="font-bold">{m.merk} {m.model}</span>
+              <span class="font-bold">{`${m.merk} ${m.model}`}</span>
               <span class="pill bg-emerald-100 text-emerald-800">EV</span>
             </div>
             <p class="mt-1 text-sm text-slate-500">{m.massaRijklaar.avg} kg</p>

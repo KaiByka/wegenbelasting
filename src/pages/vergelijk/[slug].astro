@@ -26,44 +26,59 @@ if (comp) {
 var  ev = comp.ev;
 var  cv = comp.conventioneel;
 
-var  evRange = calcRange({ massaRijklaar: ev.massaRijklaar, fuel: 'EV', provinceSlug: 'zuid-holland' });
+// Brandstof per zijde (Wave 3): zijde A is meestal EV, maar kan ook PHEV zijn (bv. BYD Atto 2);
+// zijde B kan BENZINE/DIESEL zijn óf EV (EV-vs-EV, bv. Volvo EX30 vs EX40).
+// MRB-math: alleen EV krijgt korting — PHEV/HEV/benzine/diesel = factor 1,00 (identiek tarief).
+var  fuelA = ev.fuel ?? 'EV';
+var  fuelB = cv.brandstof ?? 'BENZINE';
+var  calcFuel = (f: string): 'EV' | 'BENZINE' | 'DIESEL' => (f === 'EV' ? 'EV' : f === 'DIESEL' ? 'DIESEL' : 'BENZINE');
+var  evRange = calcRange({ massaRijklaar: ev.massaRijklaar, fuel: calcFuel(fuelA), provinceSlug: 'zuid-holland' });
 var  cvRange = calcRange({
   massaRijklaar: cv.massaRijklaar,
-  fuel: cv.brandstof === 'DIESEL' ? 'DIESEL' : 'BENZINE',
+  fuel: calcFuel(fuelB),
   provinceSlug: 'zuid-holland',
 });
 var  ev2027 = evRange.years.find((y) => y.year === 2027)!;
 var  cv2027 = cvRange.years.find((y) => y.year === 2027)!;
-// evExtraMrbJaar > 0  => de EV betaalt MEER MRB (zwaarder gewicht); < 0 => de EV betaalt minder MRB
+// evExtraMrbJaar > 0  => zijde A betaalt MEER MRB (zwaarder gewicht); < 0 => zijde A betaalt minder MRB
 var  evExtraMrbJaar = ev2027.jaar - cv2027.jaar;
 
 var  BENZINE_PRIJS = 2.0; // €/L
 var  STROOM_PRIJS = 0.28; // €/kWh
 var  kwh = ev.verbruikKwhPer100km;
-var  liters = cv.verbruikLPer100km;
+// energiekant: als beide zijden elektrisch zijn (EV/PHEV/HEV met kWh) vergelijken we kWh, anders liters
+var  cvIsElektrisch = fuelB === 'EV' || fuelB === 'PHEV' || fuelB === 'HEV';
+var  cvKwh = cv.verbruikKwhPer100km ?? null;
+var  liters = cv.verbruikLPer100km ?? null;
 var  kostenPer100Ev = kwh * STROOM_PRIJS;
-var  kostenPer100Cv = liters * BENZINE_PRIJS;
-// brandstofvoordeel van de EV per 100 km (positief = EV tankt goedkoper)
+var  kostenPer100Cv = cvIsElektrisch ? (cvKwh ?? kwh) * STROOM_PRIJS : (liters ?? 6.5) * BENZINE_PRIJS;
+// energievoordeel van zijde A per 100 km (positief = A tankt/rijdt goedkoper)
 var  brandstofVoordeelPer100 = kostenPer100Cv - kostenPer100Ev;
+// clean Nederlands: geen leidend "een", decimale komma (nl-NL)
+var  prijsTekst = cvIsElektrisch
+  ? `stroom ca. €${STROOM_PRIJS.toFixed(2).replace('.', ',')}/kWh`
+  : `benzine ca. €${BENZINE_PRIJS.toFixed(2).replace('.', ',')}/L, stroom ca. €${STROOM_PRIJS.toFixed(2).replace('.', ',')}/kWh`;
+var  fuelLabelA = fuelA === 'EV' ? 'volledig elektrische' : fuelA === 'PHEV' ? 'plug-in hybride' : 'hybride';
+var  fuelLabelB = fuelB === 'EV' ? 'elektrische' : fuelB === 'DIESEL' ? 'diesel' : fuelB === 'PHEV' ? 'plug-in hybride' : fuelB === 'HEV' ? 'hybride' : 'benzine';
 
-// Break-even km/jaar: (meer) MRB van de EV / brandstofvoordeel per 100 km — altijd een positief geheel getal
+// Break-even km/jaar: (meer) MRB van zijde A / energievoordeel per 100 km — altijd een positief geheel getal
 var  breakEvenKm = 0;
 var  breakEvenTekst = '';
 if (evExtraMrbJaar <= 0 && brandstofVoordeelPer100 >= 0) {
   breakEvenKm = 0;
   breakEvenTekst =
-    'De EV is vanaf 0 km/jaar goedkoper (zowel op MRB als op energiekosten).';
+    `De ${ev.model} is vanaf 0 km/jaar goedkoper (zowel op MRB als op energiekosten).`;
 } else if (evExtraMrbJaar > 0 && brandstofVoordeelPer100 > 0) {
   breakEvenKm = Math.round((evExtraMrbJaar * 100) / brandstofVoordeelPer100);
-  breakEvenTekst = `De EV is vanaf ca. ${breakEvenKm.toLocaleString('nl-NL')} km/jaar goedkoper: dan weegt het lagere energieverbruik op tegen de hogere MRB.`;
+  breakEvenTekst = `De ${ev.model} is vanaf ca. ${breakEvenKm.toLocaleString('nl-NL')} km/jaar goedkoper: dan weegt het lagere energieverbruik op tegen de hogere MRB.`;
 } else if (evExtraMrbJaar > 0) {
   breakEvenKm = 0;
   breakEvenTekst =
-    'De EV is in 2027 duurder op zowel MRB als energiekosten — er is geen break-even punt.';
+    `De ${ev.model} is in 2027 duurder op zowel MRB als energiekosten — er is geen break-even punt.`;
 } else {
   breakEvenKm = 0;
   breakEvenTekst =
-    'De EV is vanaf 0 km/jaar goedkoper op MRB; de energiekosten per km liggen wel hoger dan bij de benzineversie.';
+    `De ${ev.model} is vanaf 0 km/jaar goedkoper op MRB; de energiekosten per km liggen wel hoger dan bij de ${cv.model}.`;
 }
 // slider start bij break-even (>0), anders een zinvolle standaard van 15.000 km/jaar
 var  sliderInitKm = breakEvenKm > 0 ? breakEvenKm : 15000;
@@ -100,15 +115,15 @@ var  related = comparisons
 var  faqItems = [
   {
     q: `Wat is het MRB-verschil in 2027 tussen ${ev.merk} ${ev.model} en ${cv.merk} ${cv.model}?`,
-    a: `In Zuid-Holland betaal je in 2027 voor de ${ev.merk} ${ev.model} ${formatEUR(ev2027.kwartaal)}/kwartaal (${formatEUR(ev2027.jaar)}/jaar) en voor de ${cv.merk} ${cv.model} ${formatEUR(cv2027.kwartaal)}/kwartaal (${formatEUR(cv2027.jaar)}/jaar). Dat is ${mrbTekst} voor de EV (de 30% EV-korting zit hierin verrekend).`,
+    a: `In Zuid-Holland betaal je in 2027 voor de ${ev.merk} ${ev.model} ${formatEUR(ev2027.kwartaal)}/kwartaal (${formatEUR(ev2027.jaar)}/jaar) en voor de ${cv.merk} ${cv.model} ${formatEUR(cv2027.kwartaal)}/kwartaal (${formatEUR(cv2027.jaar)}/jaar). Dat is ${mrbTekst} voor de ${ev.model} (${fuelA === 'EV' ? 'de 30% EV-korting zit hierin verrekend' : 'geen korting — 100% tarief'}).`,
   },
   {
     q: `Na hoeveel kilometer per jaar is de ${ev.merk} ${ev.model} goedkoper?`,
-    a: `Bij een benzineprijs van ca. €${BENZINE_PRIJS.toFixed(2)}/L en stroom van ca. €${STROOM_PRIJS.toFixed(2)}/kWh: ${breakEvenTekst}`,
+    a: `Bij ${prijsTekst}: ${breakEvenTekst}`,
   },
   {
     q: `Hoe zit het in 2030, als de EV-korting vervalt?`,
-    a: `In 2030 is de korting 0%. De ${ev.merk} ${ev.model} betaalt dan evenveel MRB per kg als een benzineauto; het verschil zit dan puur in de brandstofkosten (ca. ${kwh} kWh/100 km vs. ${liters} L/100 km).`,
+    a: `In 2030 is de korting 0%. De ${ev.merk} ${ev.model} betaalt dan evenveel MRB per kg als een benzineauto; het verschil zit dan puur in de energiekosten (ca. ${kwh} kWh/100 km vs. ${cvIsElektrisch ? `${cvKwh ?? kwh} kWh/100 km` : `${liters ?? 6.5} L/100 km`}).`,
   },
 ];
 
@@ -149,9 +164,11 @@ var  jsonLd = [
 <BaseLayout
   title={title}
   description={`Wegenbelasting (MRB) 2027 (Zuid-Holland): ${ev.merk} ${ev.model} vs. ${cv.merk} ${cv.model} — ${mrbTekst}. ${
-    breakEvenKm === 0
-      ? 'EV vanaf 0 km/jaar goedkoper incl. brandstof.'
-      : `Break-even ca. ${breakEvenKm.toLocaleString('nl-NL')} km/jaar incl. brandstof.`
+    breakEvenKm > 0
+      ? `Break-even ca. ${breakEvenKm.toLocaleString('nl-NL')} km/jaar incl. energie.`
+      : evExtraMrbJaar > 0
+        ? `${cv.model} is goedkoper op MRB én energie.`
+        : `${ev.model} vanaf 0 km/jaar goedkoper incl. energie.`
   }`}
   canonical={`https://ev-wegenbelasting.nl/vergelijk/${comp.slug}/`}
   rawTitle={true}
@@ -161,46 +178,49 @@ var  jsonLd = [
     <nav class="text-sm text-slate-500" aria-label="Breadcrumb">
       <a href="/" class="hover:text-nl-orange">Home</a> <span aria-hidden="true">/</span>{' '}
       <a href="/vergelijkingen/" class="hover:text-nl-orange">Vergelijkingen</a> <span aria-hidden="true">/</span>{' '}
-      <span class="text-slate-800 font-semibold">{ev.merk} {ev.model} vs. {cv.merk} {cv.model}</span>
+      <span class="text-slate-800 font-semibold">{`${ev.merk} ${ev.model}`} vs. {`${cv.merk} ${cv.model}`}</span>
     </nav>
 
     <h1 class="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight">
-      {ev.merk} {ev.model} <span class="text-nl-orange">vs.</span> {cv.merk} {cv.model}
+      {`${ev.merk} ${ev.model}`} <span class="text-nl-orange">vs.</span> {`${cv.merk} ${cv.model}`}
     </h1>
     <p class="mt-2 text-slate-600">
-      Elektrische {ev.merk} {ev.model} ({ev.massaRijklaar} kg, ca. {kwh} kWh/100 km) vergeleken met de{' '}
-      {cv.brandstof.toLowerCase()} {cv.merk} {cv.model} ({cv.massaRijklaar} kg, ca. {liters} L/100 km).
+      {fuelLabelA.charAt(0).toUpperCase() + fuelLabelA.slice(1)} {`${ev.merk} ${ev.model}`} ({ev.massaRijklaar} kg, ca. {kwh} kWh/100 km) vergeleken met de{' '}
+      {fuelLabelB} {`${cv.merk} ${cv.model}`} ({cv.massaRijklaar} kg, ca.{' '}
+      {cvIsElektrisch ? `${cvKwh ?? kwh} kWh/100 km` : `${liters ?? 6.5} L/100 km`}).
     </p>
 
     <!-- GEO-feitenoverzicht -->
     <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm leading-relaxed" data-geo-summary>
       <p>
-        <strong>Feiten (RDW Open Data):</strong> in 2027 (Zuid-Holland) betaal je voor de {ev.merk} {ev.model}{' '}
-        <strong>{formatEUR(ev2027.kwartaal)}/kwartaal ({formatEUR(ev2027.jaar)}/jaar)</strong> met 30% EV-korting, vs.{' '}
+        <strong>Feiten (RDW Open Data):</strong> in 2027 (Zuid-Holland) betaal je voor de {`${ev.merk} ${ev.model}`}{' '}
+        <strong>{formatEUR(ev2027.kwartaal)}/kwartaal ({formatEUR(ev2027.jaar)}/jaar)</strong>{' '}
+        {fuelA === 'EV' ? 'met 30% EV-korting' : 'zonder korting (100% tarief)'}, vs.{' '}
         <strong>{formatEUR(cv2027.kwartaal)}/kwartaal ({formatEUR(cv2027.jaar)}/jaar)</strong> voor de {cv.merk}{' '}
         {cv.model} — <strong>{mrbTekst}</strong>.
       </p>
       <p class="mt-1">
-        Break-even (benzine €{BENZINE_PRIJS.toFixed(2)}/L, stroom €{STROOM_PRIJS.toFixed(2)}/kWh):{' '}
-        <strong>{breakEvenTekst}</strong> In 2030 is de EV-korting 0%.
+        Break-even ({prijsTekst}): <strong>{breakEvenTekst}</strong> In 2030 is de EV-korting 0%.
       </p>
     </div>
 
     <!-- Vergelijkingskaart -->
     <div class="mt-6 grid gap-4 md:grid-cols-2">
-      <div class="rounded-xl border-2 border-emerald-500 bg-emerald-50 p-4">
-        <span class="pill bg-emerald-500 text-white">EV</span>
-        <p class="mt-2 text-xl font-extrabold">{ev.merk} {ev.model}</p>
+      <div class={`rounded-xl border-2 p-4 ${fuelA === 'EV' ? 'border-emerald-500 bg-emerald-50' : 'border-amber-500 bg-amber-50'}`}>
+        <span class={`pill text-white ${fuelA === 'EV' ? 'bg-emerald-500' : 'bg-amber-500'}`}>{fuelA}</span>
+        <p class="mt-2 text-xl font-extrabold">{`${ev.merk} ${ev.model}`}</p>
         <p class="text-sm text-slate-600">massa rijklaar: {ev.massaRijklaar} kg · verbruik: {kwh} kWh/100 km</p>
         <p class="mt-2 text-2xl font-extrabold">{formatEUR(ev2027.kwartaal)} <span class="text-sm font-semibold text-slate-500">/kwartaal 2027</span></p>
-        <p class="text-sm text-slate-500">{formatEUR(ev2027.jaar)}/jaar · 30% korting t/m 2028</p>
+        <p class="text-sm text-slate-500">{formatEUR(ev2027.jaar)}/jaar · {fuelA === 'EV' ? '30% korting t/m 2028' : 'geen korting (100% tarief)'}</p>
       </div>
-      <div class="rounded-xl border-2 border-slate-300 bg-slate-50 p-4">
-        <span class="pill bg-slate-600 text-white">{cv.brandstof}</span>
-        <p class="mt-2 text-xl font-extrabold">{cv.merk} {cv.model}</p>
-        <p class="text-sm text-slate-600">massa rijklaar: {cv.massaRijklaar} kg · verbruik: {liters} L/100 km</p>
+      <div class={`rounded-xl border-2 p-4 ${fuelB === 'EV' ? 'border-emerald-500 bg-emerald-50' : 'border-slate-300 bg-slate-50'}`}>
+        <span class={`pill text-white ${fuelB === 'EV' ? 'bg-emerald-500' : fuelB === 'PHEV' || fuelB === 'HEV' ? 'bg-amber-500' : 'bg-slate-600'}`}>{fuelB}</span>
+        <p class="mt-2 text-xl font-extrabold">{`${cv.merk} ${cv.model}`}</p>
+        <p class="text-sm text-slate-600">
+          massa rijklaar: {cv.massaRijklaar} kg · verbruik: {cvIsElektrisch ? `${cvKwh ?? kwh} kWh/100 km` : `${liters ?? 6.5} L/100 km`}
+        </p>
         <p class="mt-2 text-2xl font-extrabold">{formatEUR(cv2027.kwartaal)} <span class="text-sm font-semibold text-slate-500">/kwartaal 2027</span></p>
-        <p class="text-sm text-slate-500">{formatEUR(cv2027.jaar)}/jaar · geen korting</p>
+        <p class="text-sm text-slate-500">{formatEUR(cv2027.jaar)}/jaar · {fuelB === 'EV' ? '30% korting t/m 2028' : 'geen korting'}</p>
       </div>
     </div>
 
@@ -221,7 +241,7 @@ var  jsonLd = [
     <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-4 md:p-6" id="breakeven">
       <h2 class="text-xl font-extrabold tracking-tight">Break-even: hoeveel km per jaar rij je?</h2>
       <p class="mt-1 text-sm text-slate-600">
-        Benzine ca. €{BENZINE_PRIJS.toFixed(2)}/L · stroom ca. €{STROOM_PRIJS.toFixed(2)}/kWh. {breakEvenTekst}
+        {prijsTekst.charAt(0).toUpperCase() + prijsTekst.slice(1)}. {breakEvenTekst}
       </p>
       <label for="km-slider" class="block text-sm font-semibold mt-4">
         Kilometers per jaar: <output id="km-value" for="km-slider" class="font-bold">{sliderInitKm.toLocaleString('nl-NL')} km</output>
@@ -238,9 +258,9 @@ var  jsonLd = [
         <thead>
           <tr class="text-left text-xs uppercase text-slate-500 border-b-2 border-slate-200">
             <th class="py-2 pr-4">Jaar</th>
-            <th class="py-2 pr-4">{ev.merk} {ev.model} (EV)</th>
-            <th class="py-2 pr-4">{cv.merk} {cv.model}</th>
-            <th class="py-2">Verschil /jaar (EV vs. {cv.model})</th>
+            <th class="py-2 pr-4">{`${ev.merk} ${ev.model}`} ({fuelA})</th>
+            <th class="py-2 pr-4">{`${cv.merk} ${cv.model}`}</th>
+            <th class="py-2">Verschil /jaar ({fuelA} vs. {cv.model})</th>
           </tr>
         </thead>
         <tbody>
@@ -276,7 +296,7 @@ var  jsonLd = [
       <h2 class="font-extrabold">Meer vergelijkingen</h2>
       <ul class="mt-2 space-y-1 text-sm">
         <li>
-          <a href={`/auto/${ev.slug}/`} class="text-nl-orange font-semibold">{ev.merk} {ev.model} per provincie →</a>
+          <a href={`/auto/${ev.slug}/`} class="text-nl-orange font-semibold">{`${ev.merk} ${ev.model}`} per provincie →</a>
         </li>
         <li>
           <a href="/provincie/zuid-holland/" class="text-nl-orange font-semibold">MRB in Zuid-Holland →</a>

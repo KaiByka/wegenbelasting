@@ -5,10 +5,13 @@ import { calcYear, formatEUR } from '../lib/mrb-calculator';
 import { breadcrumbJsonLd } from '../lib/seo';
 
 const rows = comparisons.map((c) => {
-  const ev = calcYear({ massaRijklaar: c.ev.massaRijklaar, fuel: 'EV', provinceSlug: 'zuid-holland', year: 2027 });
+  // Wave 3: zijde A kan PHEV zijn; zijde B kan EV zijn (EV-vs-EV) — PHEV/HEV = 100% tarief
+  const evFuel = c.ev.fuel ?? 'EV';
+  const cvFuel = c.conventioneel.brandstof === 'EV' ? 'EV' : c.conventioneel.brandstof === 'DIESEL' ? 'DIESEL' : 'BENZINE';
+  const ev = calcYear({ massaRijklaar: c.ev.massaRijklaar, fuel: evFuel, provinceSlug: 'zuid-holland', year: 2027 });
   const cv = calcYear({
     massaRijklaar: c.conventioneel.massaRijklaar,
-    fuel: c.conventioneel.brandstof === 'DIESEL' ? 'DIESEL' : 'BENZINE',
+    fuel: cvFuel,
     provinceSlug: 'zuid-holland',
     year: 2027,
   });
@@ -24,17 +27,18 @@ const jsonLd = [
 ---
 
 <BaseLayout
-  title="Alle EV vs. benzine vergelijkingen | ev-wegenbelasting.nl"
-  description={`Alle ${comparisons.length} vergelijkingen van elektrische auto's met hun benzine-equivalent: MRB-verschil 2027 (Zuid-Holland), brandstofverbruik en break-even kilometers.`}
+  title="Vergelijkingen EV vs. benzine en EV-vs-EV | ev-wegenbelasting.nl"
+  description={`Alle ${comparisons.length} vergelijkingen: EV vs. benzine/diesel-equivalent én EV vs. EV — met MRB-verschil 2027 (Zuid-Holland), energieverbruik en break-even kilometers.`}
   canonical="https://ev-wegenbelasting.nl/vergelijkingen/"
   jsonLd={jsonLd}
 >
   <section class="mx-auto max-w-6xl px-4 pt-8">
-    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Alle {comparisons.length} EV vs. benzine vergelijkingen</h1>
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Alle {comparisons.length} vergelijkingen (EV vs. benzine &amp; EV vs. EV)</h1>
     <p class="mt-3 text-slate-600 max-w-3xl" data-geo-summary>
       <strong>Feiten:</strong> per vergelijking de MRB in 2027 (Zuid-Holland) voor beide auto's op basis van massa
       rijklaar (kg) uit RDW Open Data, plus het break-even aantal kilometers per jaar (benzine ca. €2,00/L, stroom
-      ca. €0,28/kWh). EV-korting: 30% t/m 2028, 25% in 2029, 0% in 2030.
+      ca. €0,28/kWh). EV-korting: 30% t/m 2028, 25% in 2029, 0% in 2030. Bij EV-vs-EV vergelijkingen krijgen
+      beide auto's de EV-korting.
     </p>
 
     <div class="mt-6 overflow-x-auto">
@@ -42,8 +46,8 @@ const jsonLd = [
         <thead>
           <tr class="text-left text-xs uppercase text-slate-500 border-b-2 border-slate-200">
             <th class="py-2 pr-4">Vergelijking</th>
-            <th class="py-2 pr-4">EV 2027 /jaar</th>
-            <th class="py-2 pr-4">Benzine 2027 /jaar</th>
+            <th class="py-2 pr-4">EV/PHEV 2027 /jaar</th>
+            <th class="py-2 pr-4">Andere auto 2027 /jaar</th>
             <th class="py-2">MRB-verschil /jaar</th>
           </tr>
         </thead>
@@ -53,7 +57,7 @@ const jsonLd = [
               <tr class="border-b border-slate-100">
                 <td class="py-2 pr-4 font-semibold">
                   <a href={`/vergelijk/${c.slug}/`} class="text-nl-orange hover:text-nl-orange-dark">
-                    {c.ev.merk} {c.ev.model} vs. {c.conventioneel.merk} {c.conventioneel.model}
+                    {`${c.ev.merk} ${c.ev.model}`} vs. {`${c.conventioneel.merk} ${c.conventioneel.model}`}
                   </a>
                 </td>
                 <td class="py-2 pr-4">{formatEUR(ev.jaar)}</td>

@@ -456,9 +456,10 @@ def fetch_model_groups(limit_groups):
     rows = soql(
         RES_VEHICLES,
         select="merk, handelsbenaming, count(kenteken) as cnt, min(massa_rijklaar) as minm, "
-               "avg(massa_rijklaar) as avgm, max(massa_rijklaar) as maxm",
+               "avg(massa_rijklaar) as avgm, max(massa_rijklaar) as maxm, "
+               "maximum_trekken_massa_geremd as geremd, maximum_massa_trekken_ongeremd as ongeremd",
         where="voertuigsoort='Personenauto' AND datum_eerste_toelating >= '20180101' AND massa_rijklaar IS NOT NULL",
-        group="merk, handelsbenaming",
+        group="merk, handelsbenaming, maximum_trekken_massa_geremd, maximum_massa_trekken_ongeremd",
         order="cnt DESC",
         limit=limit_groups,
     )
@@ -469,6 +470,7 @@ def fetch_model_groups(limit_groups):
             hb = (r.get("handelsbenaming") or "").strip().upper()
             cnt = int(r["cnt"])
             minm, avgm, maxm = float(r["minm"]), float(r["avgm"]), float(r["maxm"])
+            geremd, ongeremd = _num(r.get("geremd")), _num(r.get("ongeremd"))
         except (KeyError, TypeError, ValueError):
             continue
         if not merk or not hb:
@@ -496,6 +498,11 @@ def fetch_model_groups(limit_groups):
             g["minMassa"] = min(g["minMassa"], minm)
             g["maxMassa"] = max(g["maxMassa"], maxm)
             g["handelsbenamingen"].append({"hb": hb, "cnt": cnt, "avgm": avgm})
+            # trekgewicht: max van de gerapporteerde (numerieke) waarden; None = niet gerapporteerd
+            if geremd is not None:
+                g["maxGeremd"] = geremd if g.get("maxGeremd") is None else max(g["maxGeremd"], geremd)
+            if ongeremd is not None:
+                g["maxOngeremd"] = ongeremd if g.get("maxOngeremd") is None else max(g["maxOngeremd"], ongeremd)
         else:
             merged[key] = {
                 "merk": merk,
@@ -506,6 +513,8 @@ def fetch_model_groups(limit_groups):
                 "minMassa": minm,
                 "avgMassa": avgm,
                 "maxMassa": maxm,
+                "maxGeremd": geremd,
+                "maxOngeremd": ongeremd,
             }
     out = sorted(merged.values(), key=lambda g: -g["count"])
     for g in out:
@@ -622,6 +631,8 @@ def model_dict_from_group(g, fuel, kwh, liters, deeltjes, powertrains):
         },
         "variants": build_variants(g["merk"], g),
         "verbruik": {"kwhPer100km": kwh, "lPer100km": liters, "deeltjesMgKm": deeltjes},
+        # RDW trekgewicht (null = niet gerapporteerd; 0 = expliciet geen trekgewicht)
+        "trekgewicht": {"geremdKg": g.get("maxGeremd"), "ongeremdKg": g.get("maxOngeremd")},
         **({"alsoAvailableAs": also} if also else {}),
     }
 
@@ -816,6 +827,15 @@ EXTRA_COMPARISON_PAIRS = [
     ("BYD", "ATTO 3", "BYD", "ATTO 3"),
     ("RENAULT", "MEGANE", "RENAULT", "MEGANE"),
     ("PEUGEOT", "E-208", "PEUGEOT", "208"),
+    # Wave 3: high-traction 2026-2027 modellen + EV-vs-EV / PHEV-vs-EV
+    ("SKODA", "EPIQ", "SKODA", "KAMIQ"),
+    ("CUPRA", "RAVAL", "SEAT", "IBIZA"),
+    ("HYUNDAI", "INSTER", "HYUNDAI", "I10"),
+    ("OPEL", "FRONTERA", "OPEL", "CROSSLAND"),
+    ("ZEEKR", "7X", "VOLVO", "XC60"),
+    ("LEAPMOTOR", "B10", "KIA", "SPORTAGE"),
+    ("VOLVO", "EX30", "VOLVO", "EX40"),   # EV vs EV
+    ("BYD", "ATTO 2", "BYD", "ATTO 3"),   # PHEV (OVC-HEV) vs EV
 ]
 
 ENSURE_MODELS = [
@@ -892,13 +912,13 @@ def build_comparisons(ev_models):
         brand = normalize_brand(merk)
         base = canonical_base(brand, slugify(clean_model_name(brand, hb)))
         m = by_base.get((slugify(brand), base))
-        if m and m["fuel"] == "EV":
+        if m and m["fuel"] in ("EV", "PHEV"):   # PHEV-zijde (bv. BYD ATTO 2) mag ook als linkerzijde
             return m
         g = find_group_fuzzy(brand, base)
         if not g:
             return None
         res = fuel_check_cached(g)
-        if not res or res[0] != "EV":
+        if not res or res[0] not in ("EV", "PHEV"):
             return None
         built = model_dict_from_group(g, *res)
         # altijd de canonieke slug uit de einlijst gebruiken (anders 404)
@@ -918,22 +938,50 @@ def build_comparisons(ev_models):
         res = fuel_check_cached(bz)
         if res is None:
             return None
-        bz_fuel, _kwh, bz_l, _d, _pt = res
+        bz_fuel, bz_kwh, bz_l, _d, _pt = res
+        # EV-vs-EV (bv. Volvo EX30 vs EX40): alleen als het echt een ander model is
+        ev_is_ev = ev.get("fuel", "EV") == "EV"
+        if bz_fuel == "EV" and bz["baseSlug"] != ev["modelSlug"] and ev_is_ev:
+            slug = f"{ev['merkSlug']}-{ev['modelSlug']}-vs-{slugify(bz_brand)}-{bz['baseSlug']}"
+            if slug in seen_slugs:
+                return None
+            seen_slugs.add(slug)
+            return {
+                "slug": slug,
+                "ev": {
+                    "slug": ev["slug"],
+                    "merk": ev["merk"],
+                    "model": ev["model"],
+                    "massaRijklaar": ev["massaRijklaar"]["avg"],
+                    "verbruikKwhPer100km": ev["verbruik"]["kwhPer100km"] or 18.0,
+                },
+                "conventioneel": {
+                    "merk": brand_display(bz_brand),
+                    "model": display_model(bz["base"]),
+                    "massaRijklaar": int(round(bz["avgMassa"])),
+                    "brandstof": "EV",                      # beide EV: 30% korting t/m 2028
+                    "verbruikKwhPer100km": round(bz_kwh, 1) if bz_kwh else 18.0,
+                    "verbruikLPer100km": None,
+                },
+            }
         if bz_fuel not in ("BENZINE", "DIESEL", "HEV", "PHEV"):
             return None
         slug = f"{ev['merkSlug']}-{ev['modelSlug']}-vs-{slugify(bz_brand)}-{bz['baseSlug']}"
         if slug in seen_slugs:
             return None
         seen_slugs.add(slug)
+        ev_entry = {
+            "slug": ev["slug"],
+            "merk": ev["merk"],
+            "model": ev["model"],
+            "massaRijklaar": ev["massaRijklaar"]["avg"],
+            "verbruikKwhPer100km": ev["verbruik"]["kwhPer100km"] or 18.0,
+        }
+        if ev.get("fuel", "EV") != "EV":
+            ev_entry["fuel"] = ev["fuel"]   # PHEV-zijde: 100% tarief (geen EV-korting)
         return {
             "slug": slug,
-            "ev": {
-                "slug": ev["slug"],
-                "merk": ev["merk"],
-                "model": ev["model"],
-                "massaRijklaar": ev["massaRijklaar"]["avg"],
-                "verbruikKwhPer100km": ev["verbruik"]["kwhPer100km"] or 18.0,
-            },
+            "ev": ev_entry,
             "conventioneel": {
                 "merk": brand_display(bz_brand),
                 "model": display_model(bz["base"]),
@@ -944,7 +992,7 @@ def build_comparisons(ev_models):
         }
 
     for ev_merk, ev_hb, bz_merk, bz_hb in COMPARISON_PAIRS + EXTRA_COMPARISON_PAIRS:
-        if len(comparisons) >= 50:
+        if len(comparisons) >= 60:
             break
         comp = try_pair(ev_merk, ev_hb, bz_merk, bz_hb)
         if comp is not None:

@@ -162,7 +162,7 @@ const fuelBadgeClass = (fuel: string) =>
               <tr class="border-b border-slate-100">
                 <td class="py-2 pr-4 font-semibold">
                   <a href={`/auto/${m.slug}/`} class="text-nl-orange hover:text-nl-orange-dark">
-                    {m.merk} {m.model}
+                    {`${m.merk} ${m.model}`}
                   </a>
                 </td>
                 <td class="py-2 pr-4">
@@ -189,7 +189,7 @@ const fuelBadgeClass = (fuel: string) =>
             {brandComparisons.map((c) => (
               <li>
                 <a href={`/vergelijk/${c.slug}/`} class="text-nl-orange font-semibold">
-                  {c.ev.merk} {c.ev.model} vs. {c.conventioneel.merk} {c.conventioneel.model}
+                  {`${c.ev.merk} ${c.ev.model}`} vs. {`${c.conventioneel.merk} ${c.conventioneel.model}`}
                 </a>{' '}
                 — MRB-verschil 2027 (Zuid-Holland) en break-even kilometers.
               </li>

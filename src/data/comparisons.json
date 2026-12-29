@@ -848,5 +848,161 @@
    "verbruikLPer100km": 7.2,
    "brandstof": "BENZINE"
   }
+ },
+ {
+  "slug": "skoda-epiq-vs-skoda-kamiq",
+  "ev": {
+   "slug": "skoda/epiq",
+   "merk": "Škoda",
+   "model": "Epiq",
+   "massaRijklaar": 1618,
+   "verbruikKwhPer100km": 13.9
+  },
+  "conventioneel": {
+   "merk": "Škoda",
+   "model": "Kamiq",
+   "massaRijklaar": 1246,
+   "verbruikLPer100km": 4.9,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "cupra-raval-vs-seat-ibiza",
+  "ev": {
+   "slug": "cupra/raval",
+   "merk": "Cupra",
+   "model": "Raval",
+   "massaRijklaar": 1612,
+   "verbruikKwhPer100km": 14.1
+  },
+  "conventioneel": {
+   "merk": "Seat",
+   "model": "Ibiza",
+   "massaRijklaar": 1123,
+   "verbruikLPer100km": 5.8,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "hyundai-inster-vs-hyundai-i10",
+  "ev": {
+   "slug": "hyundai/inster",
+   "merk": "Hyundai",
+   "model": "Inster",
+   "massaRijklaar": 1411,
+   "verbruikKwhPer100km": 14.8
+  },
+  "conventioneel": {
+   "merk": "Hyundai",
+   "model": "I10",
+   "massaRijklaar": 1007,
+   "verbruikLPer100km": 4.3,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "opel-frontera-vs-opel-crossland",
+  "ev": {
+   "slug": "opel/frontera",
+   "merk": "Opel",
+   "model": "Frontera",
+   "massaRijklaar": 1480,
+   "verbruikKwhPer100km": 16.7
+  },
+  "conventioneel": {
+   "merk": "Opel",
+   "model": "Crossland",
+   "massaRijklaar": 1267,
+   "verbruikLPer100km": 4.7,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "dacia-spring-vs-dacia-sandero",
+  "ev": {
+   "slug": "dacia/spring",
+   "merk": "Dacia",
+   "model": "Spring",
+   "massaRijklaar": 1025,
+   "verbruikKwhPer100km": 13.7
+  },
+  "conventioneel": {
+   "merk": "Dacia",
+   "model": "Sandero",
+   "massaRijklaar": 1137,
+   "verbruikLPer100km": 6.0,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "zeekr-7x-vs-volvo-xc60",
+  "ev": {
+   "slug": "zeekr/7x",
+   "merk": "Zeekr",
+   "model": "7x",
+   "massaRijklaar": 2455,
+   "verbruikKwhPer100km": 19.1
+  },
+  "conventioneel": {
+   "merk": "Volvo",
+   "model": "XC60",
+   "massaRijklaar": 1984,
+   "verbruikLPer100km": 7.6,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "leapmotor-b10-vs-kia-sportage",
+  "ev": {
+   "slug": "leapmotor/b10",
+   "merk": "Leapmotor",
+   "model": "B10",
+   "massaRijklaar": 1912,
+   "verbruikKwhPer100km": 17.3
+  },
+  "conventioneel": {
+   "merk": "Kia",
+   "model": "Sportage",
+   "massaRijklaar": 1583,
+   "verbruikLPer100km": 7.3,
+   "brandstof": "BENZINE"
+  }
+ },
+ {
+  "slug": "volvo-ex30-vs-volvo-ex40",
+  "ev": {
+   "slug": "volvo/ex30",
+   "merk": "Volvo",
+   "model": "EX30",
+   "massaRijklaar": 1855,
+   "verbruikKwhPer100km": 17.1
+  },
+  "conventioneel": {
+   "merk": "Volvo",
+   "model": "EX40",
+   "massaRijklaar": 2075,
+   "brandstof": "EV",
+   "verbruikKwhPer100km": 17.1,
+   "verbruikLPer100km": null
+  }
+ },
+ {
+  "slug": "byd-atto-2-vs-byd-atto-3",
+  "ev": {
+   "slug": "byd/atto-2",
+   "merk": "BYD",
+   "model": "Atto 2",
+   "massaRijklaar": 1679,
+   "verbruikKwhPer100km": 17.4,
+   "fuel": "PHEV"
+  },
+  "conventioneel": {
+   "merk": "BYD",
+   "model": "Atto 3",
+   "massaRijklaar": 1825,
+   "brandstof": "EV",
+   "verbruikKwhPer100km": 16.0,
+   "verbruikLPer100km": null
+  }
  }
 ]

@@ -103,6 +103,18 @@ if (model) {
       a: `De massa rijklaar van de ${model.merk} ${model.model} ligt tussen ${model.massaRijklaar.min} en ${model.massaRijklaar.max} kg; het tarief wordt bepaald per klasse van 100 kg op basis van de massa rijklaar.`,
     },
   ];
+  // trekgewicht-FAQ alleen als RDW een trekrating rapporteert (null = onbekend, 0 = geen trekgewicht)
+  if (model.trekgewicht && model.trekgewicht.geremdKg != null) {
+    const g = model.trekgewicht.geremdKg;
+    const o = model.trekgewicht.ongeremdKg;
+    faqItems.push({
+      q: `Wat is het trekgewicht van de ${model.merk} ${model.model}?`,
+      a:
+        g === 0
+          ? `Volgens RDW Open Data heeft de ${model.merk} ${model.model} geen trekgewicht (0 kg). De MRB wordt bepaald op basis van de massa rijklaar (${model.massaRijklaar.min}–${model.massaRijklaar.max} kg), niet op het trekgewicht.`
+          : `Volgens RDW Open Data is het maximale trekgewicht van de ${model.merk} ${model.model} geremd ${g.toLocaleString('nl-NL')} kg${o != null && o > 0 ? ` en ongeremd ${o.toLocaleString('nl-NL')} kg` : ''}. De MRB wordt bepaald op basis van de massa rijklaar, niet op het trekgewicht.`,
+    });
+  }
 
   var  jsonLd = [
     breadcrumbJsonLd([
@@ -178,7 +190,7 @@ if (model) {
       <a href="/modellen/" class="hover:text-nl-orange">Modellen</a> <span aria-hidden="true">/</span>{' '}
       <a href={`/auto/${model.merkSlug}/`} class="hover:text-nl-orange">{model.merk}</a>{' '}
       <span aria-hidden="true">/</span>{' '}
-      <span class="text-slate-800 font-semibold">{model.merk} {model.model}</span>
+      <span class="text-slate-800 font-semibold">{`${model.merk} ${model.model}`}</span>
     </nav>
 
     <h1 class="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight">
@@ -189,10 +201,19 @@ if (model) {
     <!-- GEO-feitenoverzicht (2 zinnen direct boven de calculator) -->
     <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm leading-relaxed" data-geo-summary>
       <p>
-        <strong>Feiten (RDW Open Data, stand {tariffs.dataStand}):</strong> de {model.merk} {model.model} is een{' '}
+        <strong>Feiten (RDW Open Data, stand {tariffs.dataStand}):</strong> de {`${model.merk} ${model.model}`} is een{' '}
         {fuelLabel} met een massa rijklaar van <strong>{model.massaRijklaar.min}–{model.massaRijklaar.max} kg</strong>{' '}
         (gemiddeld ca. <strong>{massa} kg</strong>), {model.count.toLocaleString('nl-NL')}× geregistreerd in Nederland
-        {model.verbruik.kwhPer100km ? <span>, verbruik ca. <strong>{model.verbruik.kwhPer100km} kWh/100 km</strong></span> : ''}.
+        {model.verbruik.kwhPer100km ? <span>, verbruik ca. <strong>{model.verbruik.kwhPer100km} kWh/100 km</strong></span> : ''}
+        {model.trekgewicht?.geremdKg != null && model.trekgewicht.geremdKg > 0 && (
+          <span>
+            , max. trekgewicht geremd <strong>{model.trekgewicht.geremdKg.toLocaleString('nl-NL')} kg</strong>
+            {model.trekgewicht.ongeremdKg != null && model.trekgewicht.ongeremdKg > 0 && (
+              <span> (ongeremd {model.trekgewicht.ongeremdKg.toLocaleString('nl-NL')} kg)</span>
+            )}
+          </span>
+        )}
+        {model.trekgewicht?.geremdKg === 0 && <span>, geen trekgewicht (0 kg)</span>}.
         In 2027 betaal je daarvoor per kwartaal tussen <strong>{formatEUR(range2027.kwartaal)} (Noord-Holland)</strong> en{' '}
         <strong>{formatEUR(range2027ZH.kwartaal)} (Zuid-Holland)</strong>.
       </p>
@@ -207,24 +228,40 @@ if (model) {
         {kortingTekst} In 2027 betaal je in Zuid-Holland <strong>{formatEUR(delta2627)}/jaar meer</strong> dan in 2026
         ({formatEUR(zh2026)}/jaar in 2026 → {formatEUR(zh2027)}/jaar in 2027). In 2030 betaal je in Zuid-Holland{' '}
         <strong>{formatEUR(y2030.kwartaal)}/kwartaal ({formatEUR(y2030.jaar)}/jaar)</strong> voor deze massa.
-        {model.fuel !== 'EV' && (
-          <span>
-            {' '}
-            <a href="/plug-in-hybride/" class="text-nl-orange font-semibold">
-              Lees meer over PHEV &amp; hybride MRB →
-            </a>
-          </span>
-        )}
+        {/* PHEV/HEV: de link naar /plug-in-hybride/ staat al in de data-cta-strip direct hieronder */}
       </p>
     </div>
-    <div class="mt-3">
-      <a
-        href="#mrb-calculator"
-        data-cta-kenteken
-        class="touch-target inline-block rounded-lg bg-nl-orange px-5 py-3 text-sm font-bold text-white hover:bg-nl-orange-dark"
-        >Bereken exact op jouw kenteken →</a
-      >
-    </div>
+    <!-- AI-Overview click-magnet: hoogcontrast callout direct onder het GEO-blok (boven de calculator) -->
+    {model.fuel === 'EV' ? (
+      <div class="mt-4 rounded-xl border-2 border-nl-orange bg-orange-50 p-4 flex flex-col gap-3 md:flex-row md:items-center" data-cta-strip>
+        <p class="text-sm md:flex-1">
+          <strong>2030-sprong (Zuid-Holland): +{formatEUR(y2030.jaar - zh2027)}/jaar extra</strong> zodra de 30%
+          EV-korting vervalt in 2030 ({formatEUR(zh2027)}/jaar in 2027 → {formatEUR(y2030.jaar)}/jaar in 2030).
+        </p>
+        <a
+          href="#mrb-calculator"
+          data-cta-kenteken
+          class="touch-target inline-block rounded-lg bg-nl-orange px-5 py-3 text-sm font-bold text-white hover:bg-nl-orange-dark md:whitespace-nowrap"
+          >Bereken exact op jouw kenteken →</a
+        >
+      </div>
+    ) : (
+      <div class="mt-4 rounded-xl border-2 border-slate-400 bg-slate-100 p-4 flex flex-col gap-3 md:flex-row md:items-center" data-cta-strip>
+        <p class="text-sm md:flex-1">
+          <strong>Geen korting meer vanaf 2026 (100% tarief)</strong> voor{' '}
+          {model.fuel === 'PHEV' ? 'deze plug-in hybride (PHEV)' : 'deze hybride (HEV)'} —{' '}
+          <a href="/plug-in-hybride/" class="text-nl-orange font-semibold">lees meer over PHEV &amp; HEV MRB →</a>
+        </p>
+        <a
+          href="#mrb-calculator"
+          data-cta-kenteken
+          class="touch-target inline-block rounded-lg bg-slate-800 px-5 py-3 text-sm font-bold text-white hover:bg-slate-700 md:whitespace-nowrap"
+          >Check jouw exacte massa op kenteken →</a
+        >
+      </div>
+    )}
+
+    {/* de kenteken-CTA zit al in de data-cta-strip hierboven (EV én PHEV/HEV) */}
     <script is:inline>
       // CTA: spring naar de calculator én selecteer direct de kenteken-tab
       document.querySelectorAll('[data-cta-kenteken]').forEach(function (btn) {
@@ -243,7 +280,7 @@ if (model) {
     </div>
 
     <!-- Tabel alle 12 provincies -->
-    <h2 class="mt-12 text-2xl font-extrabold tracking-tight">Alle 12 provincies — {model.merk} {model.model} ({massa} kg)</h2>
+    <h2 class="mt-12 text-2xl font-extrabold tracking-tight">Alle 12 provincies — {`${model.merk} ${model.model}`} ({massa} kg)</h2>
     <div class="mt-4 overflow-x-auto">
       <table class="w-full text-sm border-collapse">
         <thead>
@@ -279,7 +316,7 @@ if (model) {
     {
       model.variants.length > 1 && (
         <>
-          <h2 class="mt-10 text-xl font-extrabold tracking-tight">Uitvoeringen van de {model.merk} {model.model}</h2>
+          <h2 class="mt-10 text-xl font-extrabold tracking-tight">Uitvoeringen van de {`${model.merk} ${model.model}`}</h2>
           <p class="mt-1 text-sm text-slate-600">Klik op een uitvoering om de calculator direct met dat gewicht te vullen:</p>
           <div class="mt-3 flex flex-wrap gap-2" id="variant-knoppen">
             {model.variants.map((v) => (
@@ -362,7 +399,7 @@ if (model) {
           {related.map((r) => (
             <li>
               <a href={`/auto/${r.slug}/`} class="text-nl-orange hover:text-nl-orange-dark">
-                {r.merk} {r.model}
+                {`${r.merk} ${r.model}`}
               </a>{' '}
               <span class="text-slate-500">
                 ({r.fuel}, {r.massaRijklaar.avg} kg)
