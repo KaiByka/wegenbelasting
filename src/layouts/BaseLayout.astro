@@ -37,7 +37,8 @@ const fullTitle =
 // (SEO), behalve noindex. Te lang? afknippen op een complete zin. Te kort? eenmalig een
 // kortere natuurlijke aanvulling die wél past (nooit dezelfde suffix dubbel erachter).
 function fitDesc(s: string): string {
-  if (noindex) return s;
+  // redirect-stubs (meta refresh) net als noindex-pagina's: geen lengte-padding
+  if (noindex || redirectTo) return s;
   let d = s.replace(/\s+/g, ' ').trim();
   if (escLen(d) > 160) {
     const cut = d.slice(0, 160);
@@ -74,7 +75,8 @@ const indicatiefCount = tariffs.provincies.filter((p) => p.status === 'indicatie
     <title>{fullTitle}</title>
     <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonicalUrl} />
-    {noindex && <meta name="robots" content={redirectTo ? 'noindex, follow' : 'noindex, nofollow'} />}
+    {/* redirect-stubs krijgen bewust GEEN noindex (conflicting signals): alleen canonical + meta refresh */}
+    {noindex && !redirectTo && <meta name="robots" content="noindex, nofollow" />}
     {redirectTo && <meta http-equiv="refresh" content={`0;url=${redirectTo}`} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ev-wegenbelasting.nl" />

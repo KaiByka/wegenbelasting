@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import models from '../../data/ev-models.json';
+import comparisons from '../../data/comparisons.json';
 import tariffs from '../../data/mrb-tariffs.json';
 import { calcRange, formatEUR } from '../../lib/mrb-calculator';
 import { breadcrumbJsonLd, faqJsonLd, escLen } from '../../lib/seo';
@@ -69,16 +70,33 @@ const jsonLd = [
   faqJsonLd(faqItems),
 ];
 
+// vergelijkingen waarbij dit merk betrokken is (EV-zijde óf conventionele zijde)
+const normTxt = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+const brandComparisons = comparisons.filter(
+  (c) => c.ev.slug.split('/')[0] === merkSlug || normTxt(c.conventioneel.merk) === normTxt(merk)
+);
+
 const fuelBadgeClass = (fuel: string) =>
-  fuel === 'EV' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800';
+  fuel === 'EV'
+    ? 'bg-emerald-100 text-emerald-800'
+    : fuel === 'PHEV'
+    ? 'bg-amber-100 text-amber-800'
+    : 'bg-sky-100 text-sky-800';
 ---
 
 <BaseLayout
   title={(() => {
-    const t1 = `Wegenbelasting ${merk} 2027 — alle EV & hybride modellen`;
-    if (escLen(t1) <= 65) return t1;
-    const t2 = `Wegenbelasting ${merk} 2027 — alle modellen`;
+    // SERP-CTR: starbedrag 2027 in de titel (past ie binnen 65 tekens?)
+    const t1 = `Wegenbelasting ${merk} 2027: vanaf ${formatEUR(minKw)}/kw`;
+    if (escLen(t1) <= 65) {
+      // 43–65 tekens: ' — alle modellen' past soms nog binnen de 65 (≤42 voegt BaseLayout de brand-suffix toe)
+      if (escLen(t1) > 42 && escLen(t1 + ' — alle modellen') <= 65) return t1 + ' — alle modellen';
+      return t1;
+    }
+    const t2 = `Wegenbelasting ${merk} 2027 — alle EV & hybride modellen`;
     if (escLen(t2) <= 65) return t2;
+    const t3 = `Wegenbelasting ${merk} 2027 — alle modellen`;
+    if (escLen(t3) <= 65) return t3;
     return `Wegenbelasting ${merk} 2027`;
   })()}
   description={(() => {
@@ -114,6 +132,15 @@ const fuelBadgeClass = (fuel: string) =>
         EV-modellen van {merk} krijgen 30% korting t/m 2028 (25% in 2029, 0% in 2030); PHEV en HEV/mild-hybride betalen
         vanaf 1-1-2026 het volle tarief (factor 1,00, 0% korting).
       </p>
+    </div>
+
+    <!-- CTA naar de kenteken-calculator op de homepage -->
+    <div class="mt-3">
+      <a
+        href="/#mrb-calculator"
+        class="touch-target inline-block rounded-lg bg-nl-orange px-5 py-3 text-sm font-bold text-white hover:bg-nl-orange-dark"
+        >Bereken exact op kenteken →</a
+      >
     </div>
 
     <!-- Tabel alle modellen van het merk -->
@@ -152,6 +179,30 @@ const fuelBadgeClass = (fuel: string) =>
         </tbody>
       </table>
     </div>
+
+    <!-- Vergelijkingen met dit merk -->
+    {
+      brandComparisons.length > 0 && (
+        <>
+          <h2 class="mt-10 text-2xl font-extrabold tracking-tight">Vergelijkingen met {merk}</h2>
+          <ul class="mt-3 space-y-1 text-sm">
+            {brandComparisons.map((c) => (
+              <li>
+                <a href={`/vergelijk/${c.slug}/`} class="text-nl-orange font-semibold">
+                  {c.ev.merk} {c.ev.model} vs. {c.conventioneel.merk} {c.conventioneel.model}
+                </a>{' '}
+                — MRB-verschil 2027 (Zuid-Holland) en break-even kilometers.
+              </li>
+            ))}
+            <li>
+              <a href="/vergelijkingen/" class="text-nl-orange font-semibold">
+                Alle {comparisons.length} vergelijkingen →
+              </a>
+            </li>
+          </ul>
+        </>
+      )
+    }
 
     <!-- FAQ -->
     <h2 class="mt-10 text-xl font-extrabold tracking-tight">Veelgestelde vragen</h2>

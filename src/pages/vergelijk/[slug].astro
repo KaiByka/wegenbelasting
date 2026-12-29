@@ -1,43 +1,54 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import comparisons from '../../data/comparisons.json';
+import redirects from '../../data/redirects.json';
 import { calcRange, formatEUR } from '../../lib/mrb-calculator';
-import { breadcrumbJsonLd, faqJsonLd } from '../../lib/seo';
+import { breadcrumbJsonLd, faqJsonLd, escLen } from '../../lib/seo';
 
 export function getStaticPaths() {
-  return comparisons.map((c) => ({
+  const pages = comparisons.map((c) => ({
     params: { slug: c.slug },
     props: { comp: c },
   }));
+  // redirect-stubs voor geconsolideerde /vergelijk/... URL's (zero 404, SEO-equity behouden)
+  for (const [oldPath, target] of Object.entries(redirects)) {
+    if (!oldPath.startsWith('/vergelijk/')) continue;
+    const slug = oldPath.slice('/vergelijk/'.length).replace(/\/$/, '');
+    if (comparisons.some((c) => c.slug === slug)) continue; // canoniek bestaat al
+    pages.push({ params: { slug }, props: { redirect: target } });
+  }
+  return pages;
 }
 
-const { comp } = Astro.props;
-const ev = comp.ev;
-const cv = comp.conventioneel;
+const { comp, redirect } = Astro.props;
+if (comp) {
 
-const evRange = calcRange({ massaRijklaar: ev.massaRijklaar, fuel: 'EV', provinceSlug: 'zuid-holland' });
-const cvRange = calcRange({
+var  ev = comp.ev;
+var  cv = comp.conventioneel;
+
+var  evRange = calcRange({ massaRijklaar: ev.massaRijklaar, fuel: 'EV', provinceSlug: 'zuid-holland' });
+var  cvRange = calcRange({
   massaRijklaar: cv.massaRijklaar,
   fuel: cv.brandstof === 'DIESEL' ? 'DIESEL' : 'BENZINE',
   provinceSlug: 'zuid-holland',
 });
-const ev2027 = evRange.years.find((y) => y.year === 2027)!;
-const cv2027 = cvRange.years.find((y) => y.year === 2027)!;
+var  ev2027 = evRange.years.find((y) => y.year === 2027)!;
+var  cv2027 = cvRange.years.find((y) => y.year === 2027)!;
 // evExtraMrbJaar > 0  => de EV betaalt MEER MRB (zwaarder gewicht); < 0 => de EV betaalt minder MRB
-const evExtraMrbJaar = ev2027.jaar - cv2027.jaar;
+var  evExtraMrbJaar = ev2027.jaar - cv2027.jaar;
 
-const BENZINE_PRIJS = 2.0; // €/L
-const STROOM_PRIJS = 0.28; // €/kWh
-const kwh = ev.verbruikKwhPer100km;
-const liters = cv.verbruikLPer100km;
-const kostenPer100Ev = kwh * STROOM_PRIJS;
-const kostenPer100Cv = liters * BENZINE_PRIJS;
+var  BENZINE_PRIJS = 2.0; // €/L
+var  STROOM_PRIJS = 0.28; // €/kWh
+var  kwh = ev.verbruikKwhPer100km;
+var  liters = cv.verbruikLPer100km;
+var  kostenPer100Ev = kwh * STROOM_PRIJS;
+var  kostenPer100Cv = liters * BENZINE_PRIJS;
 // brandstofvoordeel van de EV per 100 km (positief = EV tankt goedkoper)
-const brandstofVoordeelPer100 = kostenPer100Cv - kostenPer100Ev;
+var  brandstofVoordeelPer100 = kostenPer100Cv - kostenPer100Ev;
 
 // Break-even km/jaar: (meer) MRB van de EV / brandstofvoordeel per 100 km — altijd een positief geheel getal
-let breakEvenKm = 0;
-let breakEvenTekst = '';
+var  breakEvenKm = 0;
+var  breakEvenTekst = '';
 if (evExtraMrbJaar <= 0 && brandstofVoordeelPer100 >= 0) {
   breakEvenKm = 0;
   breakEvenTekst =
@@ -55,22 +66,38 @@ if (evExtraMrbJaar <= 0 && brandstofVoordeelPer100 >= 0) {
     'De EV is vanaf 0 km/jaar goedkoper op MRB; de energiekosten per km liggen wel hoger dan bij de benzineversie.';
 }
 // slider start bij break-even (>0), anders een zinvolle standaard van 15.000 km/jaar
-const sliderInitKm = breakEvenKm > 0 ? breakEvenKm : 15000;
+var  sliderInitKm = breakEvenKm > 0 ? breakEvenKm : 15000;
 
 /** Tekstuele MRB-verschil: nooit een negatief "voordeel" tonen. */
-function mrbVerschilTekst(extra: number): string {
+var  mrbVerschilTekst = function (extra: number): string {
   if (extra > 0) return `${formatEUR(extra)}/jaar meer MRB`;
   if (extra === 0) return 'gelijke MRB (€ 0 verschil)';
   return `${formatEUR(-extra)}/jaar minder MRB`;
-}
-const mrbTekst = mrbVerschilTekst(evExtraMrbJaar);
+};
+var  mrbTekst = mrbVerschilTekst(evExtraMrbJaar);
 
-const title = `${ev.merk} ${ev.model} vs. ${cv.merk} ${cv.model} — MRB 2026–2030`;
+// SERP-CTR: 'Wegenbelasting' in de titel + niet hetzelfde merk dubbel herhalen
+var  title = (() => {
+  const sameBrand = ev.merk === cv.merk;
+  const cands = sameBrand
+    ? [
+        `Wegenbelasting ${ev.merk} ${ev.model} vs. ${cv.model} (2027)`,
+        `${ev.merk} ${ev.model} vs. ${cv.model}: wegenbelasting 2027`,
+        `${ev.merk} ${ev.model} vs. ${cv.model} — MRB 2026–2030`,
+      ]
+    : [
+        `${ev.merk} ${ev.model} vs. ${cv.merk} ${cv.model}: wegenbelasting 2027`,
+        `Wegenbelasting ${ev.merk} ${ev.model} vs. ${cv.merk} ${cv.model} (2027)`,
+        `${ev.merk} ${ev.model} vs. ${cv.merk} ${cv.model} — MRB 2026–2030`,
+      ];
+  for (const c of cands) if (escLen(c) <= 65) return c;
+  return cands[cands.length - 1];
+})();
 // unakrsni linkovi: druge usporedbe s istim EV-merkem
-const related = comparisons
+var  related = comparisons
   .filter((c) => c.slug !== comp.slug && c.ev.merk === ev.merk)
   .slice(0, 5);
-const faqItems = [
+var  faqItems = [
   {
     q: `Wat is het MRB-verschil in 2027 tussen ${ev.merk} ${ev.model} en ${cv.merk} ${cv.model}?`,
     a: `In Zuid-Holland betaal je in 2027 voor de ${ev.merk} ${ev.model} ${formatEUR(ev2027.kwartaal)}/kwartaal (${formatEUR(ev2027.jaar)}/jaar) en voor de ${cv.merk} ${cv.model} ${formatEUR(cv2027.kwartaal)}/kwartaal (${formatEUR(cv2027.jaar)}/jaar). Dat is ${mrbTekst} voor de EV (de 30% EV-korting zit hierin verrekend).`,
@@ -85,7 +112,7 @@ const faqItems = [
   },
 ];
 
-const jsonLd = [
+var  jsonLd = [
   breadcrumbJsonLd([
     { name: 'Home', url: 'https://ev-wegenbelasting.nl/' },
     { name: 'Vergelijkingen', url: 'https://ev-wegenbelasting.nl/vergelijkingen/' },
@@ -93,8 +120,32 @@ const jsonLd = [
   ]),
   faqJsonLd(faqItems),
 ];
+
+}
 ---
 
+{redirect && (
+  <BaseLayout
+    title={`Doorverwezen: /vergelijk/${Astro.params.slug}/ | ev-wegenbelasting.nl`}
+    description={`Deze pagina is verplaatst naar ${redirect}.`}
+    canonical={`https://ev-wegenbelasting.nl${redirect}`}
+    redirectTo={redirect}
+  >
+    <section class="mx-auto max-w-2xl px-4 pt-16 text-center">
+      <h1 class="text-2xl font-extrabold">Pagina verplaatst</h1>
+      <p class="mt-3 text-slate-600">
+        Deze vergelijking is verhuisd. Je wordt automatisch doorgestuurd naar{' '}
+        <a href={redirect} class="text-nl-orange font-semibold">{redirect}</a>.
+      </p>
+      <p class="mt-4">
+        <a href={redirect} class="touch-target inline-block rounded-lg bg-nl-orange px-6 py-3 font-bold text-white">
+          Ga direct naar de nieuwe pagina →
+        </a>
+      </p>
+    </section>
+  </BaseLayout>
+)}
+{!redirect && (
 <BaseLayout
   title={title}
   description={`Wegenbelasting (MRB) 2027 (Zuid-Holland): ${ev.merk} ${ev.model} vs. ${cv.merk} ${cv.model} — ${mrbTekst}. ${
@@ -277,3 +328,4 @@ const jsonLd = [
     })();
   </script>
 </BaseLayout>
+)}

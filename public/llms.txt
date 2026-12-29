@@ -22,9 +22,9 @@
 - `/modellen/` — index van alle EV/PHEV/HEV modellen, gegroepeerd per merk
 - `/auto/{merk}/` — merkhub per merk (bv. /auto/tesla/, /auto/byd/, /auto/volvo/): alle modellen van dat merk met MRB 2027/2030
 - `/vergelijkingen/` — index van alle 50 vergelijkingen met MRB-verschil 2027
-- `/auto/{merk}/{model}/` — modelpagina met GEO-samenvatting, tabel alle 12 provincies, FAQ, interactieve trim-varianten. Voorbeelden: /auto/tesla/model-y/, /auto/volkswagen/id-4/, /auto/kia/ev6/, /auto/volvo/ex30/, /auto/hyundai/ioniq5/, /auto/skoda/enyaq/, /auto/bmw/ix1/, /auto/polestar/2/, /auto/mg/4/, /auto/byd/atto-3/, /auto/lynk-co/01/
+- `/auto/{merk}/{model}/` — modelpagina met GEO-samenvatting, tabel alle 12 provincies, FAQ, interactieve trim-varianten. Voorbeelden: /auto/tesla/model-y/, /auto/volkswagen/id-4/, /auto/kia/ev6/, /auto/volvo/ex30/, /auto/hyundai/ioniq-5/, /auto/skoda/enyaq/, /auto/bmw/ix1/, /auto/polestar/2/, /auto/mg/4/, /auto/byd/atto-3/, /auto/lynk-co/01/
 - `/vergelijk/{slug}/` — 50 EV-vs-benzine vergelijkingen met break-even km
-- Geconsolideerde /auto/... URL's redirecten (noindex + canonical + meta refresh) naar de nieuwe canonieke modelpagina — zie src/data/redirects.json
+- Geconsolideerde /auto/... en /vergelijk/... URL's redirecten (canonical + meta refresh, zonder noindex) naar de nieuwe canonieke pagina — zie src/data/redirects.json
 - `/provincie/{slug}/` — 12 provinciepagina's met opcenten 2026/2027 en tabel per gewichtsklasse: noord-holland, overijssel, zeeland, flevoland, utrecht, noord-brabant, limburg, drenthe, friesland, groningen, gelderland, zuid-holland
 - `/tarieven-2027/` — volledige referentietabel: alle gewichtsklassen 600–3.500 kg x 12 provincies
 - `/methodiek/` — formule, bronnen en disclaimer

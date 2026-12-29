@@ -121,6 +121,7 @@ BRAND_NORMALIZE = {
     "LYNK&CO": "LYNK & CO",
     "LYNK & CO": "LYNK & CO",
     "LYNK &CO": "LYNK & CO",
+    "VW": "VOLKSWAGEN",       # aparte 'VW' merk-rij -> volkswagen (geen eigen /auto/vw/ hub)
     "VOLKSWAGEN AG": "VOLKSWAGEN",
     "MERCEDES-BENZ AG": "MERCEDES-BENZ",
     "AUDI AG": "AUDI",
@@ -132,6 +133,7 @@ BRAND_QUERY_VARIANTS = {
     "LYNK & CO": ["LYNK&CO", "LYNK & CO", "LYNK &CO"],
     "FORD": ["FORD", "FORD-CNG-TECHNIK", "FORD CNG TECHNIK"],
     "BMW": ["BMW", "BMW I"],
+    "VOLKSWAGEN": ["VOLKSWAGEN", "VW", "VOLKSWAGEN AG"],
 }
 
 
@@ -152,7 +154,7 @@ def normalize_brand(merk):
 
 
 BRAND_DISPLAY = {
-    "BMW": "BMW", "MG": "MG", "BYD": "BYD", "KIA": "Kia", "VW": "VW", "DS": "DS",
+    "BMW": "BMW", "MG": "MG", "BYD": "BYD", "KIA": "Kia", "VW": "Volkswagen", "DS": "DS",
     "MINI": "MINI", "AUDI": "Audi", "OPEL": "Opel", "FIAT": "Fiat", "LYNK & CO": "Lynk & Co",
     "MERCEDES-BENZ": "Mercedes-Benz", "PEUGEOT": "Peugeot", "RENAULT": "Renault",
     "VOLVO": "Volvo", "TESLA": "Tesla", "HYUNDAI": "Hyundai", "SKODA": "Škoda",
@@ -210,6 +212,20 @@ MERGE_MAP = {
     "volvo|s60-t8-twin-engine": "s60", "volvo|s90-t8-twin-engine": "s90", "volvo|v90-t8-twin-engine": "v90",
     "porsche|macan-4": "macan", "porsche|macan-4s": "macan",
     "renault|arkana-megane-conquest": "arkana",
+    # Wave 2-consolidatie: duplicate/trim-varianten -> ene canonieke modelpagina
+    "hyundai|ioniq5": "ioniq-5",                       # Ioniq5 vs Ioniq 5 (spatie) -> ioniq-5
+    "cupra|leon-sp": "leon",
+    "seat|leon-sp": "leon-sportstourer",
+    "mini|aceman-se": "aceman",
+    "mercedes-benz|amg-gle": "gle", "mercedes-benz|amg-gle-53-4matic": "gle",
+    "skoda|enyaq-rs": "enyaq",
+    "porsche|macan-gts": "macan", "porsche|macan-turbo": "macan",
+    "ds|3-crossback": "3", "ds|7-crossback": "7",
+}
+
+# Cross-brand merges: (merk, stam) -> (canoniek merk, canonieke stam)
+CROSS_GROUP_MERGE = {
+    ("SEAT", "cupra-leon-sportstourer"): ("CUPRA", "leon"),
 }
 
 # Generieke trim-suffix regels bovenop MERGE_MAP
@@ -310,11 +326,16 @@ def clean_model_name(merk, handelsbenaming):
 
 KNOWN_ACRONYMS = {"E-TRON", "GTI", "GTD", "AMG", "RS", "EV", "PHEV", "HEV", "SUV", "GT", "S", "X", "Q",
                     "GLC", "GLA", "GLE", "GLB", "GLS", "EQA", "EQB", "EQC", "EQE", "EQS", "GTE", "XCEED",
-                    "CR-V", "HR-V", "ID", "QASHQAI"}
+                    "CR-V", "HR-V", "ID"}
+
+# Vaste display-casing (voorkomt regressies als C-hr / Mach-e / QASHQAI)
+DISPLAY_FIXES = {"C-HR": "C-HR", "MACH-E": "Mach-E", "QASHQAI": "Qashqai"}
 
 
 def display_token(tok):
     t = tok.upper()
+    if t in DISPLAY_FIXES:
+        return DISPLAY_FIXES[t]
     if t in KNOWN_ACRONYMS:
         return t
     if re.fullmatch(r"I[X]?\d?[A-Z]?", t) and len(t) <= 4 and t != "ID":  # I3->i3, I4->i4, IX->iX, I3S->i3s
@@ -457,6 +478,10 @@ def fetch_model_groups(limit_groups):
         base_disp = clean_model_name(merk, hb)
         base = canonical_base(merk, slugify(base_disp))
         disp = canonical_base(merk, slugify(base_disp))
+        # cross-brand merge (bv. Seat "Cupra Leon Sportstourer" -> Cupra Leon)
+        if (merk, disp) in CROSS_GROUP_MERGE:
+            merk, disp = CROSS_GROUP_MERGE[(merk, disp)]
+            base = disp
         key = (merk, disp)
         canon_slug = disp.lower()
         if (merk.lower(), canon_slug) in EXCLUDE_EXACT or canon_slug in EXCLUDE_BASES:

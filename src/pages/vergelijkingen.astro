@@ -44,7 +44,7 @@ const jsonLd = [
             <th class="py-2 pr-4">Vergelijking</th>
             <th class="py-2 pr-4">EV 2027 /jaar</th>
             <th class="py-2 pr-4">Benzine 2027 /jaar</th>
-            <th class="py-2">MRB-voordeel /jaar</th>
+            <th class="py-2">MRB-verschil /jaar</th>
           </tr>
         </thead>
         <tbody>
@@ -58,7 +58,13 @@ const jsonLd = [
                 </td>
                 <td class="py-2 pr-4">{formatEUR(ev.jaar)}</td>
                 <td class="py-2 pr-4">{formatEUR(cv.jaar)}</td>
-                <td class="py-2 font-semibold text-emerald-700">{formatEUR(diff)}</td>
+                <td
+                  class={`py-2 font-semibold ${
+                    diff > 0 ? 'text-emerald-700' : diff < 0 ? 'text-rose-600' : 'text-slate-600'
+                  }`}
+                >
+                  {diff > 0 ? `+${formatEUR(diff)} voordeel` : diff < 0 ? `−${formatEUR(-diff)} duurder` : '€ 0'}
+                </td>
               </tr>
             ))
           }

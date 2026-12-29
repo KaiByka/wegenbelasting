@@ -514,7 +514,7 @@
   "ev": {
    "slug": "ford/mustang-mach-e",
    "merk": "Ford",
-   "model": "Mustang Mach-e",
+   "model": "Mustang Mach-E",
    "massaRijklaar": 2134,
    "verbruikKwhPer100km": 17.6
   },
@@ -537,7 +537,7 @@
   },
   "conventioneel": {
    "merk": "Nissan",
-   "model": "QASHQAI",
+   "model": "Qashqai",
    "massaRijklaar": 1397,
    "verbruikLPer100km": 7.0,
    "brandstof": "BENZINE"
@@ -554,7 +554,7 @@
   },
   "conventioneel": {
    "merk": "Nissan",
-   "model": "QASHQAI",
+   "model": "Qashqai",
    "massaRijklaar": 1397,
    "verbruikLPer100km": 7.0,
    "brandstof": "BENZINE"

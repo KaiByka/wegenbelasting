@@ -402,7 +402,7 @@
   "slug": "toyota/c-hr",
   "merk": "Toyota",
   "merkSlug": "toyota",
-  "model": "C-hr",
+  "model": "C-HR",
   "modelSlug": "c-hr",
   "fuel": "HEV",
   "count": 39165,
@@ -779,11 +779,11 @@
   "model": "Enyaq",
   "modelSlug": "enyaq",
   "fuel": "EV",
-  "count": 26484,
+  "count": 27389,
   "massaRijklaar": {
    "min": 1937,
-   "avg": 2076,
-   "max": 2162
+   "avg": 2082,
+   "max": 2264
   },
   "variants": [
    {
@@ -805,6 +805,10 @@
    {
     "label": "Gemiddeld",
     "massaRijklaar": 2076
+   },
+   {
+    "label": "Enyaq RS",
+    "massaRijklaar": 2252
    }
   ],
   "verbruik": {
@@ -2498,6 +2502,53 @@
   }
  },
  {
+  "slug": "seat/leon-sportstourer",
+  "merk": "Seat",
+  "merkSlug": "seat",
+  "model": "Leon Sportstourer",
+  "modelSlug": "leon-sportstourer",
+  "fuel": "PHEV",
+  "count": 10219,
+  "massaRijklaar": {
+   "min": 1242,
+   "avg": 1484,
+   "max": 1716
+  },
+  "variants": [
+   {
+    "label": "Leon Sportstourer",
+    "massaRijklaar": 1420
+   },
+   {
+    "label": "Leon SP",
+    "massaRijklaar": 1389
+   },
+   {
+    "label": "Leon SP E-HYBRID150",
+    "massaRijklaar": 1693
+   },
+   {
+    "label": "Gemiddeld",
+    "massaRijklaar": 1507
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 12.0,
+   "lPer100km": 4.9,
+   "deeltjesMgKm": null
+  },
+  "alsoAvailableAs": [
+   {
+    "fuel": "BENZINE",
+    "count": 38
+   },
+   {
+    "fuel": "HEV",
+    "count": 14
+   }
+  ]
+ },
+ {
   "slug": "renault/austral",
   "merk": "Renault",
   "merkSlug": "renault",
@@ -2589,22 +2640,30 @@
   }
  },
  {
-  "slug": "hyundai/ioniq5",
+  "slug": "hyundai/ioniq-5",
   "merk": "Hyundai",
   "merkSlug": "hyundai",
   "model": "Ioniq 5",
-  "modelSlug": "ioniq5",
+  "modelSlug": "ioniq-5",
   "fuel": "EV",
-  "count": 9647,
+  "count": 9651,
   "massaRijklaar": {
    "min": 1905,
    "avg": 2009,
-   "max": 2185
+   "max": 2215
   },
   "variants": [
    {
     "label": "Ioniq 5",
-    "massaRijklaar": 2009
+    "massaRijklaar": 2185
+   },
+   {
+    "label": "Ioniq 5 EV",
+    "massaRijklaar": 2065
+   },
+   {
+    "label": "Gemiddeld",
+    "massaRijklaar": 2146
    }
   ],
   "verbruik": {
@@ -3321,49 +3380,6 @@
   ]
  },
  {
-  "slug": "seat/leon-sp",
-  "merk": "Seat",
-  "merkSlug": "seat",
-  "model": "Leon SP",
-  "modelSlug": "leon-sp",
-  "fuel": "PHEV",
-  "count": 7576,
-  "massaRijklaar": {
-   "min": 1314,
-   "avg": 1507,
-   "max": 1716
-  },
-  "variants": [
-   {
-    "label": "Leon SP",
-    "massaRijklaar": 1389
-   },
-   {
-    "label": "Leon SP E-HYBRID150",
-    "massaRijklaar": 1693
-   },
-   {
-    "label": "Gemiddeld",
-    "massaRijklaar": 1507
-   }
-  ],
-  "verbruik": {
-   "kwhPer100km": 12.0,
-   "lPer100km": 5.0,
-   "deeltjesMgKm": null
-  },
-  "alsoAvailableAs": [
-   {
-    "fuel": "BENZINE",
-    "count": 16
-   },
-   {
-    "fuel": "HEV",
-    "count": 14
-   }
-  ]
- },
- {
   "slug": "hyundai/inster",
   "merk": "Hyundai",
   "merkSlug": "hyundai",
@@ -3392,7 +3408,7 @@
   "slug": "ford/mustang-mach-e",
   "merk": "Ford",
   "merkSlug": "ford",
-  "model": "Mustang Mach-e",
+  "model": "Mustang Mach-E",
   "modelSlug": "mustang-mach-e",
   "fuel": "EV",
   "count": 7354,
@@ -3542,6 +3558,168 @@
    {
     "fuel": "BENZINE",
     "count": 22
+   }
+  ]
+ },
+ {
+  "slug": "cupra/leon",
+  "merk": "Cupra",
+  "merkSlug": "cupra",
+  "model": "Leon",
+  "modelSlug": "leon",
+  "fuel": "PHEV",
+  "count": 6195,
+  "massaRijklaar": {
+   "min": 1364,
+   "avg": 1674,
+   "max": 1756
+  },
+  "variants": [
+   {
+    "label": "Leon E-HYBRID180",
+    "massaRijklaar": 1665
+   },
+   {
+    "label": "Leon E-HYBRID150",
+    "massaRijklaar": 1651
+   },
+   {
+    "label": "Leon",
+    "massaRijklaar": 1443
+   },
+   {
+    "label": "Leon E-HYBRID200",
+    "massaRijklaar": 1708
+   },
+   {
+    "label": "Gemiddeld",
+    "massaRijklaar": 1640
+   },
+   {
+    "label": "Cupra Leon Sportstourer",
+    "massaRijklaar": 1717
+   },
+   {
+    "label": "Leon SP E-HYBRID180",
+    "massaRijklaar": 1708
+   },
+   {
+    "label": "Leon SP E-HYBRID150",
+    "massaRijklaar": 1704
+   },
+   {
+    "label": "Leon SP E-HYBRID200",
+    "massaRijklaar": 1756
+   },
+   {
+    "label": "Leon SP",
+    "massaRijklaar": 1470
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": null,
+   "lPer100km": 6.0,
+   "deeltjesMgKm": null
+  },
+  "alsoAvailableAs": [
+   {
+    "fuel": "HEV",
+    "count": 6
+   }
+  ]
+ },
+ {
+  "slug": "mercedes-benz/gle",
+  "merk": "Mercedes-Benz",
+  "merkSlug": "mercedes-benz",
+  "model": "GLE",
+  "modelSlug": "gle",
+  "fuel": "PHEV",
+  "count": 6134,
+  "massaRijklaar": {
+   "min": 2150,
+   "avg": 2589,
+   "max": 2995
+  },
+  "variants": [
+   {
+    "label": "GLE 350 E 4MATic",
+    "massaRijklaar": 2605
+   },
+   {
+    "label": "GLE 400 E 4MATic",
+    "massaRijklaar": 2654
+   },
+   {
+    "label": "GLE 450 4MATic",
+    "massaRijklaar": 2222
+   },
+   {
+    "label": "GLE 350 E 4MATic Coupe",
+    "massaRijklaar": 2625
+   },
+   {
+    "label": "GLE 400 E 4MATic Coupe",
+    "massaRijklaar": 2684
+   },
+   {
+    "label": "GLE 450 E 4MATic",
+    "massaRijklaar": 2772
+   },
+   {
+    "label": "AMG GLE 53 Hybrid",
+    "massaRijklaar": 2800
+   },
+   {
+    "label": "AMG GLE 53 Hybrid Coupe",
+    "massaRijklaar": 2780
+   },
+   {
+    "label": "AMG GLE 43",
+    "massaRijklaar": 2224
+   },
+   {
+    "label": "AMG GLE 63",
+    "massaRijklaar": 2353
+   },
+   {
+    "label": "Gemiddeld",
+    "massaRijklaar": 2757
+   },
+   {
+    "label": "AMG GLE 53 4MATic+",
+    "massaRijklaar": 2308
+   },
+   {
+    "label": "AMG GLE 53 4MATic+ Coupe",
+    "massaRijklaar": 2327
+   },
+   {
+    "label": "AMG GLE 53 Hybrid 4MATic+",
+    "massaRijklaar": 2813
+   },
+   {
+    "label": "AMG GLE 53 S 4MATic+",
+    "massaRijklaar": 2307
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 26.5,
+   "lPer100km": 8.9,
+   "deeltjesMgKm": 0.0
+  },
+  "alsoAvailableAs": [
+   {
+    "fuel": "BENZINE",
+    "count": 9
+   },
+   {
+    "fuel": "HEV",
+    "count": 8
+   },
+   {
+    "fuel": "PHEV",
+    "count": 5
    }
   ]
  },
@@ -4176,57 +4354,61 @@
   ]
  },
  {
-  "slug": "mercedes-benz/gle",
-  "merk": "Mercedes-Benz",
-  "merkSlug": "mercedes-benz",
-  "model": "GLE",
-  "modelSlug": "gle",
-  "fuel": "PHEV",
-  "count": 4362,
+  "slug": "porsche/macan",
+  "merk": "Porsche",
+  "merkSlug": "porsche",
+  "model": "Macan",
+  "modelSlug": "macan",
+  "fuel": "EV",
+  "count": 4567,
   "massaRijklaar": {
-   "min": 2150,
-   "avg": 2563,
-   "max": 2995
+   "min": 1845,
+   "avg": 2175,
+   "max": 2514
   },
   "variants": [
    {
-    "label": "GLE 350 E 4MATic",
-    "massaRijklaar": 2605
+    "label": "Macan",
+    "massaRijklaar": 1973
    },
    {
-    "label": "GLE 400 E 4MATic",
-    "massaRijklaar": 2654
+    "label": "Macan 4",
+    "massaRijklaar": 2405
    },
    {
-    "label": "GLE 450 4MATic",
-    "massaRijklaar": 2222
+    "label": "Macan S",
+    "massaRijklaar": 1954
    },
    {
-    "label": "GLE 350 E 4MATic Coupe",
-    "massaRijklaar": 2625
+    "label": "Macan 4s",
+    "massaRijklaar": 2420
    },
    {
-    "label": "GLE 400 E 4MATic Coupe",
-    "massaRijklaar": 2684
+    "label": "Macan S Diesel",
+    "massaRijklaar": 1955
    },
    {
-    "label": "GLE 450 E 4MATic",
-    "massaRijklaar": 2772
+    "label": "Gemiddeld",
+    "massaRijklaar": 2153
+   },
+   {
+    "label": "Macan Gts",
+    "massaRijklaar": 2146
+   },
+   {
+    "label": "Macan Turbo",
+    "massaRijklaar": 2388
    }
   ],
   "verbruik": {
-   "kwhPer100km": 26.5,
-   "lPer100km": 8.9,
+   "kwhPer100km": 19.0,
+   "lPer100km": 8.1,
    "deeltjesMgKm": 0.0
   },
   "alsoAvailableAs": [
    {
-    "fuel": "HEV",
-    "count": 8
-   },
-   {
     "fuel": "BENZINE",
-    "count": 4
+    "count": 31
    }
   ]
  },
@@ -4567,57 +4749,6 @@
   }
  },
  {
-  "slug": "porsche/macan",
-  "merk": "Porsche",
-  "merkSlug": "porsche",
-  "model": "Macan",
-  "modelSlug": "macan",
-  "fuel": "EV",
-  "count": 3595,
-  "massaRijklaar": {
-   "min": 1845,
-   "avg": 2153,
-   "max": 2514
-  },
-  "variants": [
-   {
-    "label": "Macan",
-    "massaRijklaar": 1973
-   },
-   {
-    "label": "Macan 4",
-    "massaRijklaar": 2405
-   },
-   {
-    "label": "Macan S",
-    "massaRijklaar": 1954
-   },
-   {
-    "label": "Macan 4s",
-    "massaRijklaar": 2420
-   },
-   {
-    "label": "Macan S Diesel",
-    "massaRijklaar": 1955
-   },
-   {
-    "label": "Gemiddeld",
-    "massaRijklaar": 2153
-   }
-  ],
-  "verbruik": {
-   "kwhPer100km": 19.0,
-   "lPer100km": 8.1,
-   "deeltjesMgKm": 0.0
-  },
-  "alsoAvailableAs": [
-   {
-    "fuel": "BENZINE",
-    "count": 10
-   }
-  ]
- },
- {
   "slug": "land-rover/range-rover-velar",
   "merk": "Land Rover",
   "merkSlug": "land-rover",
@@ -4758,51 +4889,33 @@
   }
  },
  {
-  "slug": "cupra/leon-sp",
-  "merk": "Cupra",
-  "merkSlug": "cupra",
-  "model": "Leon SP",
-  "modelSlug": "leon-sp",
-  "fuel": "PHEV",
-  "count": 3480,
+  "slug": "mini/aceman",
+  "merk": "MINI",
+  "merkSlug": "mini",
+  "model": "Aceman",
+  "modelSlug": "aceman",
+  "fuel": "EV",
+  "count": 3374,
   "massaRijklaar": {
-   "min": 1395,
-   "avg": 1692,
-   "max": 1756
+   "min": 1720,
+   "avg": 1758,
+   "max": 1785
   },
   "variants": [
    {
-    "label": "Leon SP E-HYBRID180",
-    "massaRijklaar": 1708
+    "label": "Aceman E",
+    "massaRijklaar": 1720
    },
    {
-    "label": "Leon SP E-HYBRID150",
-    "massaRijklaar": 1704
-   },
-   {
-    "label": "Leon SP E-HYBRID200",
-    "massaRijklaar": 1756
-   },
-   {
-    "label": "Leon SP",
-    "massaRijklaar": 1470
-   },
-   {
-    "label": "Gemiddeld",
-    "massaRijklaar": 1692
+    "label": "Aceman SE",
+    "massaRijklaar": 1785
    }
   ],
   "verbruik": {
-   "kwhPer100km": null,
-   "lPer100km": 6.0,
+   "kwhPer100km": 14.3,
+   "lPer100km": null,
    "deeltjesMgKm": null
-  },
-  "alsoAvailableAs": [
-   {
-    "fuel": "HEV",
-    "count": 3
-   }
-  ]
+  }
  },
  {
   "slug": "tesla/model-x",
@@ -5205,6 +5318,45 @@
   }
  },
  {
+  "slug": "ds/7",
+  "merk": "DS",
+  "merkSlug": "ds",
+  "model": "7",
+  "modelSlug": "7",
+  "fuel": "PHEV",
+  "count": 2777,
+  "massaRijklaar": {
+   "min": 1493,
+   "avg": 1746,
+   "max": 2021
+  },
+  "variants": [
+   {
+    "label": "7",
+    "massaRijklaar": 1876
+   },
+   {
+    "label": "7 Crossback",
+    "massaRijklaar": 1690
+   },
+   {
+    "label": "Gemiddeld",
+    "massaRijklaar": 1691
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 18.1,
+   "lPer100km": 1.2,
+   "deeltjesMgKm": null
+  },
+  "alsoAvailableAs": [
+   {
+    "fuel": "BENZINE",
+    "count": 11
+   }
+  ]
+ },
+ {
   "slug": "renault/4",
   "merk": "Renault",
   "merkSlug": "renault",
@@ -5255,6 +5407,45 @@
   }
  },
  {
+  "slug": "ds/3",
+  "merk": "DS",
+  "merkSlug": "ds",
+  "model": "3",
+  "modelSlug": "3",
+  "fuel": "EV",
+  "count": 2706,
+  "massaRijklaar": {
+   "min": 1049,
+   "avg": 1378,
+   "max": 1625
+  },
+  "variants": [
+   {
+    "label": "3",
+    "massaRijklaar": 1273
+   },
+   {
+    "label": "Gemiddeld",
+    "massaRijklaar": 1329
+   },
+   {
+    "label": "3 Crossback",
+    "massaRijklaar": 1414
+   }
+  ],
+  "verbruik": {
+   "kwhPer100km": 15.4,
+   "lPer100km": 4.3,
+   "deeltjesMgKm": 0.0
+  },
+  "alsoAvailableAs": [
+   {
+    "fuel": "BENZINE",
+    "count": 25
+   }
+  ]
+ },
+ {
   "slug": "porsche/panamera",
   "merk": "Porsche",
   "merkSlug": "porsche",
@@ -5302,37 +5493,6 @@
    {
     "fuel": "BENZINE",
     "count": 4
-   }
-  ]
- },
- {
-  "slug": "seat/leon-sportstourer",
-  "merk": "Seat",
-  "merkSlug": "seat",
-  "model": "Leon Sportstourer",
-  "modelSlug": "leon-sportstourer",
-  "fuel": "PHEV",
-  "count": 2643,
-  "massaRijklaar": {
-   "min": 1242,
-   "avg": 1420,
-   "max": 1658
-  },
-  "variants": [
-   {
-    "label": "Leon Sportstourer",
-    "massaRijklaar": 1420
-   }
-  ],
-  "verbruik": {
-   "kwhPer100km": null,
-   "lPer100km": 4.9,
-   "deeltjesMgKm": null
-  },
-  "alsoAvailableAs": [
-   {
-    "fuel": "BENZINE",
-    "count": 22
    }
   ]
  },
@@ -5658,53 +5818,6 @@
    {
     "fuel": "HEV",
     "count": 11
-   }
-  ]
- },
- {
-  "slug": "cupra/leon",
-  "merk": "Cupra",
-  "merkSlug": "cupra",
-  "model": "Leon",
-  "modelSlug": "leon",
-  "fuel": "PHEV",
-  "count": 2290,
-  "massaRijklaar": {
-   "min": 1364,
-   "avg": 1640,
-   "max": 1708
-  },
-  "variants": [
-   {
-    "label": "Leon E-HYBRID180",
-    "massaRijklaar": 1665
-   },
-   {
-    "label": "Leon E-HYBRID150",
-    "massaRijklaar": 1651
-   },
-   {
-    "label": "Leon",
-    "massaRijklaar": 1443
-   },
-   {
-    "label": "Leon E-HYBRID200",
-    "massaRijklaar": 1708
-   },
-   {
-    "label": "Gemiddeld",
-    "massaRijklaar": 1640
-   }
-  ],
-  "verbruik": {
-   "kwhPer100km": null,
-   "lPer100km": 6.0,
-   "deeltjesMgKm": null
-  },
-  "alsoAvailableAs": [
-   {
-    "fuel": "HEV",
-    "count": 3
    }
   ]
  },
@@ -6057,31 +6170,6 @@
   }
  },
  {
-  "slug": "mini/aceman-se",
-  "merk": "MINI",
-  "merkSlug": "mini",
-  "model": "Aceman SE",
-  "modelSlug": "aceman-se",
-  "fuel": "EV",
-  "count": 1992,
-  "massaRijklaar": {
-   "min": 1785,
-   "avg": 1785,
-   "max": 1785
-  },
-  "variants": [
-   {
-    "label": "Aceman SE",
-    "massaRijklaar": 1785
-   }
-  ],
-  "verbruik": {
-   "kwhPer100km": 14.4,
-   "lPer100km": null,
-   "deeltjesMgKm": null
-  }
- },
- {
   "slug": "byd/dolphin",
   "merk": "BYD",
   "merkSlug": "byd",
@@ -6113,41 +6201,6 @@
    "lPer100km": null,
    "deeltjesMgKm": null
   }
- },
- {
-  "slug": "ds/7-crossback",
-  "merk": "DS",
-  "merkSlug": "ds",
-  "model": "7 Crossback",
-  "modelSlug": "7-crossback",
-  "fuel": "PHEV",
-  "count": 1951,
-  "massaRijklaar": {
-   "min": 1493,
-   "avg": 1691,
-   "max": 2021
-  },
-  "variants": [
-   {
-    "label": "7 Crossback",
-    "massaRijklaar": 1690
-   },
-   {
-    "label": "Gemiddeld",
-    "massaRijklaar": 1691
-   }
-  ],
-  "verbruik": {
-   "kwhPer100km": 15.8,
-   "lPer100km": 5.5,
-   "deeltjesMgKm": null
-  },
-  "alsoAvailableAs": [
-   {
-    "fuel": "BENZINE",
-    "count": 11
-   }
-  ]
  },
  {
   "slug": "toyota/prius",
@@ -6498,41 +6551,6 @@
   }
  },
  {
-  "slug": "ds/3-crossback",
-  "merk": "DS",
-  "merkSlug": "ds",
-  "model": "3 Crossback",
-  "modelSlug": "3-crossback",
-  "fuel": "EV",
-  "count": 1549,
-  "massaRijklaar": {
-   "min": 1245,
-   "avg": 1415,
-   "max": 1625
-  },
-  "variants": [
-   {
-    "label": "3 Crossback",
-    "massaRijklaar": 1414
-   },
-   {
-    "label": "Gemiddeld",
-    "massaRijklaar": 1415
-   }
-  ],
-  "verbruik": {
-   "kwhPer100km": 17.7,
-   "lPer100km": 4.9,
-   "deeltjesMgKm": null
-  },
-  "alsoAvailableAs": [
-   {
-    "fuel": "BENZINE",
-    "count": 11
-   }
-  ]
- },
- {
   "slug": "mercedes-benz/eqs",
   "merk": "Mercedes-Benz",
   "merkSlug": "mercedes-benz",
@@ -6855,31 +6873,6 @@
   }
  },
  {
-  "slug": "mini/aceman",
-  "merk": "MINI",
-  "merkSlug": "mini",
-  "model": "Aceman",
-  "modelSlug": "aceman",
-  "fuel": "EV",
-  "count": 1382,
-  "massaRijklaar": {
-   "min": 1720,
-   "avg": 1720,
-   "max": 1720
-  },
-  "variants": [
-   {
-    "label": "Aceman E",
-    "massaRijklaar": 1720
-   }
-  ],
-  "verbruik": {
-   "kwhPer100km": 14.3,
-   "lPer100km": null,
-   "deeltjesMgKm": null
-  }
- },
- {
   "slug": "mazda/6e",
   "merk": "Mazda",
   "merkSlug": "mazda",
@@ -6903,53 +6896,6 @@
    "lPer100km": null,
    "deeltjesMgKm": null
   }
- },
- {
-  "slug": "mercedes-benz/amg-gle",
-  "merk": "Mercedes-Benz",
-  "merkSlug": "mercedes-benz",
-  "model": "AMG GLE",
-  "modelSlug": "amg-gle",
-  "fuel": "PHEV",
-  "count": 1335,
-  "massaRijklaar": {
-   "min": 2180,
-   "avg": 2757,
-   "max": 2800
-  },
-  "variants": [
-   {
-    "label": "AMG GLE 53 Hybrid",
-    "massaRijklaar": 2800
-   },
-   {
-    "label": "AMG GLE 53 Hybrid Coupe",
-    "massaRijklaar": 2780
-   },
-   {
-    "label": "AMG GLE 43",
-    "massaRijklaar": 2224
-   },
-   {
-    "label": "AMG GLE 63",
-    "massaRijklaar": 2353
-   },
-   {
-    "label": "Gemiddeld",
-    "massaRijklaar": 2757
-   }
-  ],
-  "verbruik": {
-   "kwhPer100km": null,
-   "lPer100km": 9.3,
-   "deeltjesMgKm": 0.0
-  },
-  "alsoAvailableAs": [
-   {
-    "fuel": "BENZINE",
-    "count": 5
-   }
-  ]
  },
  {
   "slug": "citroen/c5-x",
@@ -7421,41 +7367,6 @@
   }
  },
  {
-  "slug": "ds/3",
-  "merk": "DS",
-  "merkSlug": "ds",
-  "model": "3",
-  "modelSlug": "3",
-  "fuel": "EV",
-  "count": 1157,
-  "massaRijklaar": {
-   "min": 1049,
-   "avg": 1329,
-   "max": 1625
-  },
-  "variants": [
-   {
-    "label": "3",
-    "massaRijklaar": 1273
-   },
-   {
-    "label": "Gemiddeld",
-    "massaRijklaar": 1329
-   }
-  ],
-  "verbruik": {
-   "kwhPer100km": 15.4,
-   "lPer100km": 4.3,
-   "deeltjesMgKm": 0.0
-  },
-  "alsoAvailableAs": [
-   {
-    "fuel": "BENZINE",
-    "count": 14
-   }
-  ]
- },
- {
   "slug": "lexus/rx450h",
   "merk": "Lexus",
   "merkSlug": "lexus",
@@ -7846,31 +7757,6 @@
   }
  },
  {
-  "slug": "skoda/enyaq-rs",
-  "merk": "Škoda",
-  "merkSlug": "skoda",
-  "model": "Enyaq RS",
-  "modelSlug": "enyaq-rs",
-  "fuel": "EV",
-  "count": 905,
-  "massaRijklaar": {
-   "min": 2235,
-   "avg": 2252,
-   "max": 2264
-  },
-  "variants": [
-   {
-    "label": "Enyaq RS",
-    "massaRijklaar": 2252
-   }
-  ],
-  "verbruik": {
-   "kwhPer100km": 16.6,
-   "lPer100km": null,
-   "deeltjesMgKm": null
-  }
- },
- {
   "slug": "omoda/5",
   "merk": "Omoda",
   "merkSlug": "omoda",
@@ -8136,34 +8022,9 @@
   }
  },
  {
-  "slug": "ds/7",
-  "merk": "DS",
-  "merkSlug": "ds",
-  "model": "7",
-  "modelSlug": "7",
-  "fuel": "PHEV",
-  "count": 826,
-  "massaRijklaar": {
-   "min": 1585,
-   "avg": 1876,
-   "max": 1960
-  },
-  "variants": [
-   {
-    "label": "7",
-    "massaRijklaar": 1876
-   }
-  ],
-  "verbruik": {
-   "kwhPer100km": 18.1,
-   "lPer100km": 1.2,
-   "deeltjesMgKm": null
-  }
- },
- {
-  "slug": "vw/tiguan",
-  "merk": "VW",
-  "merkSlug": "vw",
+  "slug": "volkswagen/tiguan",
+  "merk": "Volkswagen",
+  "merkSlug": "volkswagen",
   "model": "Tiguan",
   "modelSlug": "tiguan",
   "fuel": "PHEV",
@@ -9374,9 +9235,9 @@
   }
  },
  {
-  "slug": "vw/golf",
-  "merk": "VW",
-  "merkSlug": "vw",
+  "slug": "volkswagen/golf",
+  "merk": "Volkswagen",
+  "merkSlug": "volkswagen",
   "model": "Golf",
   "modelSlug": "golf",
   "fuel": "HEV",
@@ -9502,41 +9363,6 @@
    {
     "fuel": "BENZINE",
     "count": 16
-   }
-  ]
- },
- {
-  "slug": "porsche/macan-gts",
-  "merk": "Porsche",
-  "merkSlug": "porsche",
-  "model": "Macan Gts",
-  "modelSlug": "macan-gts",
-  "fuel": "EV",
-  "count": 507,
-  "massaRijklaar": {
-   "min": 1945,
-   "avg": 2135,
-   "max": 2470
-  },
-  "variants": [
-   {
-    "label": "Macan Gts",
-    "massaRijklaar": 2146
-   },
-   {
-    "label": "Gemiddeld",
-    "massaRijklaar": 2135
-   }
-  ],
-  "verbruik": {
-   "kwhPer100km": 19.5,
-   "lPer100km": 9.2,
-   "deeltjesMgKm": 0.0
-  },
-  "alsoAvailableAs": [
-   {
-    "fuel": "BENZINE",
-    "count": 11
    }
   ]
  },
@@ -9680,41 +9506,6 @@
   }
  },
  {
-  "slug": "porsche/macan-turbo",
-  "merk": "Porsche",
-  "merkSlug": "porsche",
-  "model": "Macan Turbo",
-  "modelSlug": "macan-turbo",
-  "fuel": "EV",
-  "count": 465,
-  "massaRijklaar": {
-   "min": 2000,
-   "avg": 2389,
-   "max": 2480
-  },
-  "variants": [
-   {
-    "label": "Macan Turbo",
-    "massaRijklaar": 2388
-   },
-   {
-    "label": "Gemiddeld",
-    "massaRijklaar": 2389
-   }
-  ],
-  "verbruik": {
-   "kwhPer100km": 19.8,
-   "lPer100km": 9.7,
-   "deeltjesMgKm": 0.0
-  },
-  "alsoAvailableAs": [
-   {
-    "fuel": "BENZINE",
-    "count": 10
-   }
-  ]
- },
- {
   "slug": "polestar/3",
   "merk": "Polestar",
   "merkSlug": "polestar",
@@ -9790,53 +9581,6 @@
   }
  },
  {
-  "slug": "mercedes-benz/amg-gle-53-4matic",
-  "merk": "Mercedes-Benz",
-  "merkSlug": "mercedes-benz",
-  "model": "AMG GLE 53 4MATic+",
-  "modelSlug": "amg-gle-53-4matic",
-  "fuel": "HEV",
-  "count": 437,
-  "massaRijklaar": {
-   "min": 2305,
-   "avg": 2347,
-   "max": 2815
-  },
-  "variants": [
-   {
-    "label": "AMG GLE 53 4MATic+",
-    "massaRijklaar": 2308
-   },
-   {
-    "label": "AMG GLE 53 4MATic+ Coupe",
-    "massaRijklaar": 2327
-   },
-   {
-    "label": "AMG GLE 53 Hybrid 4MATic+",
-    "massaRijklaar": 2813
-   },
-   {
-    "label": "AMG GLE 53 S 4MATic+",
-    "massaRijklaar": 2307
-   },
-   {
-    "label": "Gemiddeld",
-    "massaRijklaar": 2347
-   }
-  ],
-  "verbruik": {
-   "kwhPer100km": null,
-   "lPer100km": 9.4,
-   "deeltjesMgKm": null
-  },
-  "alsoAvailableAs": [
-   {
-    "fuel": "PHEV",
-    "count": 5
-   }
-  ]
- },
- {
   "slug": "bmw/xm-50e",
   "merk": "BMW",
   "merkSlug": "bmw",
@@ -9908,31 +9652,6 @@
   "verbruik": {
    "kwhPer100km": 13.9,
    "lPer100km": null,
-   "deeltjesMgKm": null
-  }
- },
- {
-  "slug": "seat/cupra-leon-sportstourer",
-  "merk": "Seat",
-  "merkSlug": "seat",
-  "model": "Cupra Leon Sportstourer",
-  "modelSlug": "cupra-leon-sportstourer",
-  "fuel": "PHEV",
-  "count": 425,
-  "massaRijklaar": {
-   "min": 1658,
-   "avg": 1717,
-   "max": 1717
-  },
-  "variants": [
-   {
-    "label": "Cupra Leon Sportstourer",
-    "massaRijklaar": 1717
-   }
-  ],
-  "verbruik": {
-   "kwhPer100km": null,
-   "lPer100km": 1.6,
    "deeltjesMgKm": null
   }
  },
@@ -10077,39 +9796,6 @@
   ],
   "verbruik": {
    "kwhPer100km": 15.9,
-   "lPer100km": null,
-   "deeltjesMgKm": null
-  }
- },
- {
-  "slug": "hyundai/ioniq-5",
-  "merk": "Hyundai",
-  "merkSlug": "hyundai",
-  "model": "Ioniq 5",
-  "modelSlug": "ioniq-5",
-  "fuel": "EV",
-  "count": 4,
-  "massaRijklaar": {
-   "min": 2065,
-   "avg": 2146,
-   "max": 2215
-  },
-  "variants": [
-   {
-    "label": "Ioniq 5",
-    "massaRijklaar": 2185
-   },
-   {
-    "label": "Ioniq 5 EV",
-    "massaRijklaar": 2065
-   },
-   {
-    "label": "Gemiddeld",
-    "massaRijklaar": 2146
-   }
-  ],
-  "verbruik": {
-   "kwhPer100km": null,
    "lPer100km": null,
    "deeltjesMgKm": null
   }

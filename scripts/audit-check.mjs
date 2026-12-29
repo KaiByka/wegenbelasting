@@ -154,8 +154,9 @@ for (const f of htmlFiles) {
 
   const c = html.match(/<link rel="canonical" href="([^"]+)"/);
   const isNoindex = /noindex/.test(html);
-  if (c && !isNoindex) {
-    // noindex stranice (privacy, 404) namjerno nisu u sitemapu — preskoči
+  const isRedirectStub = html.includes('http-equiv="refresh"');
+  if (c && !isNoindex && !isRedirectStub) {
+    // noindex stranice (privacy, 404) i redirect-stubs namjerno nisu u sitemapu — preskoči
     const inSitemap = sitemapUrls.has(c[1]);
     if (c[1].endsWith('/') && c[1].startsWith('https://ev-wegenbelasting.nl/') && inSitemap) canonicalOk++;
     else canonicalBad.push(`${rel} -> ${c[1]}`);
@@ -251,7 +252,8 @@ const comps = JSON.parse(readFileSync(join(ROOT, 'src/data/comparisons.json'), '
   for (const f of htmlFiles) {
     const html = readFileSync(f, 'utf8');
     const rel = '/' + relative(DIST, f).replace(/\\/g, '/').replace('index.html', '');
-    if (/noindex/.test(html)) continue; // 404/privacy izuzete iz SEO provjera
+    // 404/privacy én redirect-stubs (meta refresh) zijn uitgezonderd van de SEO-controles
+    if (/noindex/.test(html) || html.includes('http-equiv="refresh"')) continue;
     const t = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
     const d = html.match(/name="description" content="([^"]*)"/)?.[1] ?? '';
     if (t.length < 40 || t.length > 65) badTitle.push(`${rel} (${t.length})`);
@@ -400,7 +402,7 @@ check('DIST: og:image fajl postoji', existsSync(join(DIST, 'og-default.png')));
   const descBad = [];
   for (const f of htmlFiles) {
     const html = readFileSync(f, 'utf8');
-    if (/noindex/.test(html)) continue;
+    if (/noindex/.test(html) || html.includes('http-equiv="refresh"')) continue;
     const d = html.match(/name="description" content="([^"]*)"/)?.[1] ?? '';
     const count = (d.match(/Gratis en onafhankelijk\./g) || []).length;
     if (count > 1) descBad.push(relative(DIST, f) + ' (dubbele filler x' + count + ')');
@@ -418,6 +420,31 @@ check('DIST: og:image fajl postoji', existsSync(join(DIST, 'og-default.png')));
     if (km.includes('-')) negBe.push(rel + ' (negatieve km ' + km + ')');
   }
   check('Vergelijk: 0 negatieve break-even/bedragen op /vergelijk/*', negBe.length === 0, negBe.slice(0, 5).join('; ') || 'OK');
+
+  // geen "€ -" / "€ -" (negatieve bedragen) op homepage en vergelijkingen-index
+  const negHome = [];
+  for (const f of [join(DIST, 'index.html'), join(DIST, 'vergelijkingen', 'index.html')]) {
+    const html = readFileSync(f, 'utf8');
+    if (/€\s*-\s*\d|€\xa0-|€\s*-/.test(html)) negHome.push(relative(DIST, f));
+  }
+  check('COPY: geen "€ -"/"€ -" (negatieve bedragen) op index.html en vergelijkingen/index.html', negHome.length === 0, negHome.join('; ') || 'OK');
+
+  // homepage: fuel-badge moet het werkelijke fuel tonen (HEV nooit als PHEV)
+  {
+    const idxHtml = readFileSync(join(DIST, 'index.html'), 'utf8');
+    const shown = [
+      ...evModels.filter((m) => m.fuel === 'EV').slice(0, 16),
+      ...evModels.filter((m) => m.fuel !== 'EV').slice(0, 8),
+    ];
+    const badBadges = [];
+    for (const m of shown) {
+      const esc = m.slug.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+      const card = idxHtml.match(new RegExp(`<a href="/auto/${esc}/"[\\s\\S]*?</a>`))?.[0] ?? '';
+      const badge = card.match(/pill[^>]*>([^<]*)</)?.[1]?.trim();
+      if (badge && badge !== m.fuel) badBadges.push(`${m.slug}: badge=${badge} maar fuel=${m.fuel}`);
+    }
+    check('COPY: index.html badge = werkelijk fuel (geen HEV als PHEV) voor top 16 EV + top 8 PHEV/HEV', badBadges.length === 0, badBadges.slice(0, 5).join('; ') || 'OK');
+  }
 }
 {
   // merk-hubs /auto/{merk}/ + /plug-in-hybride/: title/desc/canonical/sitemap/GEO/JSON-LD
@@ -453,7 +480,8 @@ check('DIST: og:image fajl postoji', existsSync(join(DIST, 'og-default.png')));
       ok ? (t.length + '/' + d.length) : 'bestand ontbreekt');
   }
 
-  // redirect-stubs: noindex + canonical + meta refresh; NIET in sitemap; target bestaat
+  // redirect-stubs: GEEN noindex (conflicting signals), WEL canonical + meta refresh;
+  // NIET in sitemap; target bestaat; GEEN redirect-chains; 100% van redirects.json-paden bestaat in dist/
   const stubProblems = [];
   let stubCount = 0;
   for (const f of htmlFiles) {
@@ -461,17 +489,30 @@ check('DIST: og:image fajl postoji', existsSync(join(DIST, 'og-default.png')));
     if (!html.includes('http-equiv="refresh"')) continue;
     stubCount++;
     const rel = '/' + relative(DIST, f).replace(/\\/g, '/').replace(/\/index\.html$/, '/');
-    if (!html.includes('noindex, follow')) stubProblems.push(rel + ' geen noindex');
+    if (/noindex/.test(html)) stubProblems.push(rel + ' bevat noindex (conflicting redirect signal)');
     const canon = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? '';
     const target = html.match(/http-equiv="refresh" content="0;url=([^"]+)"/)?.[1] ?? '';
     if (!canon || canon !== 'https://ev-wegenbelasting.nl' + target) stubProblems.push(rel + ' canonical/refresh mismatch');
     if (sitemapUrls.has('https://ev-wegenbelasting.nl' + rel)) stubProblems.push(rel + ' stub zelf in sitemap!');
     const targetFile = join(DIST, target.replace(/\/$/, ''), 'index.html');
     if (!existsSync(targetFile) && !existsSync(join(DIST, target))) stubProblems.push(rel + ' -> target bestaat niet: ' + target);
-    if (redirectPaths.has(rel) === false) stubProblems.push(rel + ' niet in redirects.json');
+    // zero redirect-chains: de target is zélf GEEN redirect-stub
+    if (redirectPaths.has(target)) stubProblems.push(rel + ' -> target is zelf redirect-key (chain): ' + target);
+    if (existsSync(targetFile) && readFileSync(targetFile, 'utf8').includes('http-equiv="refresh"')) {
+      stubProblems.push(rel + ' -> target is zelf een stub (chain): ' + target);
+    }
+    if (!redirectPaths.has(rel)) stubProblems.push(rel + ' niet in redirects.json');
   }
-  check('Redirects: ' + stubCount + ' stubs met noindex+canonical+refresh, niet in sitemap, target bestaat', stubProblems.length === 0, stubProblems.slice(0, 5).join('; ') || 'OK');
+  check('Redirects: ' + stubCount + ' stubs ZONDER noindex, met canonical=refresh-target, niet in sitemap, geen chains, target bestaat', stubProblems.length === 0, stubProblems.slice(0, 5).join('; ') || 'OK');
   check('Redirects: redirects.json dekt ' + redirectPaths.size + ' oude paden', redirectPaths.size > 0, String(redirectPaths.size));
+  {
+    const missingPaths = [];
+    for (const rp of redirectPaths) {
+      const f = join(DIST, rp.replace(/^\//, ''), 'index.html');
+      if (!existsSync(f)) missingPaths.push(rp);
+    }
+    check('Redirects: 100% van de ' + redirectPaths.size + ' paden uit redirects.json bestaat in dist/ (incl. /vergelijk/... en /auto/vw/)', missingPaths.length === 0, missingPaths.slice(0, 8).join('; ') || 'OK');
+  }
 
   // GSC-rapporten: elke URL is óf canonieke pagina óf redirect-stub (zero 404)
   const docsDir = join(ROOT, 'docs');

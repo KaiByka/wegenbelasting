@@ -29,7 +29,7 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <section class="mx-auto max-w-6xl px-4 pt-8">
-    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Alle EV &amp; PHEV modellen ({models.length})</h1>
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Alle EV, PHEV &amp; HEV modellen ({models.length})</h1>
     <p class="mt-3 text-slate-600 max-w-3xl" data-geo-summary>
       <strong>Feiten (RDW Open Data):</strong> {models.length} modellen van {brands.length} merken, gerangschikt op
       aantal registraties in het Nederlandse kentekenregister. Per model zie je de massa rijklaar (kg) en de MRB per
@@ -46,7 +46,15 @@ const jsonLd = [
             {list.map((m) => (
               <a href={`/auto/${m.slug}/`} class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm hover:border-nl-orange flex items-center justify-between gap-2">
                 <span class="font-semibold">{m.model}</span>
-                <span class={`pill ${m.fuel === 'EV' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
+                <span
+                  class={`pill ${
+                    m.fuel === 'EV'
+                      ? 'bg-emerald-100 text-emerald-800'
+                      : m.fuel === 'PHEV'
+                      ? 'bg-amber-100 text-amber-800'
+                      : 'bg-sky-100 text-sky-800'
+                  }`}
+                >
                   {m.fuel} · {m.massaRijklaar.avg} kg
                 </span>
               </a>

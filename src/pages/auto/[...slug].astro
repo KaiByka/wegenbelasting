@@ -59,8 +59,16 @@ if (model) {
     ? 'zonder korting — HEV/mild-hybride betaalt het normale tarief (100%)'
     : 'zonder korting — PHEV-tarief is 100% vanaf 1-1-2026';
 
-  // crosslinks
-  var  comparison = comparisons.find((c) => c.ev.slug === model.slug);
+  // crosslinks — bidirectioneel: EV-zijde (c.ev.slug === model.slug) óf de conventionele
+  // tegenhanger-pagina (zelfde merk + model, bv. volvo/xc40, volkswagen/tiguan, ford/kuga)
+  var  normTxt = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  var  comparisonLinks = comparisons.filter((c) => {
+    if (c.ev.slug === model.slug) return true;
+    return (
+      normTxt(c.conventioneel.merk) === normTxt(model.merk) &&
+      normTxt(c.conventioneel.model) === normTxt(model.model)
+    );
+  });
   var  related = models
     .filter((m) => m.merkSlug === model.merkSlug && m.slug !== model.slug)
     .slice(0, 6);
@@ -114,7 +122,6 @@ if (model) {
     title={`Doorverwezen: /auto/${Astro.params.slug}/ | ev-wegenbelasting.nl`}
     description={`Deze pagina is verplaatst naar ${redirect}.`}
     canonical={`https://ev-wegenbelasting.nl${redirect}`}
-    noindex={true}
     redirectTo={redirect}
   >
     <section class="mx-auto max-w-2xl px-4 pt-16 text-center">
@@ -134,17 +141,32 @@ if (model) {
 {!redirect && (
 <BaseLayout
   title={(() => {
-    // SERP-CTR: echt 2027-bedrag in de titel; fallback als de HTML-lengte > 65 tekens
-    const withAmount = `Wegenbelasting ${model.merk} ${model.model} 2027: vanaf ${formatEUR(min2027)}/kw`;
+    // SERP-CTR: echt 2027-bedrag + fuel-hint (hybride/PHEV) in de titel; fallbacks bij >65 tekens
+    const base = `Wegenbelasting ${model.merk} ${model.model}`;
+    const amount = `2027: vanaf ${formatEUR(min2027)}/kw`;
+    // modellen die de aandrijving al in de naam hebben (bv. 'Golf GTE', 'XM 50e', 'E-pace') niet dubbel labelen
+    const modelHasFuelHint = /phev|gte|hybrid/i.test(model.model) || /(?:^|[\s-]|\d)e(?:$|[^a-z])/i.test(model.model);
+    const hints: string[] = [];
+    if (model.fuel === 'HEV') hints.push(' hybride');
+    else if (model.fuel === 'PHEV' && !modelHasFuelHint) hints.push(' PHEV');
+    for (const h of hints) {
+      const candidate = `${base}${h} ${amount}`;
+      if (escLen(candidate) <= 65) return candidate;
+    }
+    const withAmount = `${base} ${amount}`;
     if (escLen(withAmount) <= 65) return withAmount;
-    return `Wegenbelasting ${model.merk} ${model.model} (2026–2030)`;
+    return `${base} (2026–2030)`;
   })()}
   description={(() => {
     const fuelShort = model.fuel;
     const kortingShort = model.fuel === 'EV' ? 'incl. 30% EV-korting' : model.fuel === 'HEV' ? 'geen korting, HEV 100% tarief' : 'geen korting, factor 1,00';
     const core = `Wegenbelasting ${model.merk} ${model.model} (${fuelShort}, ${massa} kg) in 2027: ${formatEUR(min2027)}–${formatEUR(max2027)}/kwartaal per provincie (${kortingShort}).`;
-    const tail = ' Bereken 2026–2030 direct.';
-    return escLen(core + tail) <= 160 ? core + tail : core;
+    // sterkere click-hook waar ruimte is (die AI-snippets niet kunnen repliceren)
+    const hook1 = ' Check op kenteken & zie 2030-tarief.';
+    const hook2 = ' Bereken op kenteken.';
+    if (escLen(core + hook1) <= 160) return core + hook1;
+    if (escLen(core + hook2) <= 160) return core + hook2;
+    return core;
   })()}
   canonical={`https://ev-wegenbelasting.nl/auto/${model.slug}/`}
   rawTitle={true}
@@ -185,6 +207,14 @@ if (model) {
         {kortingTekst} In 2027 betaal je in Zuid-Holland <strong>{formatEUR(delta2627)}/jaar meer</strong> dan in 2026
         ({formatEUR(zh2026)}/jaar in 2026 → {formatEUR(zh2027)}/jaar in 2027). In 2030 betaal je in Zuid-Holland{' '}
         <strong>{formatEUR(y2030.kwartaal)}/kwartaal ({formatEUR(y2030.jaar)}/jaar)</strong> voor deze massa.
+        {model.fuel !== 'EV' && (
+          <span>
+            {' '}
+            <a href="/plug-in-hybride/" class="text-nl-orange font-semibold">
+              Lees meer over PHEV &amp; hybride MRB →
+            </a>
+          </span>
+        )}
       </p>
     </div>
     <div class="mt-3">
@@ -305,16 +335,21 @@ if (model) {
     <!-- Crosslinks -->
     <section class="mt-10 grid gap-6 md:grid-cols-2">
       {
-        comparison && (
+        comparisonLinks.length > 0 && (
           <div class="rounded-xl border border-slate-200 bg-white p-4">
-            <h2 class="font-extrabold">Vergelijking</h2>
-            <p class="mt-1 text-sm">
-              <a href={`/vergelijk/${comparison.slug}/`} class="text-nl-orange font-semibold">
-                {comparison.ev.merk} {comparison.ev.model} vs. {comparison.conventioneel.merk}{' '}
-                {comparison.conventioneel.model}
-              </a>{' '}
-              — MRB-verschil en break-even kilometers.
-            </p>
+            <h2 class="font-extrabold">Vergelijkingen</h2>
+            <ul class="mt-1 space-y-1 text-sm">
+              {comparisonLinks.map((c) => (
+                <li>
+                  <a href={`/vergelijk/${c.slug}/`} class="text-nl-orange font-semibold">
+                    {c.ev.slug === model.slug
+                      ? `${c.ev.merk} ${c.ev.model} vs. ${c.conventioneel.merk} ${c.conventioneel.model}`
+                      : `${c.ev.merk} ${c.ev.model} vs. ${model.merk} ${model.model}`}
+                  </a>{' '}
+                  — MRB-verschil en break-even kilometers.
+                </li>
+              ))}
+            </ul>
           </div>
         )
       }
